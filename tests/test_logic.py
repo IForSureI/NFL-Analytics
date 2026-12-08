@@ -234,3 +234,17 @@ def test_boot_ratio_point_estimate_and_interval():
     num = np.array([1.0, 0.0, 2.0, 1.0] * 50); den = np.full(200, 100.0)
     p, lo, hi = boot_ratio(num, den, n=500, scale=100)
     assert p == pytest.approx(1.0) and lo < 1.0 < hi and hi - lo < 0.5
+
+
+def test_one_name_per_player_merges_a_mid_season_name_change():
+    # FICTIONAL rows: player 1 is "Bi.Back" on three plays and "B.Back" on two (three with his catch);
+    # player 2 is "B.Back" too
+    from projects.in_season_snippets import one_name_per_player
+    p = pd.DataFrame({"rusher_player_id": ["1", "1", "1", "1", "1", "2", "1"],
+                      "rusher_player_name": ["Bi.Back", "Bi.Back", "Bi.Back", "B.Back", "B.Back", "B.Back", "Bi.Back"],
+                      "receiver_player_id": [None, None, None, None, None, "1", None],
+                      "receiver_player_name": [None, None, None, None, None, "B.Back", None]})
+    out = one_name_per_player(p)
+    assert out.rusher_player_name.tolist() == ["Bi.Back"] * 5 + ["B.Back", "Bi.Back"]
+    assert out.receiver_player_name.tolist()[5] == "Bi.Back"       # the receiver column follows the same id
+    assert out.groupby(["rusher_player_id", "rusher_player_name"]).ngroups == 2

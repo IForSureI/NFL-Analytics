@@ -91,7 +91,29 @@ def load(refresh: bool = False):
     p = p[p.season_type == "REG"]
     weeks = completed_weeks(p)
     p = p[p.week.isin(weeks)]
-    return p, weeks
+    return one_name_per_player(p), weeks
+
+
+NAME_PAIRS = [("passer_player_id", "passer_player_name"), ("receiver_player_id", "receiver_player_name"),
+              ("rusher_player_id", "rusher_player_name"), ("kicker_player_id", "kicker_player_name"),
+              ("sack_player_id", "sack_player_name"), ("half_sack_1_player_id", "half_sack_1_player_name"),
+              ("half_sack_2_player_id", "half_sack_2_player_name"), ("qb_hit_1_player_id", "qb_hit_1_player_name"),
+              ("qb_hit_2_player_id", "qb_hit_2_player_name"), ("id", "name")]
+
+
+def one_name_per_player(p: pd.DataFrame) -> pd.DataFrame:
+    """One name per player id. nflverse can change a player's short name mid-season (Bijan Robinson is
+    Bi.Robinson through Week 8 of 2026 and B.Robinson from Week 9), and a chart grouped by id and name would
+    count him twice. Each id keeps the name it carries on most of his plays, across every role."""
+    parts = [p[[i, n]].dropna().set_axis(["pid", "pname"], axis=1) for i, n in NAME_PAIRS if i in p and n in p]
+    allp = pd.concat(parts, ignore_index=True)
+    best = allp.groupby(["pid", "pname"]).size().reset_index(name="n").sort_values(
+        ["pid", "n", "pname"], ascending=[True, False, True]).drop_duplicates("pid").set_index("pid")["pname"]
+    p = p.copy()
+    for i, n in NAME_PAIRS:
+        if i in p and n in p:
+            p[n] = p[i].map(best).fillna(p[n])
+    return p
 
 
 # ---------------------------------------------------------------- drawing helpers
