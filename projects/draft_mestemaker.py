@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "reports" / "draft-2027-drew-mestemaker"
 DATA = OUT / "data"
 SRC = "Data: cfbstats.com, nflverse draft picks. Chart: Dylan Fanelli"
-ME, SEASON, THROUGH, PULLED = "Drew Mestemaker", 2026, "Nov. 17, 2026", "Nov. 18, 2026"
+ME, SEASON, THROUGH, PULLED = "Drew Mestemaker", 2026, "Dec. 6, 2026", "Dec. 8, 2026"
 CLASS = [ME, "Darian Mensah", "CJ Carr", "Julian Sayin", "Arch Manning", "Sam Leavitt", "LaNorris Sellers"]
 TRAIL = ["Losing By 1-7 Pts", "Losing By 8-14 Pts", "Losing By 15+ Pts"]
 RZ = "Opp 20 To 1 Yd Ln (RZ)"
@@ -40,6 +40,24 @@ LABEL = {"YPG": "Passing yards per game", "YPA": "Yards per attempt", "AYA": "Ad
 LOW_GOOD = {"INTp"}
 WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen".split()
 ORD = "zeroth first second third fourth fifth sixth seventh".split()
+
+
+MONTHS = "Jan. Feb. March April May June July Aug. Sept. Oct. Nov. Dec.".split()
+
+
+def game_day(d):
+    """'11/14/26' -> 'Nov. 14'."""
+    m, day, _ = d.split("/")
+    return f"{MONTHS[int(m) - 1]} {int(day)}"
+
+
+def sayin_games():
+    """Julian Sayin's games played and Ohio State's games, from his cfbstats game log ("Did not play" rows count
+    for the team only)."""
+    g = pd.read_csv(DATA / "gamelogs.csv")
+    g = g[(g.player == "Julian Sayin") & (g.season == SEASON)]
+    played = g[g.Att.astype(str) != "Did not play"]
+    return len(played), len(g), game_day(played.Date.iloc[-1])
 
 
 def opp_name(o):
@@ -208,7 +226,6 @@ def analyze():
                      sd=float(oth.d_rating.std()), me_rank_change=int(mv.d_rating.rank(ascending=False).loc[mv.name == ME].iloc[0]))
     x25 = cur.sort_values("x25", ascending=False).iloc[0]
     f["x25_leader"] = dict(name=x25.Name, team=x25.Team, x25=float(x25.x25), att=int(x25.Att))
-    assert f["move"]["held_165"] == 1
     return f, D, G, fr, mv, cls
 
 
@@ -467,8 +484,14 @@ def figures(f, D, G, fr, mv, cls, mvf):
     ax.grid(axis="x", visible=False)
     g26 = g[g.season == SEASON].Rating.tolist()
     run = next((i for i, x in enumerate(g26[2:]) if x <= 160), len(g26) - 2)
-    title = f"Two bad starts to 2026, then {WORDS[run]} straight above 160" + (f", then {g26[-1]:.0f} against {opp_name(f['games'][-1]['opponent'])}" if run < len(g26) - 2 else "")
-    assert run == len(g26) - 3 or run == len(g26) - 2, "game-log title assumes one game after the streak at most"
+    after = g26[2 + run:]                           # the games after the streak, if it ended
+    if not after:
+        tail = ""
+    elif len(after) == 1:
+        tail = f", then {after[0]:.0f} against {opp_name(f['games'][-1]['opponent'])}"
+    else:
+        tail = f", then {', '.join(f'{r:.0f}' for r in after[:-1])} and {after[-1]:.0f} in his last {WORDS[len(after)]}"
+    title = f"Two bad starts to 2026, then {WORDS[run]} straight above 160" + tail
     P.finish(fig, ax, title, f"Passer rating by game. Green: North Texas 2025. Orange: Oklahoma State 2026. Dashed: first-round median ({fr.Rating.median():.0f})",
              OUT / "game_log.png", SRC)
 
@@ -518,7 +541,11 @@ def readme(f):
     mens, sayin, carr = (next(c for c in f["class"] if c["name"] == n) for n in ["Darian Mensah", "Julian Sayin", "CJ Carr"])
     two_best = max(f["two_year"], key=lambda t: t["Rating"])
     two_me = next(t for t in f["two_year"] if t["name"] == ME)
-    assert max(f["two_year"], key=lambda t: t["TD"])["name"] == ME == max(f["two_year"], key=lambda t: t["Yards"])["name"]
+    two_yds = max(f["two_year"], key=lambda t: t["Yards"])
+    two_td = max(f["two_year"], key=lambda t: t["TD"])
+    assert two_yds["name"] == ME, "the two-year sentence assumes he leads in yards"
+    two_td_txt = (f"and touchdowns ({two_me['TD']}) of the group" if two_td["name"] == ME else
+                  f"of the group and {two_me['TD']} touchdowns, second to {two_td['name']} ({two_td['TD']})")
     raw_rank = 1 + sum(c["Rating"] > L["Rating"] for c in f["class"])
     succ = sy["successor_prior"]
     unt26 = sy["unt"][-1]
@@ -527,7 +554,12 @@ def readme(f):
     gm = f["games"]
     last_g = gm[-1]
     first9 = {k: sum(x[k] for x in gm[:9]) for k in ["comp", "att", "yards", "td", "int"]}
-    assert len(gm) == n and opp_name(last_g["opponent"]) == "Texas Tech" and last_g["date"] == "11/14/26"
+    assert len(gm) == n
+    last_opp, last_day = opp_name(last_g["opponent"]), game_day(last_g["date"])
+    later = gm[9:]                                  # the games after the nine-game line the outlets reported
+    later_txt = "; ".join(f"{opp_name(x['opponent'])} on {game_day(x['date'])}, {x['comp']}-of-{x['att']}, {x['yards']} yards, "
+                          f"{x['td']} TD, {x['int']} INT" for x in later)
+    say_played, say_team, say_last = sayin_games()
     near = "close to" if abs(sg["rating"]["me"] - sg["rating"]["median"]) <= 5 else ("below" if sg["rating"]["me"] < sg["rating"]["median"] else "above")
     others = [c for c in o["cls"] if c["name"] not in (ME, "Darian Mensah", "Julian Sayin")]
     ahead_of_him = [c for c in others if c["over"] > me_o["over"]]
@@ -536,10 +568,21 @@ def readme(f):
     vs_rest = (f"He is behind {fmt(ahead_of_him)} and ahead of {fmt(behind_him)}." if ahead_of_him else f"He is ahead of {fmt(behind_him)}.")
     ratio = min(opp["Darian Mensah"]["over"], opp["Julian Sayin"]["over"]) / me_o["over"]
     twice = "about twice that" if ratio < 2.2 else "more than twice that"
-    assert r["TD"][0] == 1 and o["sched_rank_easiest"] == 1 and o["fr_beats"] < N / 2
+    assert o["sched_rank_easiest"] == 1 and o["fr_beats"] < N / 2
     assert set(["YPG", "x25"]) <= set(f["class_leads"]) and abs(mf["z"]) < 0.5
     assert sg["ypg"]["beats"] > N / 2 and sg["rating"]["me"] < sg["rating"]["median"] and sg["intp"]["me"] > sg["intp"]["median"]  # heading of result 1
-    assert max(f["class"], key=lambda c: c["yards"])["name"] == ME == max(f["class"], key=lambda c: c["td"])["name"]
+    cls_yds, cls_td = (max(f["class"], key=lambda c: c[k]) for k in ("yards", "td"))
+    lead_words = ([w for w, c in (("yards", cls_yds), ("touchdowns", cls_td)) if c["name"] == ME]
+                  + [{"YPG": "yards per game", "x25": "25+ yard completions"}[m] for m in ("YPG", "x25")])
+    me_c = next(x for x in f["class"] if x["name"] == ME)
+    ahead = [(w, k, c) for w, k, c in (("yards", "yards", cls_yds), ("touchdowns", "td", cls_td)) if c["name"] != ME]
+    by_name = {}
+    for w, k, c in ahead:
+        by_name.setdefault(c["name"], []).append(f"{w} ({c[k]:,} to {me_c[k]:,})")
+    not_led = [f"{nm} has more {' and '.join(ws)}, in {next(c for c in f['class'] if c['name'] == nm)['g']} games to his {me_c['g']}"
+               for nm, ws in by_name.items()]
+    leads_txt = ("He leads the group in " + ", ".join(lead_words[:-1]) + " and " + lead_words[-1] + "."
+                 + ((" " + "; ".join(not_led) + ".") if not_led else ""))
     moved = ("held his level" if mf["me_d"] > mf["mean"] else "slipped") + f" moving from the American to the Big 12 ({mf['me_d']:+.1f} against FBS opponents), " + \
             ("better than the typical mover" if mf["me_d"] > mf["mean"] else "close to the typical mover")
     all_games = (f"Counting all games, his rating rose {mv['me_d_rating']:+.1f} ({mv['me_before']:.1f} to {mv['me_after']:.1f}). That gain comes from the Murray State game."
@@ -570,7 +613,7 @@ def readme(f):
 
 | Measure | Value |
 |---|---|
-| 2026 passing line ({L['G']} games, through Texas Tech on Nov. 14) | **{L['Comp']}-of-{L['Att']}, {L['Yards']:,} yards, {L['TD']} TD, {L['Int']} INT** |
+| 2026 passing line ({L['G']} games, through {last_opp} on {last_day}) | **{L['Comp']}-of-{L['Att']}, {L['Yards']:,} yards, {L['TD']} TD, {L['Int']} INT** |
 | Passer rating: all games / FBS opponents only | **{L['Rating']:.1f} ({rk('Rating')}) / {me_o['fbs_rating']:.1f}** |
 | Rating over what his FBS opponents allowed | **{me_o['over']:+.1f}** (#{o['class_rank']} of {o['class_n']} in the class; first-round median {o['fr_median']:+.1f}) |
 | Rating through {sg['games']} games vs first-round QBs through {sg['games']} games | **{sg['rating']['me']:.1f} vs median {sg['rating']['median']:.1f}** (ahead of {sg['rating']['beats']} of {N}) |
@@ -598,7 +641,7 @@ The background is part of the evaluation. He did not start a varsity game at qua
 
 ## Data
 
-- **Season tables:** the top 100 FBS passers by yards per game in each season, 2020-2026 ({f['n_seasons']} quarterback seasons), from [cfbstats.com](https://cfbstats.com). The 2026 season was pulled on {PULLED} and runs through {THROUGH}: {nw} games for Oklahoma State, through the Texas Tech game on Nov. 14. {"Julian Sayin has not played since Oct. 17; at 7 of Ohio State's 10 games he is under the 75% of team games cfbstats requires for its national list, so his line comes from his own cfbstats pages and he is in the class comparison but not in the national ranks." if "Julian Sayin" in f["class_off_list"] else ""}
+- **Season tables:** the top 100 FBS passers by yards per game in each season, 2020-2026 ({f['n_seasons']} quarterback seasons), from [cfbstats.com](https://cfbstats.com). The 2026 season was pulled on {PULLED} and runs through {THROUGH}: {nw} games for Oklahoma State, through the {last_opp} game on {last_day}. {f"Julian Sayin has not played since {say_last}; at {say_played} of Ohio State's {say_team} games he is under the 75% of team games cfbstats requires for its national list, so his line comes from his own cfbstats pages and he is in the class comparison but not in the national ranks." if "Julian Sayin" in f["class_off_list"] else ""}
 - **Situational tables** for every quarterback in the 2024, 2025 and 2026 lists and for each first-round quarterback's final season.
 - **Game logs and splits** for Mestemaker (2024-2026), the 2027 class, every first-round quarterback's final season, and the 20 transfers in result 4.
 - **Team pass defense,** every FBS team, 2020-2026 (cfbstats national tables), for the opponent adjustment.
@@ -621,7 +664,7 @@ Situational measures are only available for full seasons, so these compare his {
 |---|---|---|---|
 {full_rows}
 
-These measures overlap heavily (rating is built from yards, touchdowns and interceptions per attempt), so they are one or two independent looks, not eleven. At his {nw}-game pace a 12-game regular season ends near {f['pace_12']['yards']:,} yards and {f['pace_12']['td']} touchdowns.
+These measures overlap heavily (rating is built from yards, touchdowns and interceptions per attempt), so they are one or two independent looks, not eleven. {f"At his {nw}-game pace a 12-game regular season ends near {f['pace_12']['yards']:,} yards and {f['pace_12']['td']} touchdowns." if n < 12 else 'That is his full 12-game regular season.'}
 
 {img('national_ranks.png', 'National rank in each measure among the top 100 FBS passers by yards per game, 2026, all games.')}
 
@@ -636,11 +679,11 @@ For each FBS game I take what that opponent allowed to every other passing offen
 - His opponents allow a {me_o['opp_allowed']:.1f} rating to everyone else, the most generous schedule of the seven (#{o['sched_rank_easiest']} easiest).
 - He is {me_o['over']:+.1f} over expected. Mensah ({opp['Darian Mensah']['over']:+.1f}) and Sayin ({opp['Julian Sayin']['over']:+.1f}) are {twice}. {vs_rest}
 - The same measure for the {N} first-round quarterbacks' final seasons has a median of {o['fr_median']:+.1f}. He is ahead of {o['fr_beats']} of them. His own 2025 at North Texas was {o['me_2025']['over']:+.1f}.
-- On unadjusted rating he is #{raw_rank} of the seven. He leads the group in yards, touchdowns, yards per game and 25+ yard completions.
+- On unadjusted rating he is #{raw_rank} of the seven. {leads_txt}
 
 These seven are the quarterbacks named in ESPN's poll plus Sayin, not every eligible passer; nationally {f['x25_leader']['name']} ({f['x25_leader']['team']}) has the top 25+ rate ({f['x25_leader']['x25']:.1f} on {f['x25_leader']['att']} attempts). Dante Moore, the August favorite, played {f['moore']['games']} games ({f['moore']['yards']} yards, {f['moore']['td']} TD) before a concussion that is expected to end his season; Oklahoma State beat his Oregon team {f['oregon']['result'].split()[1]} with Mestemaker throwing for {f['oregon']['yards']} and running for {f['oregon']['rush']}.
 
-Over the last two seasons Mestemaker has the most yards ({two_me['Yards']:,}) and touchdowns ({two_me['TD']}) of the group on {two_me['Att']:,} attempts, with a {two_me['Rating']:.1f} rating. {two_best['name']} has the best two-year rating ({two_best['Rating']:.1f}).
+Over the last two seasons Mestemaker has the most yards ({two_me['Yards']:,}) {two_td_txt}, on {two_me['Att']:,} attempts, with a {two_me['Rating']:.1f} rating. {two_best['name']} has the best two-year rating ({two_best['Rating']:.1f}).
 
 | Quarterback | Seasons in data | Att | Yards | TD | INT | Y/A | Rating | Yards per game |
 |---|---|---|---|---|---|---|---|---|
@@ -720,7 +763,7 @@ He ranks {rk('INTp')} in interception rate and {rk('r3')} in third-down rating (
 ### 7. Since Week 2 his form is strong, and the hardest games have been his worst.
 
 - Weeks 1 and 2 (Tulsa, Oregon): a {f['first2']['rating']:.1f} rating with {f['first2']['int']} interceptions on {f['first2']['att']} attempts. The {f['last7']['games']} games since: {f['last7']['comp']}-of-{f['last7']['att']}, {f['last7']['yards']:,} yards, {f['last7']['td']} touchdowns, {f['last7']['int']} interceptions, a {f['last7']['rating']:.1f} rating (one of the {WORDS[f['last7']['games']]} is the FCS game).
-- The latest game, {opp_name(last_g['opponent'])} on Nov. 14: {last_g['comp']}-of-{last_g['att']}, {last_g['yards']} yards, {last_g['td']} touchdown{'s' if last_g['td'] != 1 else ''}, {last_g['int']} interception{'s' if last_g['int'] != 1 else ''}, a {last_g['rating']:.1f} rating in a {last_g['result'].split()[1]} {'win' if last_g['result'].startswith('W') else 'loss'}.
+- The latest game, {last_opp} on {last_day}: {last_g['comp']}-of-{last_g['att']}, {last_g['yards']} yards, {last_g['td']} touchdown{'s' if last_g['td'] != 1 else ''}, {last_g['int']} interception{'s' if last_g['int'] != 1 else ''}, a {last_g['rating']:.1f} rating in a {last_g['result'].split()[1]} {'win' if last_g['result'].startswith('W') else 'loss'}.
 - 300 yards in {f['games_300']} of {L['G']} games. On the ground: {f['rush']['att']} carries, {f['rush']['yards']} yards, {f['rush']['td']} touchdowns.
 - Against AP-ranked teams: {sp['vs. Ranked (AP)']['att']} attempts, {sp['vs. Ranked (AP)']['rating']:.1f} rating, {sp['vs. Ranked (AP)']['td']} touchdowns, {sp['vs. Ranked (AP)']['int']} interceptions. Against FBS teams with winning records: {sp['vs. FBS Winning']['rating']:.1f}. In losses: {sp['in Losses']['rating']:.1f}.
 - On third and 10 or more he is {f['downs']['3rd Down, 10+ To Go']['comp']}-of-{f['downs']['3rd Down, 10+ To Go']['att']} for {f['downs']['3rd Down, 10+ To Go']['yards']} yards.
@@ -748,11 +791,11 @@ He ranks {rk('INTp')} in interception rate and {rk('r3')} in third-down rating (
 | {"Held his level" if mf["me_d"] > mf["mean"] else "Inside the normal spread"} moving up a conference | {his_band['round1']} of {his_band['n']} quarterbacks with a last-season rating like his went in round 1 |
 | 21 on draft day; two seasons as a starter | {rk('INTp')} in interception rate; {sp['vs. Ranked (AP)']['rating']:.1f} rating against ranked teams |
 
-**Grade:** first-round candidate. On production he is #3 of seven on raw rating and #5 against schedule, behind Mensah, Sayin, Carr and Leavitt.
+**Grade:** first-round candidate. On production he is #{raw_rank} of seven on raw rating and #{o['class_rank']} against schedule, behind {', '.join(c['name'].split()[-1] for c in sorted([c for c in o['cls'] if c['over'] > me_o['over']], key=lambda c: -c['over'])[:-1])} and {sorted([c for c in o['cls'] if c['over'] > me_o['over']], key=lambda c: -c['over'])[-1]['name'].split()[-1]}.
 
 **My call, and it is an opinion:** I would still have him first, because the people who grade arms for a living do, because of his age, and because he was {f['line_2025']['Rating'] - sy['morris_other_mean']:.0f} points better than the two quarterbacks who ran the same offense before him. The numbers on this page do not prove that. If the draft were decided on college production against schedule, Mensah would be first.
 
-**What would move it:** up, if he plays to his season line against the better defenses left; down, if the interception rate stays above 2.5% or Mensah and Sayin hold their margins through the postseason. Against Texas Tech (Nov. 14) he posted a 118.0 rating with 2 interceptions, and his interception rate is now 2.8%, above that line. I have not regraded him yet.
+**What would move it:** up, if he plays to his season line against the better defenses left; down, if the interception rate stays above 2.5% or Mensah and Sayin hold their margins through the postseason. {'Since Texas Tech (Nov. 14), when he posted a 118.0 rating with 2 interceptions, he has played ' + ' and '.join(opp_name(x['opponent']) for x in gm[10:]) + '. ' if n > 10 else ''}His interception rate is now {L['INTp']:.2f}% ({L['Int']} of {L['Att']}), {'just above' if 2.5 < L['INTp'] < 2.6 else ('above' if L['INTp'] > 2.5 else 'at or below')} that line. I have not regraded him.
 
 ## Method
 
@@ -768,7 +811,7 @@ He ranks {rk('INTp')} in interception rate and {rk('r3')} in third-down rating (
 ## Validation
 
 - Season totals reproduce from the game logs, and my computed passer rating matches the cfbstats rating.
-- Through nine games the cfbstats line ({first9['comp']}-of-{first9['att']}, {first9['yards']:,} yards, {first9['td']} TD, {first9['int']} INT) matched the line reported by USA Today on Nov. 14, 2026 and by Bleacher Report on Nov. 12. The {nw}-game line ({L['Comp']}-of-{L['Att']}, {L['Yards']:,} yards, {L['TD']} TD, {L['Int']} INT) adds the Texas Tech game ({last_g['comp']}-of-{last_g['att']}, {last_g['yards']} yards, {last_g['td']} TD, {last_g['int']} INT) from the cfbstats game log, pulled {PULLED}.
+- Through nine games the cfbstats line ({first9['comp']}-of-{first9['att']}, {first9['yards']:,} yards, {first9['td']} TD, {first9['int']} INT) matched the line reported by USA Today on Nov. 14, 2026 and by Bleacher Report on Nov. 12. The {nw}-game line ({L['Comp']}-of-{L['Att']}, {L['Yards']:,} yards, {L['TD']} TD, {L['Int']} INT) adds the games after it ({later_txt}) from the cfbstats game log, pulled {PULLED}.
 - All 18 FBS first-round quarterbacks, all 20 movers and all seven class quarterbacks have complete game logs or splits; tests fail if one is missing.
 - The cfbstats situational table counts {f['sit_att_all_plays']} attempts against {L['Att']} in the season table; the per-attempt situational rates use the situational count.
 - Results that cut against the scouting consensus are reported at the same weight as the ones that support it.
