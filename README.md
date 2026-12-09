@@ -43,6 +43,12 @@ Twelve quick charts on the season in progress, through Weeks 1-13: QB, running b
 
 <table><tr><td width="33%"><a href="reports/2026-in-season-snippets/"><img src="reports/2026-in-season-snippets/qb_epa_cpoe.png" width="100%"></a></td><td width="33%"><a href="reports/2026-in-season-snippets/"><img src="reports/2026-in-season-snippets/team_tiers.png" width="100%"></a></td><td width="33%"><a href="reports/2026-in-season-snippets/"><img src="reports/2026-in-season-snippets/early_down_proe.png" width="100%"></a></td></tr><tr><td width="33%"><a href="reports/2026-in-season-snippets/"><img src="reports/2026-in-season-snippets/receiver_share.png" width="100%"></a></td><td width="33%"><a href="reports/2026-in-season-snippets/"><img src="reports/2026-in-season-snippets/rb_success.png" width="100%"></a></td><td width="33%"><a href="reports/2026-in-season-snippets/"><img src="reports/2026-in-season-snippets/defense_pressure.png" width="100%"></a></td></tr></table>
 
+## 2026 weekly database
+
+Every 2026 game as rows (2,560 team-games since 2022 and 3,764 player-games this season), rebuilt every week through Weeks 1-13, with explosive plays, red-zone touchdown rate, third downs over expected and recent form. First I test what repeats: offensive EPA per play splits at r = 0.64 between halves of a season, red-zone touchdown rate at r = 0.06, and the season to date predicts the next four weeks better than the last four do (r = 0.46 vs 0.38). [See the tables and leaderboards](reports/2026-weekly-database/).
+
+<table><tr><td width="33%"><a href="reports/2026-weekly-database/"><img src="reports/2026-weekly-database/what_repeats.png" width="100%"></a></td><td width="33%"><a href="reports/2026-weekly-database/"><img src="reports/2026-weekly-database/recent_form.png" width="100%"></a></td><td width="33%"><a href="reports/2026-weekly-database/"><img src="reports/2026-weekly-database/third_down_oe.png" width="100%"></a></td></tr></table>
+
 ## Draft board: 2027 quarterbacks
 
 [**Drew Mestemaker, QB, Oklahoma State: is he QB1?**](reports/draft-2027-drew-mestemaker/) NFL scouts have him first. Through 12 games he has 3,926 yards and 34 touchdowns, but against what his opponents allow he is +20.8 rating points over expected, #5 of 7 in the class and below the first-round median (+42.4). The evaluation uses twelve-game comparisons with every first-round quarterback since 2021, an opponent adjustment, base rates (6 of 17 quarterbacks with a rating like his went in round 1) and a test of which numbers repeat.
