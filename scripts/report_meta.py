@@ -100,6 +100,33 @@ def draft_table(f):
     return "\n".join(out)
 
 
+def _ex_skill(f):
+    """Study 14: 'mostly luck' only if both sides repeat clearly less than the other plays; 'partly a skill' if the part beyond efficiency repeats."""
+    rp = f["repeat"]
+    if rp["off_expl_minus_non_yoy"][2] < 0 and rp["def_expl_minus_non_yoy"][2] < 0:
+        return "mostly luck"
+    return "partly a skill" if min(rp["off_resid_yoy"][1], rp["def_resid_yoy"][1]) > 0 else "a skill I cannot separate from efficiency"
+
+def explosive_table(f):
+    """Repeatability table for study 14."""
+    st = f["stability"]
+    lines = ["| Side | Number | Split-half r (95% interval) | Games to half signal | Year-to-year r (95% interval) |", "|---|---|---|---|---|"]
+    for side in ("off", "def"):
+        for m in ("epa", "non_epa", "expl_rate", "expl_pass_rate", "expl_run_rate", "epa_per_expl"):
+            r = st[f"{side}_{m}"]
+            lines.append(f"| {r['side']} | {r['label'].split(': ', 1)[1]} | {r['split_half_r']:.2f} ({r['split_half_ci'][0]:.2f} to {r['split_half_ci'][1]:.2f}) | "
+                         f"{_kg(r)} ({_kgci(r)}) | {r['yoy_r']:.2f} ({r['yoy_ci'][0]:.2f} to {r['yoy_ci'][1]:.2f}) |")
+    return "\n".join(lines)
+
+def _tdl_prior_meta(f):
+    t, r = f["prior_held_third"], f["prior_held_rz"]
+    if t and r:
+        return "my prior that both are mostly luck held"
+    if not t and not r:
+        return "my prior that both are mostly luck failed"
+    return "my prior that both are mostly luck held for the red zone and failed for third downs" if r else "my prior that both are mostly luck held for third downs and failed for the red zone"
+
+
 META = {
     "01-flag-audit": dict(
         short="Flag Audit",
@@ -733,5 +760,259 @@ META = {
                "regression_guide.csv": "k and how far to regress after 4, 8 and 17 games, per metric",
                "predict_rest_of_season.csv": "First-8-game team numbers vs rest-of-season point differential and win %, with out-of-sample R² and next-season r",
                "teams_<season>_regressed.csv": "The season in progress: raw and regressed offense, defense and net EPA per play and point differential, by team"},
+    ),
+    "14-explosive-plays": dict(
+        short="Explosive Plays",
+        tldr=lambda f: [
+            f"Explosive plays (a run of {f['definition']['run_yards']}+ or a dropback of {f['definition']['dropback_yards']}+ yards) are {100 * f['value']['share_plays_explosive']:.0f}% of plays but carry {100 * f['value']['net_epa_share_expl'][0]:.0f}% of the differences in net EPA per play between teams (95% interval {100 * f['value']['net_epa_share_expl'][1]:.0f}% to {100 * f['value']['net_epa_share_expl'][2]:.0f}%); one more explosive play a game than the opponent is worth {f['value']['points_per_net_explosive'][0]:.2f} points of margin ({f['value']['points_per_net_explosive'][1]:.2f} to {f['value']['points_per_net_explosive'][2]:.2f}).",
+            f"The rate is {_ex_skill(f)}: season to season it repeats at r = {f['stability']['off_expl_rate']['yoy_r']:.2f} on offense (EPA on the other plays {f['stability']['off_non_epa']['yoy_r']:.2f}; gap {f['repeat']['off_expl_minus_non_yoy'][0]:+.2f}, 95% interval {f['repeat']['off_expl_minus_non_yoy'][1]:+.2f} to {f['repeat']['off_expl_minus_non_yoy'][2]:+.2f}) and {f['stability']['def_expl_rate']['yoy_r']:.2f} on defense ({f['stability']['def_non_epa']['yoy_r']:.2f}), so my bet that it is mostly luck {'held' if f['repeat']['off_expl_minus_non_yoy'][2] < 0 and f['repeat']['def_expl_minus_non_yoy'][2] < 0 else 'failed'}.",
+            (f"The forecasting half of my bet held: out of sample (fit {f['train']}, tested {f['test']}), adding explosive rate to EPA per play changes next season's offense R² by {f['predict']['off']['add_expl_to_epa']['delta'][0]:+.3f} (95% interval {f['predict']['off']['add_expl_to_epa']['delta'][1]:+.3f} to {f['predict']['off']['add_expl_to_epa']['delta'][2]:+.3f}) and net R² by {f['predict']['net']['add_expl_to_epa']['delta'][0]:+.3f}, so it adds nothing a club can use.".replace("-0.000", "0.000")
+             if all(f['predict'][s]['add_expl_to_epa']['delta'][1] <= 0 for s in ('off', 'def', 'net')) else
+             f"Out of sample (fit {f['train']}, tested {f['test']}), adding explosive rate to EPA per play changes next season's offense R² by {f['predict']['off']['add_expl_to_epa']['delta'][0]:+.3f} and net R² by {f['predict']['net']['add_expl_to_epa']['delta'][0]:+.3f}; the forecasting half of my bet failed."),
+        ],
+        question="Are explosive plays a skill or luck, and what is one worth?",
+        seasons=lambda f: f"{f['seasons'].split('-')[0]}-{f['current_season']}",
+        tags=["play-by-play", "split-half reliability", "year-to-year stability", "variance decomposition", "out-of-sample test", "team bootstrap"],
+        hero=("value_share.png", "Share of the differences between teams in EPA per play and point differential that explosive plays carry, with 95% intervals."),
+        figs={3: [("repeatability.png", "Split-half and year-to-year r for explosive rate, EPA on the other plays and their parts, offense and defense, with 95% intervals.")],
+              6: [("out_of_sample.png", "Change in out-of-sample R² from adding explosive rate to EPA per play, next season and rest of season.")],
+              7: [("offenses_2026.png", "2026 offenses: explosive-play rate against EPA per play on the other plays.")]},
+        tables=lambda f: {3: ["**Repeatability, offense and defense.** k = games of typical volume until the number is half signal; intervals resample teams.", explosive_table(f)]},
+        key=lambda f: [
+            ("Share of plays that are explosive", f"{100 * f['value']['share_plays_explosive']:.1f}%"),
+            ("Share of net EPA/play differences carried by explosive plays (95% interval)", f"{100 * f['value']['net_epa_share_expl'][0]:.0f}% ({100 * f['value']['net_epa_share_expl'][1]:.0f}% to {100 * f['value']['net_epa_share_expl'][2]:.0f}%)"),
+            ("Points of margin per game per net explosive play per game", f"{f['value']['points_per_net_explosive'][0]:.2f} ({f['value']['points_per_net_explosive'][1]:.2f} to {f['value']['points_per_net_explosive'][2]:.2f})"),
+            ("Offense year-to-year r: explosive rate / EPA on other plays", f"{f['stability']['off_expl_rate']['yoy_r']:.2f} / {f['stability']['off_non_epa']['yoy_r']:.2f}"),
+            ("Defense year-to-year r: explosive rate allowed / EPA on other plays", f"{f['stability']['def_expl_rate']['yoy_r']:.2f} / {f['stability']['def_non_epa']['yoy_r']:.2f}"),
+            ("Explosive rate beyond efficiency, year-to-year r (offense / defense)", f"{f['repeat']['off_resid_yoy'][0]:.2f} / {f['repeat']['def_resid_yoy'][0]:.2f}"),
+            ("Next-season offense R² out of sample: EPA / EPA + explosive rate", f"{f['predict']['off']['r2_epa']:.3f} / {f['predict']['off']['r2_epa_expl']:.3f}"),
+            ("Next-season net R² out of sample: EPA / EPA + explosive rate", f"{f['predict']['net']['r2_epa']:.3f} / {f['predict']['net']['r2_epa_expl']:.3f}"),
+        ],
+        why=[
+            "**Offensive coordinator and game planning:** explosive plays carry a real share of the gap between offenses, but a team's explosive rate carries over only partly, so the weekly plan should be built on efficiency on the other plays and treat a hot or cold month of big plays as mostly sample. An explosive run game allowed by an opponent is a steadier target than explosive passes allowed, which are close to noise within a season.",
+            "**Pro personnel and free agency:** the size of each big play does not repeat and the rate only partly does, so one season of long gains deserves heavy regression before it is paid for; the part of explosiveness that repeats beyond efficiency is the part worth scouting on film. This study is team-level, so for a single player it is a prior until the player version is built.",
+            "**Pro scouting and advance reports:** describe an opponent's big-play profile, but forecast it with its EPA per play; out of sample, explosive rate adds nothing to EPA per play for next season or the rest of this one.",
+            "**Front office:** a net explosive play a game is worth real margin (the key numbers above), but a one-season jump in big plays that is not backed by better efficiency on the other plays is the kind of improvement that tends to fade.",
+        ],
+        method_eq=[
+            r"$\text{EPA/play} = \dfrac{\sum_{\text{explosive}} \text{EPA}}{N} + \dfrac{\sum_{\text{other}} \text{EPA}}{N}$; share carried by explosive plays $= \dfrac{\operatorname{cov}(x_{\text{expl}}, x_{\text{total}})}{\operatorname{var}(x_{\text{total}})}$.",
+            r"$\text{margin per game} = \alpha + \beta_1\,\text{net explosive plays per game} + \beta_2\,\text{net EPA/play on other plays} + \varepsilon$.",
+            r"$\Delta R^2_{\text{oos}} = R^2_{\text{test}}(\text{EPA} + \text{explosive rate}) - R^2_{\text{test}}(\text{EPA})$, fit on 2018-2022, scored on 2023-2025 outcomes.",
+        ],
+        validation=lambda f: [
+            f"Four other cut-offs (run 12+ and dropback 25+, run 15+ and dropback 25+, any play 20+, any play 15+): offense explosive rate repeats less than offense EPA on the other plays under {f['robust_off_expl_below_non']} of {len(f['robustness_defs'])} definitions and defense under {f['robust_def_expl_below_non']} of {len(f['robustness_defs'])}; the share of net EPA differences carried by explosive plays runs {100 * f['robust_net_share_range'][0]:.0f}% to {100 * f['robust_net_share_range'][1]:.0f}%; the out-of-sample gain for offense runs {f['robust_off_gain_range'][0]:+.3f} to {f['robust_off_gain_range'][1]:+.3f}, and {'no definition gives an interval above zero' if f['robust_off_gain_ci_above_zero'] == 0 else str(f['robust_off_gain_ci_above_zero']) + ' of ' + str(len(f['robustness_defs'])) + ' give an interval above zero'}.".replace("-0.000", "0.000"),
+            f"Leaving out each outcome season in turn ({f['seasons']}, fit on the rest), next-season offense R² is {f['predict']['off']['loso_r2_epa']:.3f} from EPA and {f['predict']['off']['loso_r2_epa_expl']:.3f} with explosive rate added; net {f['predict']['net']['loso_r2_epa']:.3f} and {f['predict']['net']['loso_r2_epa_expl']:.3f}. This version lets later seasons predict earlier ones, so it is a check, not the test.",
+            f"Within a season, the same test from games 1-{f['early_games']} to games {f['early_games'] + 1} on ({f['within']['off']['n_test']} test team-seasons): offense gain {f['within']['off']['add_expl_to_epa']['delta'][0]:+.3f} ({f['within']['off']['add_expl_to_epa']['delta'][1]:+.3f} to {f['within']['off']['add_expl_to_epa']['delta'][2]:+.3f}), defense {f['within']['def']['add_expl_to_epa']['delta'][0]:+.3f} ({f['within']['def']['add_expl_to_epa']['delta'][1]:+.3f} to {f['within']['def']['add_expl_to_epa']['delta'][2]:+.3f}).",
+            f"Random game splits and the odd vs even week split agree: offense explosive rate {f['stability']['off_expl_rate']['split_half_r']:.2f} vs {f['stability']['off_expl_rate']['odd_even_r']:.2f}, defense {f['stability']['def_expl_rate']['split_half_r']:.2f} vs {f['stability']['def_expl_rate']['odd_even_r']:.2f}.",
+            f"Every interval resamples whole franchises ({f['boot']:,} draws); the out-of-sample interval refits the model on every draw, so it carries the training uncertainty too.",
+            "Logic tests on made-up data (`tests/test_explosive_plays.py`) check the explosive flag at its cut-offs, that the two EPA parts add up to the total, that the variance and Pratt shares add up, that a planted repeatable rate is found and a random one is not, and that the out-of-sample test credits a predictor that carries real signal and not one that is noise.",
+        ],
+        next=["Credit explosive plays to players (receiver, quarterback, back, play-caller) to see whose big-play ability carries over when he changes teams.",
+              "Adjust for opponents, to separate a defense's explosive plays allowed from its schedule.",
+              "Define explosive plays by EPA or success over expected instead of yards, and test whether that version repeats better."],
+        files={"repeatability.csv": "Every side and metric: split-half r with interval, odd/even r, k in plays and games, year-to-year r with interval",
+               "team_seasons.csv": "Every team-season: EPA per play, explosive rate, EPA on the other plays, the two EPA parts, point differential",
+               "prediction.csv": "Out-of-sample R² of each next-season model, offense, defense and net",
+               "robustness_definitions.csv": "The headline tests under four other explosive cut-offs",
+               "teams_<season>.csv": "The season in progress: each team's explosive rate and EPA on the other plays, raw and regressed, offense and defense"},
+    ),
+    "15-third-down-luck": dict(
+        short="Third Downs and the Red Zone",
+        tldr=lambda f: [
+            f"Third downs over expected are {f['third_label']}: a team's split-half r is {f['stability']['third_oe']['split_half_r']:.2f} (95% interval {f['stability']['third_oe']['split_half_ci'][0]:.2f} to {f['stability']['third_oe']['split_half_ci'][1]:.2f}) and year to year {f['stability']['third_oe']['yoy_r']:.2f}, so a full season is {100 * f['stability']['third_oe']['rel_17']:.0f}% signal; red-zone TD rate over expected is {f['rz_label']} (split-half {f['stability']['rz_oe']['split_half_r']:.2f}, a full season {100 * f['stability']['rz_oe']['rel_17']:.0f}% signal), so {_tdl_prior_meta(f)}.",
+            f"A first-half third-down edge is not a bill that comes due: with early-down offense held fixed it predicts the second half's third downs and EPA per play, and with point differential held fixed each +5 conversions per 100 attempts goes with {100 * 0.05 * f['predict']['win2']['coef']['t3_1c'][0]:+.1f} points of second-half win % ({100 * 0.05 * f['predict']['win2']['coef']['t3_1c'][1]:+.1f} to {100 * 0.05 * f['predict']['win2']['coef']['t3_1c'][2]:+.1f}); the red-zone edge predicts nothing.",
+            f"{f['current_season']} through Week {f['through_week']}: {', '.join(r['team'] for r in f['current']['fall_back'])} are running furthest above expectation and most likely to fall back; regressed, their edges shrink from {min(r['pts_pg_obs'] for r in f['current']['fall_back']):+.1f} to {max(r['pts_pg_obs'] for r in f['current']['fall_back']):+.1f} points a game to {min(r['pts_pg_reg'] for r in f['current']['fall_back']):+.1f} to {max(r['pts_pg_reg'] for r in f['current']['fall_back']):+.1f}, with intervals that reach zero.",
+        ],
+        question="Is beating expectation on third downs and in the red zone a skill a team keeps, or luck that fades?",
+        seasons=lambda f: f"{f['seasons'].split('-')[0]}-{f['current_season']}",
+        tags=["logistic model", "calibration", "split-half reliability", "empirical Bayes", "out-of-sample test", "franchise bootstrap"],
+        hero=("repeatability.png", "Within-season (split-half) and year-to-year correlation of each third-down and red-zone number, with 95% intervals resampling franchises."),
+        figs={1: [("third_down_calibration.png", "Third-down model on the held-out seasons: predicted against observed by decile, with the yards-to-go-only baseline.")],
+              2: [("red_zone_start.png", "Red-zone touchdown rate by the trip's start yard line, observed and modeled.")],
+              5: [("halves.png", "First 8 games against the rest of the season, third downs and red zone over expected.")],
+              8: [("teams_2026.png", "Every team this season: third-down and red-zone points over expected per game so far and regressed, with 95% intervals, alphabetical.")]},
+        key=lambda f: [
+            ("Third-down model Brier, held out: full / yards to go only / league rate", f"{f['third_model']['brier_full']:.4f} / {f['third_model']['brier_ytg']:.4f} / {f['third_model']['brier_const']:.4f}"),
+            ("Third downs over expected: split-half r (95% interval)", f"{f['stability']['third_oe']['split_half_r']:.2f} ({f['stability']['third_oe']['split_half_ci'][0]:.2f} to {f['stability']['third_oe']['split_half_ci'][1]:.2f})"),
+            ("Third downs over expected: year-to-year r", f"{f['stability']['third_oe']['yoy_r']:.2f} ({f['stability']['third_oe']['yoy_ci'][0]:.2f} to {f['stability']['third_oe']['yoy_ci'][1]:.2f})"),
+            ("Red-zone TD rate over expected: split-half r", f"{f['stability']['rz_oe']['split_half_r']:.2f} ({f['stability']['rz_oe']['split_half_ci'][0]:.2f} to {f['stability']['rz_oe']['split_half_ci'][1]:.2f})"),
+            ("Red-zone TD rate over expected: year-to-year r", f"{f['stability']['rz_oe']['yoy_r']:.2f} ({f['stability']['rz_oe']['yoy_ci'][0]:.2f} to {f['stability']['rz_oe']['yoy_ci'][1]:.2f})"),
+            ("Games to half signal: third downs / red zone", f"{f['stability']['third_oe']['k_games']:.0f} / {f['stability']['rz_oe']['k_games']:.0f}"),
+            ("Signal in a full season: third downs / red zone", f"{100 * f['stability']['third_oe']['rel_17']:.0f}% / {100 * f['stability']['rz_oe']['rel_17']:.0f}%"),
+            ("Value: third-down conversion (EPA) / red-zone TD over other trips (points)", f"{f['value_conversion_epa']:.2f} / {f['value_rz_td_points']:.2f}"),
+        ],
+        why=[
+            "**Pro scouting:** when an opponent's third-down rate is high, check it against expectation; about half of a season's edge is real, so prepare for a good third-down offense, but a red-zone touchdown streak is mostly bounces and should not change the goal-line plan by itself.",
+            "**Coaches' self-scout:** a red-zone slump over a few games says little about the red-zone package; third downs over expected say more, and early-down efficiency (which sets the distance) says the most.",
+            "**Front office evaluation:** at midseason, regress a team's record for its red-zone results before judging the roster or the staff; a third-down edge carries into the second half and should be credited, not discounted as luck.",
+        ],
+        method_eq=[
+            r"$P(\text{convert}) = \sigma(\beta^\top x)$, $x$ = distance, field position, score, quarter, clock, pass rate; $\text{over expected} = \frac{1}{n}\sum_i (y_i - \hat p_i)$.",
+            r"From a split-half $r$ on halves of $n_h$ attempts, $k = n_h\,\dfrac{1 - r}{r}$; after $n$ attempts the regressed edge is $\dfrac{n}{n + k}\,x$.",
+            r"Interval on the true edge: $\pm 1.96\,\sqrt{\tau^2 \left(1 - \tfrac{n}{n + k}\right)}$, with $\tau^2 = r \cdot \mathrm{Var}(\text{half})$.",
+        ],
+        validation=lambda f: [
+            f"Third-down model fit on {f['model_train']} and scored on {f['third_model']['test_n']:,} third downs in {f['model_test']}: Brier {f['third_model']['brier_full']:.4f}, log loss {f['third_model']['logloss_full']:.4f} (yards to go only {f['third_model']['logloss_ytg']:.4f}, league rate {f['third_model']['logloss_const']:.4f}); calibration intercept {f['third_model']['cal_intercept']:+.3f}, slope {f['third_model']['cal_slope']:.3f}.",
+            f"Red-zone model fit on {f['model_train']}, scored on {f['rz_model']['test_n']:,} trips in {f['model_test']}: Brier {f['rz_model']['brier']:.4f} against {f['rz_model']['brier_const']:.4f} for the league rate.",
+            f"Random game splits and odd vs even weeks agree: third downs {f['stability']['third_oe']['split_half_r']:.2f} vs {f['stability']['third_oe']['odd_even_r']:.2f}, red zone {f['stability']['rz_oe']['split_half_r']:.2f} vs {f['stability']['rz_oe']['odd_even_r']:.2f}. The 2022-25 odd vs even numbers ({f['stability']['third_oe']['odd_even_2022_r']:.2f} and {f['stability']['rz_oe']['odd_even_2022_r']:.2f}) reproduce my weekly database's.",
+            f"Signal share from a second route: the season-level spread of third downs over expected is {100 * f['third_season_sd']:.1f} per 100 against {100 * f['third_noise_sd']:.1f} from chance alone, {100 * f['third_signal_share_season']:.0f}% signal; red zone {100 * f['rz_season_sd']:.1f} against {100 * f['rz_noise_sd']:.1f}, {100 * f['rz_signal_share_season']:.0f}%. Both match the split-half figures.",
+            f"Empirical Bayes tested out of sample: k fit on {f['eb_train']}, used on {f['eb_test']} ({f['halves_test_n']} team-seasons) to forecast games {f['early_games'] + 1} on; the slope seen ({f['eb_forecast']['third_oe']['obs_slope']:.2f} third downs, {f['eb_forecast']['rz_oe']['obs_slope']:.2f} red zone) against the reliability predicted ({f['eb_forecast']['third_oe']['mean_reliability']:.2f} and {f['eb_forecast']['rz_oe']['mean_reliability']:.2f}).",
+            "Logic tests on made-up data (`tests/test_third_down_luck.py`) check that the split-half engine recovers a known reliability and finds none in pure noise, that splits keep games whole, that the regressed estimate and its interval follow k, that the Brier and calibration helpers score a known model correctly, and that the saved findings are consistent with each other.",
+        ],
+        next=["Add an opponent term to the third-down model (the defense's third downs over expected allowed, regressed) and a red-zone expectation by down and distance at each snap.",
+              "Split third downs by pass and run and by distance band to see where the repeatable part lives.",
+              "Price a conversion by its own EPA swing instead of the league average, and carry the regressed edges into a weekly win projection."],
+        files={"stability.csv": "Every number: split-half r (random and odd/even, all seasons and 2022-25), year-to-year r, k in attempts and games, full-season signal share",
+               "team_seasons.csv": "Every team-season 2006-2025: third downs and red zone over expected and raw, offense and defense, with volumes",
+               "team_games.csv": "Every team-game: third-down attempts, conversions and expected; red-zone trips, touchdowns and expected; EPA; result",
+               "halves.csv": "Every team-season split into games 1-8 and the rest: the over-expected numbers, EPA per play and win %",
+               "third_down_calibration.csv": "Held-out calibration by decile, full model and yards to go only",
+               "red_zone_calibration.csv": "Held-out red-zone calibration in five bins",
+               "red_zone_by_start.csv": "Trips, touchdown rate and modeled chance by start yard line",
+               "teams_<season>.csv": "The season in progress: every team's observed and regressed third-down and red-zone edges with intervals, in points per game"},
+    ),
+    "16-two-point-decisions": dict(
+        short="Two-Point Decisions",
+        tldr=lambda f: [
+            ("Inconclusive: study 02's win-probability model is not precise enough at one-point steps to grade try calls. "
+             if not f["hypothesis_testable"] else "")
+            + f"It charges {f['charged_calls']:,} calls since {f['seasons'][:4]}, {_pct(f['share_lost_from_kicking'])} of the points for kicking, but {_pct(f['bench']['charged_bench_under_quarter_point'])} of all the points it charges sit on calls a smooth benchmark puts under a quarter of a point, "
+            f"so my bet that coaches kick too often is {'untested' if not f['hypothesis_testable'] else 'tested'} and the team card (odd vs even weeks r = {f['card_split_half_r'][0]:.2f}, {f['card_split_half_r'][1]:.2f} to {f['card_split_half_r'][2]:.2f}) does not rank anyone.",
+            f"The rates are solid: a two-point try converts {_pct(f['two_rate'][0], 1)} of the time (95% interval {_pct(f['two_rate'][1], 1)} to {_pct(f['two_rate'][2], 1)}, {f['two_n']:,} tries since 2015), with no measurable difference by era (p = {f['two_era_chi2_p']:.2f}) or team (p = {f['two_by_team']['chi2_p']:.2f}). "
+            f"Held out on {f['holdout']['test']} it converted {_pct(f['holdout']['two']['test_rate'][0], 1)} against {_pct(f['holdout']['two']['train_rate'], 1)} predicted; extra points are made {_pct(f['pat_rate'][0], 1)} of the time and the distance-and-roof model only ties the league rate and loses to a plain distance table.",
+            f"Late in games the model's one-point steps {'miss' if abs((f['late_steps']['-1'][4] - f['late_steps']['-2'][4]) - (f['late_steps']['-1'][1] - f['late_steps']['-2'][1])) > 0.03 else 'match'} real win rates (down 2 to down 1 it adds {100 * (f['late_steps']['-1'][4] - f['late_steps']['-2'][4]):.0f} points, the data {100 * (f['late_steps']['-1'][1] - f['late_steps']['-2'][1]):.1f}), and the data alone are too thin to settle those spots. "
+            "The fix is a win-probability model built to be smooth in score; until then, only the call-sheet cells where both models agree are worth carrying.",
+        ],
+        question="After a touchdown, when should a team go for two, and who loses win probability by getting it wrong?",
+        seasons=lambda f: f["rate_seasons"],
+        tags=["win probability", "decision analysis", "game bootstrap", "Wilson intervals", "out-of-sample test"],
+        hero=("call_sheet.png", "Go for two (green) or kick (orange) by score margin and minutes left in the fourth quarter, even teams; a letter only where 95% of refits and the smooth benchmark pick the same side."),
+        figs={1: [("rates_by_season.png", "Two-point and extra-point success by season, with 95% Wilson intervals."),
+                  ("two_point_by_team.png", "Each team's two-point rate against its number of tries; the shaded band is where 95% of teams would land if all had the league rate.")],
+              3: [("holdout_rates.png", "Both success-rate models on 2024 on, fit on 2015-2023: predicted against actual with 95% intervals.")],
+              8: [("compliance.png", "How often teams went for two in the model's clear go-for-two spots and in its clear kick spots, by season.")],
+              11: [("team_card.png", "Win-probability points the model charged per game on try calls, this season, with 90% intervals.")]},
+        tables=lambda f: {6: ["**The late-game steps.** Team with the ball, first and ten between its own 15 and 40, 1 to 5 minutes left, 2006-" + str(f["current_season"] - 1) + ". Real win rate with a 95% Wilson interval against the model's average.\n\n"
+                               + "| Margin of the team with the ball | Plays | Won | 95% interval | Model |\n|---|---|---|---|---|\n"
+                               + "\n".join(f"| {int(k):+d} | {v[0]:,} | {_pct(v[1], 1)} | {_pct(v[2], 1)} to {_pct(v[3], 1)} | {_pct(v[4], 1)} |" for k, v in sorted(f["late_steps"].items(), key=lambda x: int(x[0])))],
+                          11: ["**The costliest try calls of " + str(f["card_season"]) + " by the model.** Score is the scoring team's score after the touchdown, before the try. Refit range: 5th to 95th percentile of the miss across the refits. Benchmark: the same miss under the smooth benchmark (0.00 means the benchmark says the call was the better one).\n\n"
+                               + "| Week | Game | Team | Quarter, clock | Score | Call | Model says | WP points charged | Refit range | Benchmark | Try made |\n|---|---|---|---|---|---|---|---|---|---|---|\n"
+                               + "\n".join(f"| {c['week']} | {c['game']} | {c['team']} | Q{c['qtr']}, {c['clock']} | {c['score']} | {'Kick' if c['choice'] == 'kick' else 'Two'} | "
+                                           f"{'Kick' if c['rec'] == 'kick' else 'Two'} | {c['wp_lost']:.2f} | {c['refit_range'][0]:.2f} to {c['refit_range'][1]:.2f} | {c['bench_gap']:.2f} | {'yes' if c['made'] else 'no'} |" for c in f["costliest"]),
+                               ("**Charged by both the model and the benchmark, " + str(f["card_season"]) + ".**\n\n"
+                                + "| Week | Game | Team | Quarter, clock | Score | Call | Model says | WP points (model) | Benchmark | Try made |\n|---|---|---|---|---|---|---|---|---|---|\n"
+                                + "\n".join(f"| {c['week']} | {c['game']} | {c['team']} | Q{c['qtr']}, {c['clock']} | {c['score']} | {'Kick' if c['choice'] == 'kick' else 'Two'} | "
+                                            f"{'Kick' if c['rec'] == 'kick' else 'Two'} | {c['wp_lost']:.2f} | {c['bench_gap']:.2f} | {'yes' if c['made'] else 'no'} |" for c in f["costliest_agreed"]))
+                               if f["costliest_agreed"] else "No " + str(f["card_season"]) + " call is charged by both the model and the benchmark."]},
+        key=lambda f: [
+            ("Two-point conversion rate since 2015 (95% interval)", f"{_pct(f['two_rate'][0], 1)} ({_pct(f['two_rate'][1], 1)} to {_pct(f['two_rate'][2], 1)})"),
+            ("Extra-point make rate since 2015 (95% interval)", f"{_pct(f['pat_rate'][0], 1)} ({_pct(f['pat_rate'][1], 1)} to {_pct(f['pat_rate'][2], 1)})"),
+            ("Two-point rate differs by era / by team (p)", f"{f['two_era_chi2_p']:.2f} / {f['two_by_team']['chi2_p']:.2f}"),
+            (f"Two-point rate held out, {f['holdout']['test']} (predicted)", f"{_pct(f['holdout']['two']['test_rate'][0], 1)} ({_pct(f['holdout']['two']['train_rate'], 1)})"),
+            ("Extra points held out: made (predicted)", f"{_pct(f['holdout']['pat']['actual'], 1)} ({_pct(f['holdout']['pat']['predicted'], 1)})"),
+            ("Tries scored, regulation", f"{f['n_tries']:,}"),
+            ("Charged calls: kicks / two-point tries", f"{f['charged_kicked']:,} / {f['charged_went']:,}"),
+            ("Share of charged win probability from kicking (model)", _pct(f["share_lost_from_kicking"])),
+            ("Charged points on calls the benchmark puts under 0.25 points", _pct(f["bench"]["charged_bench_under_quarter_point"])),
+            ("Calls charged by both the model and the benchmark", f"{f['bench']['agreed_calls']:,}"),
+            ("Median standard error of the go-for-two margin (WP points)", f"{f['median_two_boost_se']:.2f}"),
+            ("Team card, odd vs even weeks r (95% interval)", f"{f['card_split_half_r'][0]:.2f} ({f['card_split_half_r'][1]:.2f} to {f['card_split_half_r'][2]:.2f})"),
+            ("Team card, year-to-year r", f"{f['card_yoy_r'][0]:.2f} ({f['card_yoy_r'][1]:.2f} to {f['card_yoy_r'][2]:.2f})"),
+        ],
+        why=[
+            "**Head coach's call sheet and game management:** the call sheet (hero figure, `call_sheet.csv`) is the two-point chart a coach carries, with a letter only where two different win-probability models agree; blank cells are coin flips where the staff's read of the matchup should decide.",
+            "**Post-game review:** every try graded against the better option and charged only when the miss survives the refits. This study shows why a review should also check the grade against a second model before blaming a call: most of what one model charges here is the model.",
+            "**Analytics staff:** the two-point rate (one league number, no team or era effect) and the extra-point rate are ready to use; the win-probability model needs to be smooth in score before it grades tries, and finding 6 is the test it has to pass.",
+            "**Front office:** the team card does not repeat and is built on the model's steps, so it is not a basis for judging a head coach.",
+        ],
+        method_eq=[
+            r"$\text{WP}_{\text{kick}} = P(\text{make})\cdot \text{WP}(+1) + \big(1 - P(\text{make})\big)\cdot \text{WP}(+0)$",
+            r"$\text{WP}_{\text{two}} = P(\text{convert})\cdot \text{WP}(+2) + \big(1 - P(\text{convert})\big)\cdot \text{WP}(+0)$, where $\text{WP}(+k) = 1 - \text{WP}_{\text{opponent}}(\text{kickoff start, margin} -(d + k))$",
+            r"Go for two when $P(\text{convert}) > P(\text{make})\,\dfrac{\text{WP}(+1) - \text{WP}(+0)}{\text{WP}(+2) - \text{WP}(+0)}$. A call is charged $|\text{WP}_{\text{two}} - \text{WP}_{\text{kick}}|$ only when that gap is at least 1 point and its 5th percentile across refits is above zero.",
+        ],
+        validation=lambda f: [
+            f"Win-probability model: study 02's code and settings; trained through 2023 it scores Brier {f['wp']['brier_ours']:.4f} on {f['wp']['test_plays']:,} plays of 2024-25 (nflfastR {f['wp']['brier_nflfastR']:.4f}).",
+            f"The model's value of the try's points is checked against made and missed tries (finding 4): for extra points the model's value minus the real gap is {100 * f['point_value']['production']['kick']['overstatement'][0]:+.1f} points ({100 * f['point_value']['production']['kick']['overstatement'][1]:+.1f} to {100 * f['point_value']['production']['kick']['overstatement'][2]:+.1f}).",
+            f"Both success-rate models are fit on {f['holdout']['train']} and scored on {f['holdout']['test']} with Brier score and log loss against baselines, 95% intervals from resampling games (finding 3); calibration by distance and roof is in `holdout_pat_calibration.csv`.",
+            f"A bot built from the training-season rates rescored every {f['holdout']['test']} try (finding 10): {_pct(f['holdout']['flips']['rates'][0], 1)} of recommendations change; with the win-probability model also held out, {_pct(f['holdout']['flips']['rates_and_wp'][0], 1)}.",
+            f"Model-form check (findings 5 and 6): every try rescored with a smooth benchmark, and the model's late-game one-point steps compared with real win rates. " + ("The model fails it: most of what it charges, the benchmark does not." if not f["hypothesis_testable"] else "The benchmark confirms most of what the model charges."),
+            f"The win-probability model and both rates are refit on {f['n_boot']} resamples of games; a call is charged only when its miss holds in 95% of them. The charged count at 0.5, 1 and 2-point lines and with the refit average as the point estimate are reported.",
+            f"The team card is tested for repeatability before it is read: odd vs even weeks r = {f['card_split_half_r'][0]:.2f}, year to year r = {f['card_yoy_r'][0]:.2f}, with 95% intervals from resampling teams.",
+            "Logic tests on made-up data (`tests/test_two_point_decisions.py`) check the try arithmetic against a closed-form model, the break-even rate, the grading rule, the one-try-per-touchdown rule, the extra-point model, the rate tests and the benchmark.",
+        ],
+        next=["A win-probability model built to be smooth in score (more trees with a smaller learning rate, or a score term fit outside the trees), tested on the late-game steps in finding 6 before it grades a single try.",
+              "Team inputs: a club's own two-point success by play call and its kicker's make rate, shrunk toward the league.",
+              "Overtime tries and the end of the first half."],
+        files={"tries_scored.parquet": "Every try after a touchdown since 2018 with WP for each option, the margin, its refit standard error, the charge and the benchmark's margin",
+               "costliest_calls_current_season.csv": "The current season's ten costliest charged calls by the model, with the benchmark's view",
+               "team_card.csv": "WP points lost per game by team and season, with 90% intervals",
+               "compliance_by_season.csv": "Clear go-for-two and clear kick spots by season and how often teams went for two, with Wilson intervals",
+               "call_sheet.csv": "The call sheet: go-for-two margin by score and minutes left, with the refit range and the benchmark's margin",
+               "rates_by_season.csv": "Two-point and extra-point success by season with Wilson intervals",
+               "two_point_by_team.csv": "Two-point tries and conversions by team over the full seasons graded",
+               "holdout_pat_calibration.csv": "Held-out extra points: predicted against made by distance and roof, with counts",
+               "holdout_tries.parquet": "Every test-season try with the production and the training-seasons-only recommendation"},
+    ),
+    "17-short-yardage": dict(
+        headline=0,
+        short="Short Yardage",
+        tldr=lambda f: [
+            f"On 3rd and 4th down with 1-2 yards to go, a quarterback sneak converts {_pct(f['adjusted']['sneak'][0])} in the same situations where a non-QB run converts {_pct(f['adjusted']['run'][0])} and a pass {_pct(f['adjusted']['pass'][0])}: an edge of {100 * f['sneak_minus_run'][0]:+.1f} points over the run (95% interval {100 * f['sneak_minus_run'][1]:+.1f} to {100 * f['sneak_minus_run'][2]:+.1f}), {f['n_by_kind']['sneak']:,} sneaks, {f['seasons']}.",
+            (f"The Eagles' sneak converts {_pct(f['eagles']['push_era']['phi_rate'], 1)} since {f['push_from']} against {_pct(f['eagles']['push_era']['other_rate'], 1)} for other teams' sneaks, {100 * f['eagles']['push_era']['diff_adjusted'][0]:+.1f} points adjusted (95% interval {100 * f['eagles']['push_era']['diff_adjusted'][1]:+.1f} to {100 * f['eagles']['push_era']['diff_adjusted'][2]:+.1f}, permutation p = {f['eagles']['push_era']['perm_p']:.2f})"
+             + (": my bet on an Eagles edge failed, and team sneak rates show no sign of repeating year to year (r = " + f"{f['stability']['yoy_r'][0]:+.2f}, 95% interval {f['stability']['yoy_r'][1]:+.2f} to {f['stability']['yoy_r'][2]:+.2f})." if f['eagles']['push_era']['perm_p'] >= 0.05 else ".")),
+            f"Their edge was volume: a sneak on most of their 3rd/4th-and-1 plays, {f['value_basis']['phi_sneaks_per_game']:.2f} a game, which at the league sneak's edge is worth {f['value']['league_sneak_vs_run']['wins_per_season']:.2f} wins (95% interval {f['value']['league_sneak_vs_run']['wins_per_season_ci'][0]:.2f} to {f['value']['league_sneak_vs_run']['wins_per_season_ci'][1]:.2f}) and {f['value']['league_sneak_vs_run']['points_per_season']:.0f} points a season. The push sneak is legal in {f['current_season']} (a 2025 ban failed {f['rule_status']['vote_2025_for']}-{f['rule_status']['vote_2025_against']}, {f['rule_status']['votes_needed']} needed; no 2026 proposal; checked {f['rule_status']['checked']}).",
+        ],
+        question="What is a quarterback sneak worth on 3rd and 4th and short, and is the Eagles' push sneak better than everyone else's?",
+        seasons=lambda f: f["seasons"],
+        tags=["play-by-play", "standardized logit", "game bootstrap", "permutation test", "win probability", "hypothesis failed"],
+        hero=("conversion_by_play_type.png", "Conversion on 3rd and 4th down with 1 and 2 yards to go, by play type, with 95% intervals."),
+        figs={3: [("usage_by_season.png", "Share of 3rd- and 4th-and-1 plays that were quarterback sneaks, the Eagles and the rest of the league, by season.")],
+              4: [("eagles_vs_league.png", "Sneak conversion rate by season, the Eagles and the rest of the league, with 95% intervals."),
+                  ("team_funnel.png", "Every team's sneaks since 2022 against the range a league-average team would land in by chance.")],
+              6: [("go_line.png", "The conversion chance needed to go for it on 4th and 1 at each yard line, on study 02's win-probability model and on expected points.")]},
+        key=lambda f: [
+            ("Converted, same situations: sneak / non-QB run / pass", f"{_pct(f['adjusted']['sneak'][0], 1)} / {_pct(f['adjusted']['run'][0], 1)} / {_pct(f['adjusted']['pass'][0], 1)}"),
+            ("Sneak minus non-QB run (95% interval)", f"{100 * f['sneak_minus_run'][0]:+.1f} pts ({100 * f['sneak_minus_run'][1]:+.1f} to {100 * f['sneak_minus_run'][2]:+.1f})"),
+            ("Sneak minus non-QB run, 4th down / goal line", f"{100 * f['slices']['4th_down']['sneak_minus_run'][0]:+.1f} / {100 * f['slices']['goal_line']['sneak_minus_run'][0]:+.1f} pts"),
+            (f"Eagles' sneaks since {f['push_from']}: converted", f"{f['eagles']['push_era']['phi_conv']} of {f['eagles']['push_era']['phi_n']} ({_pct(f['eagles']['push_era']['phi_rate'], 1)})"),
+            ("Eagles minus other teams' sneaks, adjusted (95% interval)", f"{100 * f['eagles']['push_era']['diff_adjusted'][0]:+.1f} pts ({100 * f['eagles']['push_era']['diff_adjusted'][1]:+.1f} to {100 * f['eagles']['push_era']['diff_adjusted'][2]:+.1f}); p = {f['eagles']['push_era']['perm_p']:.2f}"),
+            ("Team sneak rate, year-to-year r", f"{f['stability']['yoy_r'][0]:+.2f} ({f['stability']['yoy_r'][1]:+.2f} to {f['stability']['yoy_r'][2]:+.2f})"),
+            ("A conversion is worth: 3rd down / 4th down (expected points)", f"{f['swing']['ep_3rd']:.1f} / {f['swing']['ep_4th']:.1f}"),
+            ("Sneak edge at the Eagles' volume: wins / points a season", f"{f['value']['league_sneak_vs_run']['wins_per_season']:.2f} / {f['value']['league_sneak_vs_run']['points_per_season']:.0f}"),
+            ("4th-and-1 break-even at midfield: win probability / expected points", f"{_pct(f['go_line']['breakeven_wp_at']['50'])} / {_pct(f['go_line']['breakeven_ep_at']['50'])}"),
+        ],
+        why=[
+            "**Head coach and game management:** the fourth-down chart should carry the team's own short-yardage play. With a sneak converting far more often than a handoff on 4th and 1, going is right almost anywhere on expected points; the chart is only as good as the conversion chance it is given.",
+            "**Offensive staff and offensive line personnel:** the sneak's edge comes from the play, not from one team, so the question for a staff is whether its quarterback, center and guards can run it often, not whether they can run it better than the Eagles. Interior line mass and the quarterback's comfort under center are what to weigh.",
+            "**Pro scouting and advance scouting:** an opponent's sneak rate on 3rd and 1 is a tendency worth a defensive call; its conversion rate on a season of sneaks is mostly noise, so the scouting report should not sell a team's sneak as unstoppable on one year's numbers.",
+            "**League and rules:** the play narrowly survived a 2025 vote and drew no 2026 proposal; a club that leans on it should plan for the rule changing, and this page prices what that would cost.",
+        ],
+        method_eq=[
+            r"$\Pr(\text{convert}) = \text{logit}^{-1}(\alpha + \beta_{\text{play type}} + \gamma_{\text{distance}} + \delta_{\text{field position}} + \eta\,\text{4th} + \lambda\,\text{spread} + \tau_{\text{season}})$; adjusted rate for type $k$ = mean over all plays of the prediction with type set to $k$.",
+            r"Value per attempt $= \Delta p \times (V_{\text{convert}} - V_{\text{fail}})$, with $V$ in expected points or win probability; per season $=$ value per attempt $\times$ sneaks per game $\times 17$.",
+            r"Break-even on 4th down: $p^* = \dfrac{V_{\text{best kick}} - V_{\text{fail}}}{V_{\text{convert}} - V_{\text{fail}}}$; go when $p > p^*$.",
+        ],
+        validation=lambda f: [
+            f"Refit on sneaks and non-QB runs only, the sneak's edge holds in {len(f['robustness'])} versions (main, Eagles left out, {f['push_from']}-{f['current_season']} only, before {f['push_from']} only, strict up-the-middle sneaks, goal line left out, penalty plays left out, regular season only, botched under-center snaps counted as failed sneaks): {min(r['edge'] for r in f['robustness']) * 100:+.1f} to {max(r['edge'] for r in f['robustness']) * 100:+.1f} points, every interval above zero." if all(r['lo'] > 0 for r in f['robustness']) else
+            f"Refit on sneaks and non-QB runs only, the sneak's edge in {len(f['robustness'])} versions runs {min(r['edge'] for r in f['robustness']) * 100:+.1f} to {max(r['edge'] for r in f['robustness']) * 100:+.1f} points; {sum(r['lo'] > 0 for r in f['robustness'])} intervals are above zero.",
+            f"The Eagles test is run three ways that agree: a game bootstrap of the adjusted gap, a permutation test within season and distance ({f['n_perm']:,} shuffles, p = {f['eagles']['push_era']['perm_p']:.2f}), and a chi-square test of whether any team's sneak rate stands out (p = {f['teams_push_era']['p']:.2f}; {f['teams_push_era']['p_without_phi']:.2f} without the Eagles).",
+            f"Stability before value: team sneak rates show no sign of repeating year to year (r = {f['stability']['yoy_r'][0]:+.2f}, 95% interval {f['stability']['yoy_r'][1]:+.2f} to {f['stability']['yoy_r'][2]:+.2f}, intervals resample teams) or between odd and even weeks (r = {f['stability']['split_half_r']:+.2f}), so I price the play, not a team's skill at it.",
+            f"The sneak definition is checked against the play text: {f['definition_check']['share_5plus'] * 100:.1f}% of counted sneaks gained 5+ yards, and the sample of counted and excluded plays is in `sneak_definition_sample.csv`.",
+            f"The go line is drawn twice, on study 02's win-probability model and on expected points; they disagree in the offense's own half, where the win-probability model values a punt above a sure first down at {f['go_line']['own_half_spots_wp_never_go']} of {f['go_line']['own_half_spots']} spots. I report both and flag the first as a model weakness.",
+            "Logic tests on made-up plays (`tests/test_short_yardage.py`) check the sneak definition, the conversion rule, the break-even formula, the permutation test and the standardized rates.",
+        ],
+        next=["Add participation data (formation and personnel) to tell a push sneak from a plain one and to count plays wiped out by penalties.",
+              "Fix the field-position compression in study 02's win-probability model that the own-half go line exposed, then redraw this line.",
+              "Price the 2nd-down and 1st-and-goal sneaks the Eagles also run, and the cost of a sneak ban for each team's short-yardage plan."],
+        files={"conversion_by_play_type.csv": "Raw conversion by play type and distance with Wilson 95% intervals",
+               "robustness_sneak_edge.csv": "The sneak-minus-run edge under each sample and definition, with game-bootstrap intervals",
+               "usage_by_season.csv": "Sneak share of 3rd/4th-and-1 plays and sneaks per game, the Eagles and the rest of the league, by season",
+               "sneak_conversion_by_season.csv": "Sneak conversion by season, the Eagles and the rest, with 95% intervals",
+               "team_sneaks_push_era.csv": "Every team's sneaks since 2022: attempts, conversions, raw and shrunk rates",
+               "go_line_4th_and_1.csv": "4th and 1 at every yard line: conversion model, win probability after converting, failing and kicking, and both break-evens",
+               "fourth_and_one_calls.csv": "Every real 4th and 1 since 2018 with the bot's break-even and call",
+               "ep_first_and_ten.csv": "Expected points of a 1st-and-10 by yard line, used for the expected-points break-even",
+               "sneak_definition_sample.csv": "A random sample of plays counted as sneaks and of under-center quarterback runs not counted, with the play text",
+               "models.txt": "The conversion logit with errors clustered by game"},
     ),
 }
