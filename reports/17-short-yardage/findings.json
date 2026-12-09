@@ -1,0 +1,722 @@
+{
+ "seasons": "2018-2026",
+ "current_season": 2026,
+ "team": "PHI",
+ "push_from": 2022,
+ "current_through_week": 13,
+ "rule_status": {
+  "checked": "2026-12-08",
+  "status_2025": "legal: the Packers' proposal to ban pushing or pulling the runner failed at the owners' meeting in Minneapolis on May 21, 2025",
+  "vote_2025_for": 22,
+  "vote_2025_against": 10,
+  "votes_needed": 24,
+  "status_2026": "legal: no team submitted a proposal to ban or change it before the 2026 rule-proposal deadline, and it was not on the agenda of the annual meeting in March 2026",
+  "sources": [
+   [
+    "Associated Press via ABC7, 'NFL receives no tush push ban proposal this year after effort last year to ban it failed'",
+    "2026-02-25",
+    "https://abc7.com/post/nfl-receives-no-tush-push-ban-proposal-year-effort-last-failed/18649378/"
+   ],
+   [
+    "Fox Sports, '2026 NFL Rule Changes: Tush Push to Stay; 5 Proposals to be Voted on'",
+    "2026-03-25",
+    "https://www.foxsports.com/stories/nfl/2026-nfl-rule-changes-tush-push-stay-5-proposals-voted"
+   ],
+   [
+    "NPR, 'The tush push lives on. NFL teams vote to keep the controversial play'",
+    "2025-05-21",
+    "https://www.npr.org/2025/05/21/nx-s1-5406206/nfl-tush-push-ban-owners-vote-football"
+   ]
+  ]
+ },
+ "news": {
+  "checked": "2026-12-08",
+  "phi_qb": "Jalen Hurts went on injured reserve on Oct. 17, 2026 with blood clots and is out for the season; the Eagles started Tanner McKee in Weeks 6-8 and Joe Milton from Week 9"
+ },
+ "n_boot": 300,
+ "n_perm": 5000,
+ "n_plays": 16251,
+ "n_games": 2415,
+ "n_by_kind": {
+  "sneak": 1628,
+  "qb_run": 694,
+  "run": 7231,
+  "pass": 6698
+ },
+ "definition_check": {
+  "sneaks": 1628,
+  "middle": 1304,
+  "guard_gap": 324,
+  "sneaks_gaining_5plus": 23,
+  "under_center_qb_runs_outside_guards": 121,
+  "outside_runs_gaining_5plus_share": 0.331,
+  "under_center_qb_runs_no_location": 51,
+  "no_location_converted": 0.098,
+  "shotgun_qb_inside_runs": 144,
+  "desc_says_sneak": 14,
+  "desc_says_sneak_last": 2021,
+  "share_5plus": 0.0141,
+  "sample_counted": 30,
+  "sample_excluded": 15
+ },
+ "raw": {
+  "sneak_1": [
+   0.8442,
+   0.8255,
+   0.8612,
+   1585
+  ],
+  "sneak_2": [
+   0.6512,
+   0.5017,
+   0.7758,
+   43
+  ],
+  "qb_run_1": [
+   0.7153,
+   0.6713,
+   0.7555,
+   439
+  ],
+  "qb_run_2": [
+   0.6824,
+   0.6229,
+   0.7364,
+   255
+  ],
+  "run_1": [
+   0.6919,
+   0.6795,
+   0.7041,
+   5421
+  ],
+  "run_2": [
+   0.5851,
+   0.5622,
+   0.6076,
+   1810
+  ],
+  "pass_1": [
+   0.5919,
+   0.5731,
+   0.6105,
+   2654
+  ],
+  "pass_2": [
+   0.5663,
+   0.5509,
+   0.5815,
+   4044
+  ]
+ },
+ "adjusted": {
+  "sneak": [
+   0.8236,
+   0.8034,
+   0.8445
+  ],
+  "qb_run": [
+   0.703,
+   0.6692,
+   0.7422
+  ],
+  "run": [
+   0.6555,
+   0.6443,
+   0.6668
+  ],
+  "pass": [
+   0.5937,
+   0.5802,
+   0.6061
+  ]
+ },
+ "sneak_minus_run": [
+  0.1681,
+  0.1466,
+  0.1906
+ ],
+ "sneak_minus_pass": [
+  0.2299,
+  0.206,
+  0.255
+ ],
+ "sneak_minus_qb_run": [
+  0.1206,
+  0.0793,
+  0.1585
+ ],
+ "slices": {
+  "1_yard": {
+   "n": 10099,
+   "n_sneak": 1585,
+   "rates": {
+    "sneak": 0.8437,
+    "qb_run": 0.7181,
+    "run": 0.6898,
+    "pass": 0.5964
+   },
+   "sneak_minus_run": [
+    0.1544,
+    0.1342,
+    0.1729
+   ]
+  },
+  "2_yards": {
+   "n": 6152,
+   "n_sneak": 43,
+   "rates": {
+    "sneak": 0.6556,
+    "qb_run": 0.6814,
+    "run": 0.5885,
+    "pass": 0.5647
+   },
+   "sneak_minus_run": [
+    0.0649,
+    -0.0772,
+    0.205
+   ]
+  },
+  "goal_line": {
+   "n": 1637,
+   "n_sneak": 139,
+   "rates": {
+    "sneak": 0.6763,
+    "qb_run": 0.5726,
+    "run": 0.5441,
+    "pass": 0.5114
+   },
+   "sneak_minus_run": [
+    0.129,
+    0.037,
+    0.2138
+   ]
+  },
+  "4th_down": {
+   "n": 3597,
+   "n_sneak": 563,
+   "rates": {
+    "sneak": 0.793,
+    "qb_run": 0.7305,
+    "run": 0.6545,
+    "pass": 0.5968
+   },
+   "sneak_minus_run": [
+    0.1313,
+    0.088,
+    0.1823
+   ]
+  },
+  "3rd_down": {
+   "n": 12654,
+   "n_sneak": 1065,
+   "rates": {
+    "sneak": 0.8433,
+    "qb_run": 0.6962,
+    "run": 0.6566,
+    "pass": 0.5908
+   },
+   "sneak_minus_run": [
+    0.1711,
+    0.1467,
+    0.1984
+   ]
+  }
+ },
+ "robustness": [
+  {
+   "version": "all plays (main)",
+   "n": 8859,
+   "n_sneak": 1628,
+   "edge": 0.1567,
+   "lo": 0.1337,
+   "hi": 0.1784
+  },
+  {
+   "version": "Eagles left out",
+   "n": 8536,
+   "n_sneak": 1474,
+   "edge": 0.1515,
+   "lo": 0.1313,
+   "hi": 0.17
+  },
+  {
+   "version": "2022-2026 only",
+   "n": 5176,
+   "n_sneak": 1073,
+   "edge": 0.1451,
+   "lo": 0.1183,
+   "hi": 0.17
+  },
+  {
+   "version": "2018-2021 only",
+   "n": 3683,
+   "n_sneak": 555,
+   "edge": 0.1781,
+   "lo": 0.1516,
+   "hi": 0.2083
+  },
+  {
+   "version": "strict: charted up the middle only",
+   "n": 8535,
+   "n_sneak": 1304,
+   "edge": 0.1569,
+   "lo": 0.1411,
+   "hi": 0.1814
+  },
+  {
+   "version": "goal line left out",
+   "n": 8038,
+   "n_sneak": 1489,
+   "edge": 0.16,
+   "lo": 0.1354,
+   "hi": 0.1782
+  },
+  {
+   "version": "penalty plays left out",
+   "n": 8780,
+   "n_sneak": 1622,
+   "edge": 0.1596,
+   "lo": 0.1351,
+   "hi": 0.1791
+  },
+  {
+   "version": "regular season only",
+   "n": 8469,
+   "n_sneak": 1544,
+   "edge": 0.1571,
+   "lo": 0.1341,
+   "hi": 0.1785
+  },
+  {
+   "version": "botched under-center QB plays counted as sneaks",
+   "n": 8910,
+   "n_sneak": 1679,
+   "edge": 0.1328,
+   "lo": 0.1085,
+   "hi": 0.1564
+  }
+ ],
+ "usage": {
+  "2018": {
+   "league_share_1yd": 0.1234,
+   "phi_share_1yd": 0.2286,
+   "league_sneaks": 124,
+   "phi_sneaks": 8,
+   "league_sneaks_per_team_game": 0.2403,
+   "phi_sneaks_per_game": 0.4444,
+   "teams_10plus_sneaks": 2
+  },
+  "2019": {
+   "league_share_1yd": 0.1055,
+   "phi_share_1yd": 0.4167,
+   "league_sneaks": 101,
+   "phi_sneaks": 15,
+   "league_sneaks_per_team_game": 0.1954,
+   "phi_sneaks_per_game": 0.8824,
+   "teams_10plus_sneaks": 3
+  },
+  "2020": {
+   "league_share_1yd": 0.1078,
+   "phi_share_1yd": 0.3448,
+   "league_sneaks": 119,
+   "phi_sneaks": 11,
+   "league_sneaks_per_team_game": 0.228,
+   "phi_sneaks_per_game": 0.6875,
+   "teams_10plus_sneaks": 2
+  },
+  "2021": {
+   "league_share_1yd": 0.1396,
+   "phi_share_1yd": 0.2222,
+   "league_sneaks": 169,
+   "phi_sneaks": 8,
+   "league_sneaks_per_team_game": 0.3062,
+   "phi_sneaks_per_game": 0.4444,
+   "teams_10plus_sneaks": 5
+  },
+  "2022": {
+   "league_share_1yd": 0.1575,
+   "phi_share_1yd": 0.5741,
+   "league_sneaks": 198,
+   "phi_sneaks": 32,
+   "league_sneaks_per_team_game": 0.3613,
+   "phi_sneaks_per_game": 1.6,
+   "teams_10plus_sneaks": 9
+  },
+  "2023": {
+   "league_share_1yd": 0.1716,
+   "phi_share_1yd": 0.619,
+   "league_sneaks": 204,
+   "phi_sneaks": 27,
+   "league_sneaks_per_team_game": 0.3696,
+   "phi_sneaks_per_game": 1.5,
+   "teams_10plus_sneaks": 7
+  },
+  "2024": {
+   "league_share_1yd": 0.1558,
+   "phi_share_1yd": 0.6,
+   "league_sneaks": 181,
+   "phi_sneaks": 30,
+   "league_sneaks_per_team_game": 0.3297,
+   "phi_sneaks_per_game": 1.4286,
+   "teams_10plus_sneaks": 11
+  },
+  "2025": {
+   "league_share_1yd": 0.1562,
+   "phi_share_1yd": 0.6667,
+   "league_sneaks": 202,
+   "phi_sneaks": 20,
+   "league_sneaks_per_team_game": 0.3659,
+   "phi_sneaks_per_game": 1.1111,
+   "teams_10plus_sneaks": 8
+  },
+  "2026": {
+   "league_share_1yd": 0.2074,
+   "phi_share_1yd": 0.1765,
+   "league_sneaks": 176,
+   "phi_sneaks": 3,
+   "league_sneaks_per_team_game": 0.4706,
+   "phi_sneaks_per_game": 0.25,
+   "teams_10plus_sneaks": 5
+  }
+ },
+ "eagles": {
+  "all": {
+   "phi_n": 154,
+   "phi_conv": 134,
+   "phi_rate": 0.8701,
+   "phi_ci": [
+    0.8079,
+    0.9143
+   ],
+   "other_n": 1474,
+   "other_rate": 0.8358,
+   "other_ci": [
+    0.816,
+    0.8539
+   ],
+   "diff": [
+    0.0343,
+    -0.0339,
+    0.0977
+   ],
+   "diff_adjusted": [
+    0.0238,
+    -0.0472,
+    0.0949
+   ],
+   "perm_p": 0.3127,
+   "phi_share_1yd": 0.981,
+   "other_share_1yd": 0.973
+  },
+  "push_era": {
+   "phi_n": 112,
+   "phi_conv": 97,
+   "phi_rate": 0.8661,
+   "phi_ci": [
+    0.7907,
+    0.9171
+   ],
+   "other_n": 961,
+   "other_rate": 0.8283,
+   "other_ci": [
+    0.8032,
+    0.8508
+   ],
+   "diff": [
+    0.0378,
+    -0.053,
+    0.1024
+   ],
+   "diff_adjusted": [
+    0.0168,
+    -0.0851,
+    0.089
+   ],
+   "perm_p": 0.3685,
+   "phi_share_1yd": 0.982,
+   "other_share_1yd": 0.969
+  }
+ },
+ "sneak_by_season": {
+  "2018_PHI": [
+   1.0,
+   0.6756,
+   1.0,
+   8
+  ],
+  "2018_rest": [
+   0.8468,
+   0.773,
+   0.8997,
+   124
+  ],
+  "2019_PHI": [
+   0.8667,
+   0.6212,
+   0.9626,
+   15
+  ],
+  "2019_rest": [
+   0.8317,
+   0.7469,
+   0.8922,
+   101
+  ],
+  "2020_PHI": [
+   0.7273,
+   0.4343,
+   0.9025,
+   11
+  ],
+  "2020_rest": [
+   0.8992,
+   0.832,
+   0.9414,
+   119
+  ],
+  "2021_PHI": [
+   1.0,
+   0.6756,
+   1.0,
+   8
+  ],
+  "2021_rest": [
+   0.8284,
+   0.7644,
+   0.8778,
+   169
+  ],
+  "2022_PHI": [
+   0.9375,
+   0.7985,
+   0.9827,
+   32
+  ],
+  "2022_rest": [
+   0.8636,
+   0.8089,
+   0.9046,
+   198
+  ],
+  "2023_PHI": [
+   0.8889,
+   0.7194,
+   0.9615,
+   27
+  ],
+  "2023_rest": [
+   0.7892,
+   0.7282,
+   0.8396,
+   204
+  ],
+  "2024_PHI": [
+   0.8667,
+   0.7032,
+   0.9469,
+   30
+  ],
+  "2024_rest": [
+   0.8343,
+   0.7733,
+   0.8814,
+   181
+  ],
+  "2025_PHI": [
+   0.75,
+   0.5313,
+   0.8881,
+   20
+  ],
+  "2025_rest": [
+   0.8416,
+   0.7849,
+   0.8855,
+   202
+  ],
+  "2026_PHI": [
+   0.6667,
+   0.2077,
+   0.9385,
+   3
+  ],
+  "2026_rest": [
+   0.8125,
+   0.7484,
+   0.8633,
+   176
+  ]
+ },
+ "teams_push_era": {
+  "teams_10plus": 28,
+  "chi2": 29.98,
+  "df": 27,
+  "p": 0.3151,
+  "p_without_phi": 0.3352,
+  "phi_rank_shrunk": 3,
+  "n_teams": 32,
+  "phi_n": 112,
+  "next_most_sneaks": [
+   "BUF",
+   97
+  ],
+  "top3_shrunk": [
+   [
+    "BUF",
+    97,
+    0.876,
+    0.843
+   ],
+   [
+    "DAL",
+    33,
+    0.939,
+    0.843
+   ],
+   [
+    "PHI",
+    112,
+    0.866,
+    0.842
+   ]
+  ]
+ },
+ "stability": {
+  "pairs": 33,
+  "min_sneaks": 8,
+  "yoy_r": [
+   -0.085,
+   -0.402,
+   0.266
+  ],
+  "phi_pairs": 7,
+  "split_half_r": 0.113,
+  "split_half_teams": 24
+ },
+ "swing": {
+  "wp_mean_3rd": 0.0452,
+  "wp_mean_4th": 0.1149,
+  "ep_3rd": 2.268,
+  "ep_4th": 4.74
+ },
+ "value": {
+  "league_sneak_vs_run": {
+   "edge": 0.1681,
+   "edge_ci": [
+    0.1466,
+    0.1906
+   ],
+   "wp_pts_per_attempt": 1.074,
+   "ep_per_attempt": 0.535,
+   "wp_pts_per_game": 1.34,
+   "ep_per_game": 0.667,
+   "wins_per_season": 0.228,
+   "wins_per_season_ci": [
+    0.199,
+    0.258
+   ],
+   "points_per_season": 11.34
+  },
+  "phi_vs_league_sneak": {
+   "edge": 0.0168,
+   "edge_ci": [
+    -0.0851,
+    0.089
+   ],
+   "wp_pts_per_attempt": 0.107,
+   "ep_per_attempt": 0.053,
+   "wp_pts_per_game": 0.134,
+   "ep_per_game": 0.067,
+   "wins_per_season": 0.023,
+   "wins_per_season_ci": [
+    -0.115,
+    0.121
+   ],
+   "points_per_season": 1.13
+  },
+  "phi_vs_run": {
+   "edge": 0.1849,
+   "edge_ci": [
+    0.0615,
+    0.2796
+   ],
+   "wp_pts_per_attempt": 1.182,
+   "ep_per_attempt": 0.588,
+   "wp_pts_per_game": 1.474,
+   "ep_per_game": 0.734,
+   "wins_per_season": 0.251,
+   "wins_per_season_ci": [
+    0.083,
+    0.379
+   ],
+   "points_per_season": 12.47
+  }
+ },
+ "value_basis": {
+  "phi_sneaks": 111,
+  "phi_games": 89,
+  "phi_sneaks_per_game": 1.247,
+  "phi_mean_wp_swing": 0.0639,
+  "phi_mean_ep_swing": 3.181
+ },
+ "go_line": {
+  "state": "4th and 1, tied, 2nd quarter with 15:00 left in the half, even teams",
+  "p_model_midfield": 0.7308,
+  "p_run_1": 0.6919,
+  "p_league_sneak_1": 0.8324,
+  "p_phi_sneak_1": 0.8727,
+  "breakeven_wp_at": {
+   "10": 0.7698,
+   "25": 0.8205,
+   "40": 0.4974,
+   "50": 0.8207,
+   "60": 1.0,
+   "70": 1.0,
+   "80": 1.0,
+   "90": 1.0
+  },
+  "breakeven_ep_at": {
+   "10": 0.3905,
+   "25": 0.4957,
+   "40": 0.3468,
+   "50": 0.4188,
+   "60": 0.4788,
+   "70": 0.4898,
+   "80": 0.5142,
+   "90": 0.4945
+  },
+  "wp_own_30": [
+   0.5216,
+   0.5354
+  ],
+  "own_half_spots_wp_never_go": 42,
+  "own_half_spots": 49,
+  "deepest_go_wp": {
+   "model": 48,
+   "run": 48,
+   "league_sneak": 50,
+   "phi_sneak": 52
+  },
+  "deepest_go_ep": {
+   "model": 99,
+   "run": 99,
+   "league_sneak": 99,
+   "phi_sneak": 99
+  }
+ },
+ "fourth_calls": {
+  "n": 3910,
+  "go_share_model": 0.8624,
+  "go_share_league_sneak": 0.9299,
+  "go_share_phi_sneak": 0.9435,
+  "go_share_model_opp_half": 0.8635,
+  "go_share_league_sneak_opp_half": 0.9317,
+  "went_league": 0.6661,
+  "went_league_push_era": 0.6938,
+  "went_phi_push_era": 0.8889,
+  "phi_push_era_n": 63,
+  "wp_pts_league_sneak_over_model_p": 1.674,
+  "mean_p_model": 0.6909
+ }
+}
