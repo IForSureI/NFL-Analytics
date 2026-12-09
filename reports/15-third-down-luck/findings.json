@@ -1,0 +1,823 @@
+{
+ "pulled": {
+  "pbp_2026.parquet": "2026-12-08"
+ },
+ "seasons": "2006-2025",
+ "current_season": 2026,
+ "through_week": 13,
+ "model_train": "2018-2023",
+ "model_test": "2024-2025",
+ "eb_train": "2006-2017",
+ "eb_test": "2018-2025",
+ "n_splits": 100,
+ "boot_split": 500,
+ "boot_r": 1000,
+ "early_games": 8,
+ "prior": "mostly luck: both repeat weakly, regress hard and fade in the second half of a season",
+ "third_downs_all": 135309,
+ "third_model": {
+  "train_n": 40289,
+  "test_n": 13629,
+  "test_rate": 0.4022,
+  "brier_full": 0.21223,
+  "brier_ytg": 0.21321,
+  "brier_const": 0.24045,
+  "brier_skill_vs_const": 0.1174,
+  "brier_skill_ytg_vs_const": 0.1133,
+  "brier_full_minus_ytg": [
+   -0.00098,
+   -0.00142,
+   -0.00053
+  ],
+  "brier_full_minus_const": [
+   -0.02822,
+   -0.03067,
+   -0.0259
+  ],
+  "logloss_full": 0.6105,
+  "logloss_ytg": 0.6126,
+  "logloss_const": 0.6739,
+  "cal_intercept": -0.021,
+  "cal_slope": 0.988,
+  "cal_max_abs_gap": 0.0222,
+  "cal_max_abs_gap_ytg": 0.0195,
+  "coef": {
+   "const": 1.0442,
+   "log yards to go": -0.8537,
+   "3rd-and-1": -0.2325,
+   "3rd-and-2": -0.1549,
+   "yards to go beyond 10 / 10": -1.1557,
+   "3rd-and-15 or longer": 0.0305,
+   "goal to go": -0.1977,
+   "yards from end zone / 100": 0.202,
+   "inside the 5": -0.1817,
+   "backed up (own 10 or worse)": -0.2843,
+   "score margin / 7": 0.0095,
+   "|score margin| / 7": -0.0158,
+   "4th quarter or OT": -0.0678,
+   "4th quarter x margin": -0.0412,
+   "2nd quarter": 0.0496,
+   "3rd quarter": -0.0082,
+   "last 2 minutes of a half": -0.0516,
+   "offense pass rate (centred)": -0.2014
+  },
+  "train_pass_rate": 0.565,
+  "expected_neutral_by_ytg": {
+   "1": 0.727,
+   "3": 0.568,
+   "5": 0.46,
+   "10": 0.32
+  }
+ },
+ "rz_model": {
+  "train_n": 10195,
+  "test_n": 3513,
+  "test_rate": 0.5821,
+  "brier": 0.23324,
+  "brier_const": 0.24329,
+  "brier_skill_vs_const": 0.0413,
+  "cal_max_abs_gap": 0.0224,
+  "expected_at": {
+   "1": 0.901,
+   "5": 0.747,
+   "10": 0.637,
+   "15": 0.558,
+   "20": 0.497
+  },
+  "trips_all": 32642,
+  "first_snap_inside_10_share": 0.233
+ },
+ "value_conversion_epa": 2.551,
+ "value_rz_td_points": 4.881,
+ "rz_points_td_trip": 6.943,
+ "rz_points_other_trip": 2.062,
+ "team_games": 10398,
+ "team_seasons": 640,
+ "stability": {
+  "third_oe": {
+   "label": "Third downs over expected (full model)",
+   "split_half_r": 0.323,
+   "split_half_ci": [
+    0.251,
+    0.374
+   ],
+   "odd_even_r": 0.331,
+   "odd_even_ci": [
+    0.234,
+    0.398
+   ],
+   "odd_even_2022_r": 0.351,
+   "odd_even_2022_ci": [
+    0.21,
+    0.484
+   ],
+   "seasons_2022": 128,
+   "n_half": 105.7,
+   "per_game": 13.19,
+   "k": 222.1,
+   "k_ci": [
+    177.2,
+    315.9
+   ],
+   "k_games": 16.8,
+   "k_games_ci": [
+    13.4,
+    24.0
+   ],
+   "rel_17": 0.502,
+   "yoy_r": 0.393,
+   "yoy_ci": [
+    0.297,
+    0.474
+   ],
+   "yoy_pairs": 608,
+   "tau": 0.0305
+  },
+  "third_oe_ytg": {
+   "label": "Third downs over expected (yards to go only)",
+   "split_half_r": 0.308,
+   "split_half_ci": [
+    0.244,
+    0.365
+   ],
+   "odd_even_r": 0.316,
+   "odd_even_ci": [
+    0.243,
+    0.393
+   ],
+   "odd_even_2022_r": 0.34,
+   "odd_even_2022_ci": [
+    0.21,
+    0.485
+   ],
+   "seasons_2022": 128,
+   "n_half": 105.7,
+   "per_game": 13.19,
+   "k": 237.3,
+   "k_ci": [
+    183.8,
+    328.3
+   ],
+   "k_games": 18.0,
+   "k_games_ci": [
+    13.9,
+    24.9
+   ],
+   "rel_17": 0.486,
+   "yoy_r": 0.378,
+   "yoy_ci": [
+    0.289,
+    0.454
+   ],
+   "yoy_pairs": 608,
+   "tau": 0.0293
+  },
+  "third_rate": {
+   "label": "Third-down conversion rate, raw",
+   "split_half_r": 0.388,
+   "split_half_ci": [
+    0.318,
+    0.447
+   ],
+   "odd_even_r": 0.408,
+   "odd_even_ci": [
+    0.32,
+    0.492
+   ],
+   "odd_even_2022_r": 0.453,
+   "odd_even_2022_ci": [
+    0.336,
+    0.555
+   ],
+   "seasons_2022": 128,
+   "n_half": 105.7,
+   "per_game": 13.19,
+   "k": 166.9,
+   "k_ci": [
+    130.9,
+    226.3
+   ],
+   "k_games": 12.7,
+   "k_games_ci": [
+    9.9,
+    17.2
+   ],
+   "rel_17": 0.573,
+   "yoy_r": 0.432,
+   "yoy_ci": [
+    0.344,
+    0.499
+   ],
+   "yoy_pairs": 608,
+   "tau": 0.0374
+  },
+  "rz_oe": {
+   "label": "Red-zone TD rate over expected",
+   "split_half_r": 0.147,
+   "split_half_ci": [
+    0.094,
+    0.21
+   ],
+   "odd_even_r": 0.129,
+   "odd_even_ci": [
+    0.067,
+    0.192
+   ],
+   "odd_even_2022_r": 0.066,
+   "odd_even_2022_ci": [
+    -0.101,
+    0.254
+   ],
+   "seasons_2022": 128,
+   "n_half": 25.5,
+   "per_game": 3.19,
+   "k": 148.4,
+   "k_ci": [
+    96.2,
+    245.9
+   ],
+   "k_games": 46.6,
+   "k_games_ci": [
+    30.2,
+    77.2
+   ],
+   "rel_17": 0.267,
+   "yoy_r": 0.177,
+   "yoy_ci": [
+    0.096,
+    0.248
+   ],
+   "yoy_pairs": 608,
+   "tau": 0.0401
+  },
+  "rz_rate": {
+   "label": "Red-zone TD rate, raw",
+   "split_half_r": 0.154,
+   "split_half_ci": [
+    0.092,
+    0.225
+   ],
+   "odd_even_r": 0.123,
+   "odd_even_ci": [
+    0.055,
+    0.188
+   ],
+   "odd_even_2022_r": 0.054,
+   "odd_even_2022_ci": [
+    -0.137,
+    0.236
+   ],
+   "seasons_2022": 128,
+   "n_half": 25.5,
+   "per_game": 3.19,
+   "k": 140.4,
+   "k_ci": [
+    87.9,
+    252.6
+   ],
+   "k_games": 44.0,
+   "k_games_ci": [
+    27.6,
+    79.2
+   ],
+   "rel_17": 0.279,
+   "yoy_r": 0.163,
+   "yoy_ci": [
+    0.08,
+    0.243
+   ],
+   "yoy_pairs": 608,
+   "tau": 0.0422
+  },
+  "def_third_oe": {
+   "label": "Defense: third downs over expected allowed",
+   "split_half_r": 0.129,
+   "split_half_ci": [
+    0.069,
+    0.174
+   ],
+   "odd_even_r": 0.101,
+   "odd_even_ci": [
+    0.025,
+    0.171
+   ],
+   "odd_even_2022_r": -0.012,
+   "odd_even_2022_ci": [
+    -0.218,
+    0.178
+   ],
+   "seasons_2022": 128,
+   "n_half": 105.7,
+   "per_game": 13.19,
+   "k": 716.8,
+   "k_ci": [
+    503.3,
+    1433.0
+   ],
+   "k_games": 54.4,
+   "k_games_ci": [
+    38.2,
+    108.7
+   ],
+   "rel_17": 0.238,
+   "yoy_r": 0.146,
+   "yoy_ci": [
+    0.048,
+    0.236
+   ],
+   "yoy_pairs": 608,
+   "tau": 0.0172
+  },
+  "def_rz_oe": {
+   "label": "Defense: red-zone TD rate over expected allowed",
+   "split_half_r": 0.059,
+   "split_half_ci": [
+    -0.006,
+    0.111
+   ],
+   "odd_even_r": 0.064,
+   "odd_even_ci": [
+    -0.015,
+    0.146
+   ],
+   "odd_even_2022_r": 0.06,
+   "odd_even_2022_ci": [
+    -0.089,
+    0.214
+   ],
+   "seasons_2022": 128,
+   "n_half": 25.5,
+   "per_game": 3.19,
+   "k": 403.4,
+   "k_ci": [
+    203.8,
+    null
+   ],
+   "k_games": 126.6,
+   "k_games_ci": [
+    63.9,
+    null
+   ],
+   "rel_17": 0.118,
+   "yoy_r": 0.206,
+   "yoy_ci": [
+    0.093,
+    0.311
+   ],
+   "yoy_pairs": 608,
+   "tau": 0.0243
+  },
+  "early_epa": {
+   "label": "Offense EPA per play, 1st and 2nd down (anchor)",
+   "split_half_r": 0.531,
+   "split_half_ci": [
+    0.476,
+    0.572
+   ],
+   "odd_even_r": 0.541,
+   "odd_even_ci": [
+    0.481,
+    0.591
+   ],
+   "odd_even_2022_r": 0.489,
+   "odd_even_2022_ci": [
+    0.354,
+    0.592
+   ],
+   "seasons_2022": 128,
+   "n_half": 391.8,
+   "per_game": 49.0,
+   "k": 346.0,
+   "k_ci": [
+    293.2,
+    431.3
+   ],
+   "k_games": 7.1,
+   "k_games_ci": [
+    6.0,
+    8.8
+   ],
+   "rel_17": 0.707,
+   "yoy_r": 0.345,
+   "yoy_ci": [
+    0.246,
+    0.442
+   ],
+   "yoy_pairs": 608,
+   "tau": 0.0555
+  }
+ },
+ "third_season_sd": 0.0436,
+ "third_noise_sd": 0.0318,
+ "third_signal_share_season": 0.47,
+ "rz_season_sd": 0.0787,
+ "rz_noise_sd": 0.0688,
+ "rz_signal_share_season": 0.237,
+ "halves_team_seasons": 640,
+ "halves_train_n": 384,
+ "halves_test_n": 256,
+ "eb_forecast": {
+  "third_oe": {
+   "k_train": 203.3,
+   "split_half_train": 0.343,
+   "mean_reliability": 0.331,
+   "obs_slope": 0.318,
+   "obs_slope_ci": [
+    0.207,
+    0.429
+   ],
+   "mse_raw": 0.003505,
+   "mse_shrunk": 0.002193,
+   "mse_zero": 0.002479,
+   "shrunk_minus_raw": [
+    -0.001312,
+    -0.001775,
+    -0.000819
+   ],
+   "shrunk_minus_zero": [
+    -0.000286,
+    -0.000515,
+    -7.9e-05
+   ],
+   "n": 256
+  },
+  "rz_oe": {
+   "k_train": 126.9,
+   "split_half_train": 0.163,
+   "mean_reliability": 0.169,
+   "obs_slope": 0.142,
+   "obs_slope_ci": [
+    0.044,
+    0.234
+   ],
+   "mse_raw": 0.01705,
+   "mse_shrunk": 0.009559,
+   "mse_zero": 0.009736,
+   "shrunk_minus_raw": [
+    -0.007491,
+    -0.009489,
+    -0.005547
+   ],
+   "shrunk_minus_zero": [
+    -0.000177,
+    -0.000509,
+    0.000122
+   ],
+   "n": 256
+  }
+ },
+ "wins_per_point_per_game": 0.0276,
+ "predict": {
+  "third_next_vs_offense": {
+   "oos_r2_base": 0.1624,
+   "oos_r2_full": 0.2048,
+   "coef": {
+    "early_1c": [
+     0.2168,
+     0.1588,
+     0.2695
+    ],
+    "t3_1c": [
+     0.2251,
+     0.147,
+     0.3101
+    ]
+   }
+  },
+  "rz_next_vs_offense": {
+   "oos_r2_base": 0.0978,
+   "oos_r2_full": 0.0963,
+   "coef": {
+    "early_1c": [
+     0.4401,
+     0.3358,
+     0.5342
+    ],
+    "rz_1c": [
+     0.0214,
+     -0.059,
+     0.1016
+    ]
+   }
+  },
+  "epa2": {
+   "oos_r2_base": 0.251,
+   "oos_r2_full": 0.305,
+   "coef": {
+    "early_1c": [
+     0.5321,
+     0.4552,
+     0.6004
+    ],
+    "t3_1c": [
+     0.425,
+     0.2874,
+     0.5454
+    ],
+    "rz_1c": [
+     -0.0004,
+     -0.0516,
+     0.0508
+    ]
+   }
+  },
+  "win2": {
+   "oos_r2_base": 0.1701,
+   "oos_r2_full": 0.1804,
+   "coef": {
+    "pd_1c": [
+     0.0134,
+     0.0111,
+     0.0158
+    ],
+    "t3_1c": [
+     0.3861,
+     0.0541,
+     0.6801
+    ],
+    "rz_1c": [
+     0.066,
+     -0.0756,
+     0.2139
+    ]
+   }
+  },
+  "win2_from_wins": {
+   "oos_r2_base": 0.1285,
+   "oos_r2_full": 0.1399,
+   "coef": {
+    "winpct_1c": [
+     0.3614,
+     0.289,
+     0.4358
+    ],
+    "t3_1c": [
+     0.5076,
+     0.1694,
+     0.8301
+    ],
+    "rz_1c": [
+     0.1302,
+     -0.0182,
+     0.2838
+    ]
+   }
+  },
+  "r_t3_1_t3_2": [
+   0.319,
+   0.224,
+   0.393
+  ],
+  "r_rz_1_rz_2": [
+   0.156,
+   0.079,
+   0.228
+  ],
+  "r_t3_1_win_change": [
+   -0.092,
+   -0.162,
+   -0.028
+  ],
+  "r_rz_1_win_change": [
+   -0.075,
+   -0.149,
+   -0.002
+  ],
+  "r_t3_1_epa_change": [
+   -0.23,
+   -0.304,
+   -0.147
+  ],
+  "r_t3_1_winpct_1": [
+   0.38,
+   0.317,
+   0.436
+  ]
+ },
+ "current": {
+  "teams": 32,
+  "games_range": [
+   12,
+   13
+  ],
+  "league_third_rate": 0.399,
+  "league_third_expected": 0.404,
+  "league_rz_rate": 0.59,
+  "league_rz_expected": 0.588,
+  "third_rel_range": [
+   0.373,
+   0.448
+  ],
+  "rz_rel_range": [
+   0.144,
+   0.259
+  ],
+  "rule": "points over expected per game so far with a 95% interval above zero",
+  "fall_back": [
+   {
+    "team": "CIN",
+    "games": 12,
+    "games_left": 5,
+    "third_att": 141,
+    "third_conv": 68,
+    "third_rate": 0.482,
+    "third_expected": 0.428,
+    "third_oe": 0.059,
+    "third_oe_ci": [
+     -0.0182,
+     0.1362
+    ],
+    "third_reg": 0.0229,
+    "third_reg_ci": [
+     -0.0238,
+     0.0697
+    ],
+    "rz_trips": 45,
+    "rz_td": 31,
+    "rz_rate": 0.689,
+    "rz_expected": 0.583,
+    "rz_oe": 0.1045,
+    "rz_oe_ci": [
+     -0.0365,
+     0.2455
+    ],
+    "rz_reg": 0.0243,
+    "rz_reg_ci": [
+     -0.0445,
+     0.0932
+    ],
+    "pts_pg_obs": 3.68,
+    "pts_pg_obs_ci": [
+     0.21,
+     7.15
+    ],
+    "pts_pg_reg": 1.13,
+    "pts_pg_reg_ci": [
+     -0.75,
+     3.02
+    ],
+    "fallback_pts_pg": 2.55,
+    "fallback_wins_rest": 0.35,
+    "wins": 8.0,
+    "epa_play": 0.112
+   },
+   {
+    "team": "DAL",
+    "games": 13,
+    "games_left": 4,
+    "third_att": 166,
+    "third_conv": 79,
+    "third_rate": 0.476,
+    "third_expected": 0.435,
+    "third_oe": 0.0455,
+    "third_oe_ci": [
+     -0.0256,
+     0.1167
+    ],
+    "third_reg": 0.0195,
+    "third_reg_ci": [
+     -0.0257,
+     0.0647
+    ],
+    "rz_trips": 52,
+    "rz_td": 38,
+    "rz_rate": 0.731,
+    "rz_expected": 0.6,
+    "rz_oe": 0.1286,
+    "rz_oe_ci": [
+     -0.0012,
+     0.2584
+    ],
+    "rz_reg": 0.0334,
+    "rz_reg_ci": [
+     -0.0343,
+     0.101
+    ],
+    "pts_pg_obs": 3.99,
+    "pts_pg_obs_ci": [
+     0.56,
+     7.43
+    ],
+    "pts_pg_reg": 1.29,
+    "pts_pg_reg_ci": [
+     -0.69,
+     3.26
+    ],
+    "fallback_pts_pg": 2.71,
+    "fallback_wins_rest": 0.3,
+    "wins": 5.0,
+    "epa_play": 0.113
+   },
+   {
+    "team": "SF",
+    "games": 12,
+    "games_left": 5,
+    "third_att": 132,
+    "third_conv": 69,
+    "third_rate": 0.523,
+    "third_expected": 0.457,
+    "third_oe": 0.0708,
+    "third_oe_ci": [
+     -0.0091,
+     0.1507
+    ],
+    "third_reg": 0.0264,
+    "third_reg_ci": [
+     -0.0209,
+     0.0737
+    ],
+    "rz_trips": 44,
+    "rz_td": 35,
+    "rz_rate": 0.795,
+    "rz_expected": 0.583,
+    "rz_oe": 0.2106,
+    "rz_oe_ci": [
+     0.0677,
+     0.3534
+    ],
+    "rz_reg": 0.0482,
+    "rz_reg_ci": [
+     -0.0209,
+     0.1172
+    ],
+    "pts_pg_obs": 5.76,
+    "pts_pg_obs_ci": [
+     2.36,
+     9.16
+    ],
+    "pts_pg_reg": 1.6,
+    "pts_pg_reg_ci": [
+     -0.21,
+     3.42
+    ],
+    "fallback_pts_pg": 4.15,
+    "fallback_wins_rest": 0.57,
+    "wins": 11.0,
+    "epa_play": 0.193
+   }
+  ],
+  "bounce_up": [
+   {
+    "team": "ARI",
+    "games": 13,
+    "games_left": 4,
+    "third_att": 180,
+    "third_conv": 68,
+    "third_rate": 0.378,
+    "third_expected": 0.427,
+    "third_oe": -0.0445,
+    "third_oe_ci": [
+     -0.112,
+     0.023
+    ],
+    "third_reg": -0.0199,
+    "third_reg_ci": [
+     -0.0643,
+     0.0245
+    ],
+    "rz_trips": 42,
+    "rz_td": 19,
+    "rz_rate": 0.452,
+    "rz_expected": 0.578,
+    "rz_oe": -0.1269,
+    "rz_oe_ci": [
+     -0.2737,
+     0.0198
+    ],
+    "rz_reg": -0.028,
+    "rz_reg_ci": [
+     -0.0974,
+     0.0414
+    ],
+    "pts_pg_obs": -3.57,
+    "pts_pg_obs_ci": [
+     -6.89,
+     -0.25
+    ],
+    "pts_pg_reg": -1.14,
+    "pts_pg_reg_ci": [
+     -3.06,
+     0.77
+    ],
+    "fallback_pts_pg": -2.43,
+    "fallback_wins_rest": -0.27,
+    "wins": 4.0,
+    "epa_play": -0.052
+   }
+  ],
+  "third_ci_above_zero": [],
+  "rz_ci_above_zero": [
+   "SF"
+  ],
+  "third_reg_ci_above_zero": [],
+  "max_abs_third_reg": 0.0277,
+  "max_abs_rz_reg": 0.0482
+ },
+ "third_label": "about half skill",
+ "rz_label": "mostly luck",
+ "prior_held_third": false,
+ "prior_held_rz": true,
+ "third_beyond_offense": true,
+ "first_half_edge_costs_wins": false,
+ "first_half_third_adds_wins": true
+}
