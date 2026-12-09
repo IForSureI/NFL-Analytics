@@ -991,6 +991,109 @@ def snippets_section():
             f"**Hover for the breakdown:** the [interactive version]({WEB}) opens every player's and team's numbers by down, by depth and week by week.\n\n<table><tr>{cells}</tr><tr>{cells2}</tr></table>\n")
 
 
+WDB = "2026-weekly-database"
+
+
+def _strength(r):
+    """Words for a split-half r with its 95% interval."""
+    v, lo, hi = r
+    if lo > 0.45:
+        return "repeats strongly"
+    if lo > 0.3:
+        return "repeats"
+    if lo > 0:
+        return "repeats weakly"
+    return "does not clearly repeat"
+
+
+def weekly_db():
+    """README for the weekly database folder; every number comes from its findings.json."""
+    f = F(WDB)
+    w = f"Weeks {f['weeks'][0]}-{f['weeks'][1]}"
+    lw = f"Weeks {f['last_weeks'][0]}-{f['last_weeks'][1]}"
+    ex, rz, td, fm, ft, rp = f["explosive"], f["red_zone"], f["third_down"], f["form"], f["form_test"], f["repeatability"]
+    r = rp["r"]
+    t3 = lambda x: f"{x['team']} ({100 * x['third_oe']:+.1f} per 100, {pct(x['third_rate'])} of {x['third_att']})"
+    rzt = lambda x: f"{x['team']} ({x['rz_td']} of {x['rz_trips']}, {pct(x['rz_td_rate'])})"
+    fmt_r = lambda k: f"r = {r[k][0]:.2f}, 95% interval {r[k][1]:.2f} to {r[k][2]:.2f}"
+    ranked = sorted(r.items(), key=lambda kv: -kv[1][0])
+    lab = rp["labels"]
+    EXPLOSIVE_PASS, EXPLOSIVE_RUN = f["explosive"]["cutoffs"]
+    rep_rows = "\n".join(f"| {lab[k]} | {v[0]:.2f} | {v[1]:.2f} to {v[2]:.2f} | {_strength(v)} |" for k, v in ranked)
+    xp = f["explosive_players"]
+    gap = ft["gap"]
+    blend = ("the best mix puts no weight on the last four weeks beyond what the season-to-date number already holds"
+             if ft["blend_weight_last4"] == 0 else f"the best mix puts {pct(ft['blend_weight_last4'])} of the weight on the last four weeks")
+    return f"""# 2026 Weekly Database
+
+Every game of the season as rows: one per team per game and one per player per game, rebuilt on every weekly refresh, with five views a staff would pull on a Monday. Before ranking anyone I test which of these weekly numbers carry over, on {rp['team_seasons']} team-seasons from 2022-25. Through **{w} of {f['season']}** (regular season, completed weeks only; {f['plays']:,} plays).
+
+| | |
+|---|---|
+| <img src="what_repeats.png" width="100%"> | <img src="recent_form.png" width="100%"> |
+| <img src="explosive_plays.png" width="100%"> | <img src="third_down_oe.png" width="100%"> |
+| <img src="red_zone_td.png" width="100%"> | |
+
+## What I found
+
+1. **Efficiency and style repeat; red-zone touchdown rate and turnover margin barely do.** Split by odd and even weeks of the same team-season, offensive EPA per play ({fmt_r('off_epa')}) and early-down pass rate over expected ({fmt_r('neutral_proe')}) hold up, and so does the offense's explosive-play rate ({fmt_r('off_explosive')}). Red-zone touchdown rate ({fmt_r('rz_td_rate')}) and turnover margin ({fmt_r('turnover_margin_pg')}) are close to noise inside a season. Defense repeats less than offense ({fmt_r('def_epa')}). ([chart](what_repeats.png))
+2. **The season to date predicts the next month better than the last four weeks do.** Across every cut from Week {ft['cuts'][0]} to Week {ft['cuts'][1]} of 2022-25 ({ft['pairs']:,} team-cuts), net EPA per play over the season so far correlates r = {ft['r_season_to_date']:.2f} with the next four weeks; the last four weeks alone give r = {ft['r_last4']:.2f} (gap {gap[0]:+.2f}, 95% interval {gap[1]:+.2f} to {gap[2]:+.2f}). Fit on 2022-23, {blend}; on 2024-25 the season-to-date number gives r = {ft['test_r_season_to_date']:.2f} against {ft['test_r_last4']:.2f} for the last four weeks. Hot and cold streaks are worth a look, not a re-rating.
+3. **Recent form in 2026 ({lw}).** Biggest rise over the season-to-date line: {", ".join(f"{x['team']} ({x['change']:+.3f})" for x in fm['hottest'])}. Biggest drop: {", ".join(f"{x['team']} ({x['change']:+.3f})" for x in fm['coldest'])}. By finding 2, read these as questions for the film, not as the new level. ([chart](recent_form.png))
+4. **Explosive plays.** {ex['top5_off'][0]['team']} leads with {pct(ex['top5_off'][0]['off_explosive'], 1)} of plays going for {EXPLOSIVE_PASS}+ yards through the air or {EXPLOSIVE_RUN}+ on the ground, then {ex['top5_off'][1]['team']} ({pct(ex['top5_off'][1]['off_explosive'], 1)}) and {ex['top5_off'][2]['team']} ({pct(ex['top5_off'][2]['off_explosive'], 1)}); the league rate is {pct(ex['league_off'], 1)}. {ex['top5_def'][0]['team']} allows the fewest ({pct(ex['top5_def'][0]['def_explosive'], 1)}). Explosive rate tracks offensive EPA closely this year (r = {ex['corr_with_off_epa']:.2f}). The most explosive players: {", ".join(f"{x['player']} ({x['team']}, {x['explosive']})" for x in xp[:3])}. ([chart](explosive_plays.png))
+5. **Third downs over expected.** Expected conversions come from yards to go alone ({pct(td['expected_by_ytg']['1'])} at 3rd-and-1, {pct(td['expected_by_ytg']['5'])} at 3rd-and-5, {pct(td['expected_by_ytg']['10'])} at 3rd-and-10, fit on {td['model_third_downs']:,} third downs from 2022-25). Best: {", ".join(t3(x) for x in td['top5'][:3])}. Worst: {", ".join(t3(x) for x in td['bottom3'])}. It repeats only weakly ({fmt_r('third_oe')}), so a team well above expected is more likely to drift back than to stay. ([chart](third_down_oe.png))
+6. **Red-zone touchdown rate.** The league turns {pct(rz['league'])} of {rz['trips']:,} trips into touchdowns. Best: {", ".join(rzt(x) for x in rz['top5'][:3])}. Worst: {", ".join(rzt(x) for x in rz['bottom3'])}. With almost no repeatability inside a season (finding 1), the ends of this list are where I would expect the most regression. ([chart](red_zone_td.png))
+
+## The tables
+
+| File | Rows | One row per | Holds |
+|---|---|---|---|
+| [`team_week.csv`](team_week.csv) | {f['rows']['team_week']:,} | team per game, regular seasons {f['rows']['seasons'][0]}-{f['rows']['seasons'][1]} | points for and against; plays, EPA and success; dropbacks; explosive plays (pass and run); turnovers; sacks taken; neutral early-down plays and pass over expected; third-down attempts, conversions and expected conversions; red-zone trips and touchdowns; the same columns for the defense with a `def_` prefix |
+| [`player_week.csv`](player_week.csv) | {f['rows']['player_week']:,} | player per game, {f['season']} | passing (dropbacks, attempts, completions, yards, TD, INT, sacks, EPA, CPOE), rushing (carries, yards, TD, EPA, successes, 10+ yard runs) and receiving (targets, catches, yards, TD, air yards, EPA, 20+ yard catches) |
+
+Every rate on this page is a sum of these columns divided by another, so any split (home and away, a date range, a division) is one query away. [`sql/05_weekly_form.sql`](../../sql/05_weekly_form.sql) builds the season and last-four-week table straight from `team_week.csv` with DuckDB.
+
+## Method
+
+- Data: [nflverse](https://github.com/nflverse/nflverse-data) play-by-play (EPA and expected pass rate from the nflfastR models) and nflverse schedules. A week counts once all of its games are in the file.
+- Plays: runs and dropbacks (sacks and scrambles included) with an EPA value; two-point tries and no-plays out.
+- Explosive: a dropback gaining {EXPLOSIVE_PASS}+ yards or a run gaining {EXPLOSIVE_RUN}+.
+- Red-zone trip: a drive with at least one snap inside the opponent's 20; it scores when the drive ends in an offensive touchdown.
+- Third downs over expected: a logistic regression of conversion (first down or touchdown) on log yards to go and a 3rd-and-1 flag, fit on 2022-25 regular-season third downs and applied unchanged to 2026. A conversion by penalty on a no-play is not counted.
+- Early-down pass rate over expected: 1st and 2nd down, win probability 20-80%, outside the last two minutes of each half, averaged from nflfastR's `pass_oe`.
+- Repeatability: each 2022-25 team-season split into odd and even weeks; r between the halves, with a 95% interval from resampling team-seasons {rp['n_boot']:,} times. Split halves are half a season each, so a full-season stat repeats more than these r values suggest; the order between stats is the point.
+- Recent form test: for every past season and cut week W from {ft['cuts'][0]} to {ft['cuts'][1]}, net EPA per play over weeks 1..W and over the four weeks ending at W, against the four weeks after W. The gap's interval resamples team-seasons.
+
+## Limits
+
+- Nothing here is adjusted for opponent, weather or game script, and a team's last four weeks can include its bye.
+- Red-zone and third-down rates rest on 30 to 180 chances per team; most gaps in the middle of each list are within noise.
+- The third-down model knows only yards to go; it does not know field position, score or the play call.
+- Player rows are play-by-play credits: the passer on dropbacks, the rusher on runs, the targeted receiver on throws. Blocking and coverage are not in them.
+
+## Reproduce
+
+```bash
+python -m projects.weekly_db --refresh   # re-downloads the season in progress
+```
+
+Code: [`projects/weekly_db.py`](../../projects/weekly_db.py). Numbers: [`findings.json`](findings.json).
+"""
+
+
+def weekly_section():
+    if not (R / WDB / "findings.json").exists():
+        return ""
+    f = F(WDB)
+    ft, r = f["form_test"], f["repeatability"]["r"]
+    figs = ["what_repeats", "recent_form", "third_down_oe"]
+    cells = "".join(f'<td width="33%"><a href="reports/{WDB}/"><img src="reports/{WDB}/{x}.png" width="100%"></a></td>' for x in figs)
+    return (f"\n## 2026 weekly database\n\nEvery 2026 game as rows ({f['rows']['team_week']:,} team-games since 2022 and {f['rows']['player_week']:,} player-games this season), "
+            f"rebuilt every week through Weeks {f['weeks'][0]}-{f['weeks'][1]}, with explosive plays, red-zone touchdown rate, third downs over expected and recent form. "
+            f"First I test what repeats: offensive EPA per play splits at r = {r['off_epa'][0]:.2f} between halves of a season, red-zone touchdown rate at r = {r['rz_td_rate'][0]:.2f}, "
+            f"and the season to date predicts the next four weeks better than the last four do (r = {ft['r_season_to_date']:.2f} vs {ft['r_last4']:.2f}). "
+            f"[See the tables and leaderboards](reports/{WDB}/).\n\n<table><tr>{cells}</tr></table>\n")
+
+
 DRAFT = "draft-2027-drew-mestemaker"
 WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen".split()
 
@@ -1066,7 +1169,7 @@ I'm Dylan Fanelli, and this is the NFL analytics portfolio I am building toward 
 {chr(10).join(rows)}
 
 {gallery}
-{snippets_section()}{draft_section()}{upcoming}
+{snippets_section()}{weekly_section()}{draft_section()}{upcoming}
 <a id="what-a-club-gets"></a>
 ## What a club gets
 
@@ -1302,6 +1405,8 @@ def main():
         (R / slug / "README.md").write_text(money(wrap(slug, fn(), i)))
     if (R / SNIP / "findings.json").exists():
         (R / SNIP / "README.md").write_text(money(snippets()))
+    if (R / WDB / "findings.json").exists():
+        (R / WDB / "README.md").write_text(money(weekly_db()))
     (ROOT / "README.md").write_text(money(top_readme()))
     print("READMEs written")
 
