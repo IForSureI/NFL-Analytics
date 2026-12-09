@@ -1,0 +1,16 @@
+side,model,oos_r2
+off,epa,0.188
+off,expl,0.0727
+off,non,0.1827
+off,epa_expl,0.1878
+off,non_expl,0.1967
+def,epa,-0.0009
+def,expl,-0.0085
+def,non,0.0133
+def,epa_expl,-0.001
+def,non_expl,0.0108
+net,epa,0.1173
+net,expl,0.0815
+net,non,0.1053
+net,epa_expl,0.124
+net,non_expl,0.1374

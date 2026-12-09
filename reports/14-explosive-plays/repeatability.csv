@@ -1,0 +1,13 @@
+side,metric,label,split_half_r,split_half_ci,odd_even_r,half_sample,k,per_game,k_games,k_games_ci,rel_full_season,yoy_r,yoy_ci,yoy_pairs,team_seasons
+Offense,epa,Offense: EPA/play (all plays),0.606,"[0.535, 0.65]",0.618,515.3,335.7,62.24,5.4,"[4.5, 7.2]",0.759,0.418,"[0.263, 0.539]",224,256
+Offense,expl_rate,Offense: Explosive-play rate,0.462,"[0.374, 0.52]",0.468,515.3,599.0,62.24,9.6,"[7.6, 13.9]",0.639,0.284,"[0.146, 0.391]",224,256
+Offense,non_epa,Offense: EPA/play on non-explosive plays,0.543,"[0.47, 0.627]",0.539,467.8,394.0,56.47,7.0,"[4.9, 9.3]",0.709,0.418,"[0.245, 0.552]",224,256
+Offense,expl_pass_rate,"Offense: Explosive rate, dropbacks (20+)",0.347,"[0.242, 0.424]",0.313,314.4,591.0,37.88,15.6,"[11.3, 26.0]",0.521,0.264,"[0.093, 0.404]",224,256
+Offense,expl_run_rate,"Offense: Explosive rate, designed runs (10+)",0.282,"[0.151, 0.383]",0.296,200.9,511.6,23.81,21.5,"[13.6, 47.5]",0.442,0.276,"[0.137, 0.386]",224,256
+Offense,epa_per_expl,Offense: EPA per explosive play,0.132,"[0.058, 0.225]",0.15,47.6,311.8,5.73,54.4,"[28.6, 136.1]",0.238,0.191,"[0.062, 0.287]",224,256
+Defense,epa,Defense: EPA/play (all plays),0.377,"[0.325, 0.443]",0.307,515.3,853.3,61.97,13.8,"[10.5, 17.3]",0.552,0.272,"[0.117, 0.391]",224,256
+Defense,expl_rate,Defense: Explosive-play rate,0.301,"[0.203, 0.388]",0.338,515.3,1195.0,61.97,19.3,"[13.1, 32.6]",0.469,0.301,"[0.149, 0.406]",224,256
+Defense,non_epa,Defense: EPA/play on non-explosive plays,0.35,"[0.279, 0.422]",0.304,467.8,869.2,56.36,15.4,"[11.4, 21.4]",0.524,0.232,"[0.077, 0.37]",224,256
+Defense,expl_pass_rate,"Defense: Explosive rate, dropbacks (20+)",0.161,"[0.052, 0.228]",0.127,314.4,1636.4,37.82,43.3,"[28.1, 153.0]",0.282,0.18,"[-0.008, 0.337]",224,256
+Defense,expl_run_rate,"Defense: Explosive rate, designed runs (10+)",0.309,"[0.213, 0.393]",0.352,200.9,448.3,24.12,18.6,"[12.9, 30.8]",0.478,0.354,"[0.216, 0.456]",224,256
+Defense,epa_per_expl,Defense: EPA per explosive play,0.129,"[0.052, 0.202]",0.095,47.6,322.7,5.69,56.7,"[33.0, 153.7]",0.231,0.293,"[0.122, 0.438]",224,256
