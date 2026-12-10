@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT))
 
 from nflan import data  # noqa: E402
 
-STUDIES = ["flag_audit", "fourth_down_bot", "sack_leverage", "luck_index", "kickoff_value", "pass_run", "box_score_tax", "yac_tax", "run_game_value", "draft_value", "turnovers_forced", "backup_qb_value", "metric_stability_atlas", "explosive_plays", "third_down_luck", "two_point_decisions", "short_yardage", "in_season_snippets", "weekly_db"]
+STUDIES = ["flag_audit", "fourth_down_bot", "sack_leverage", "luck_index", "kickoff_value", "pass_run", "box_score_tax", "yac_tax", "run_game_value", "draft_value", "turnovers_forced", "backup_qb_value", "metric_stability_atlas", "explosive_plays", "third_down_luck", "two_point_decisions", "short_yardage", "separation_cpoe", "in_season_snippets", "weekly_db"]
 
 
 def current_season(today: dt.date | None = None) -> int:
@@ -45,6 +45,7 @@ def main():
         data.load_pfr_def(refresh=True)
         data.load_players(refresh=True)
         data.load_ngs_receiving(refresh=True)
+        data.load_ngs_passing(refresh=True)
         data.load_draft_picks(refresh=True)
         data.load_snap_counts(range(2018, season + 1), refresh_current=season)
         from projects.run_game_value import load_ngs_rushing

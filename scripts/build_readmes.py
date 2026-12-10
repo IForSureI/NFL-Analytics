@@ -1269,6 +1269,66 @@ def short_yardage():
 """
 
 
+def _sc_verdict(f):
+    """The title follows the result: how much of CPOE is separation, and does the tracking version forecast better?"""
+    small = f["explain"]["oos_r2_sep"] < 0.05
+    better = f["forecast"]["diff"]["ngs_minus_box"][1] > 0
+    a = "separation belongs to the receiver and explains little of a quarterback's CPOE" if small else "a quarterback's CPOE is partly his receivers' separation"
+    b = "and the tracking version forecasts better" if better else "and the tracking version of CPOE does not forecast a quarterback better"
+    return f"{a}, {b}"
+
+
+def separation_cpoe():
+    f = F("18-separation-cpoe")
+    cp = f["catch_point"]; ex = f["explain"]; tc = f["two_cpoe"]; fo = f["follow"]; rp = f["repeat"]; fc = f["forecast"]; rb = f["robust_2018_2024"]
+    last = f["current_season"] - 1; cur = f["current_season"]; bl = f["boards"][str(last)]; bc = f["boards"][str(cur)]
+    iv = lambda v, d=2: f"{v[0]:.{d}f} (95% interval {v[1]:.{d}f} to {v[2]:.{d}f})"
+    ivs = lambda v, d=3: f"{v[0]:+.{d}f} (95% interval {v[1]:+.{d}f} to {v[2]:+.{d}f})"
+    P = lambda x, d=0: f"{100 * x:.{d}f}%"
+    bins = cp["bins"]; lo_bin, hi_bin = list(bins)[0], list(bins)[-1]
+    rv, qb = fo["receivers"], fo["qbs"]
+    nm = lambda rows: ", ".join(f"{r[0]} ({r[1]}, {r[2]:+.1f})" for r in rows)
+    held = "failed" if (fc["diff"]["ngs_minus_box"][1] <= 0 and ex["oos_r2_sep"] < 0.05) else "held in part"
+    return f"""# 18 Separation and CPOE: {_sc_verdict(f)}
+
+**The question:** CPOE (completion percentage over expected) is the public quarterback accuracy number. nflfastR's CPOE is built from play-by-play: how far the ball went, where it went, down, distance and the game state. It cannot see how open the receiver was. The NFL's Next Gen Stats (NGS) CPOE is built from player tracking, so its expected completion rate knows the separation between the receiver and the nearest defender when the ball arrives, the pass rush and the quarterback's movement. The common argument I test: box-score CPOE credits quarterbacks for open receivers, and the tracking version, which sees separation, is the better quarterback number. It {held}.
+**Inspired by:** the public completion-probability models of [nflfastR](https://github.com/nflverse/nflfastR) (Sebastian Carl and Ben Baldwin) and Next Gen Stats ([introduced for 2018](https://www.nfl.com/news/next-gen-stats-introduction-to-completion-probability-0ap3000000964655), [rebuilt for 2025](https://www.nfl.com/news/next-gen-stats-new-advanced-metrics-you-need-to-know-for-the-2025-nfl-season)), and the Big Data Bowl work on receiver separation.
+**Data:** nflverse play-by-play {f['seasons']} (nflfastR's completion probability `cp` and `cpoe`, and EPA; {f['attempts']:,} regular-season pass attempts), and nflverse's copy of the NFL Next Gen Stats passing and receiving tables, season and weekly rows ({cur} through Week {f['through_week']}, used only for the current board). Separation is NGS's average distance in yards from the receiver to the nearest defender at the moment of the catch or the incompletion, from the player-tracking chips. NGS posts a receiver's weekly row only when he had 5+ targets that week, so {P(f['sep_coverage'])} of attempts ({f['attempts_with_sep']:,}) carry their target's separation for that game. Quarterbacks are the {f['qb_seasons']} NGS-qualified quarterback-seasons ({f['qbs']} passers, median {f['qb_att_median']} attempts). Pulled {f['pulled'].get('ngs_passing.parquet', '')}.
+**Code:** [`projects/separation_cpoe.py`](../../projects/separation_cpoe.py); frame-level x-y functions for the next step in [`nflan/tracking.py`](../../nflan/tracking.py).
+
+## What I found
+1. **At the catch point, each yard of separation adds {cp['cpoe_per_yard'][0]:.1f} points of CPOE.** Over {f['receiver_games']:,} receiver-games ({f['receiver_game_targets']:,} targets), a receiver's catch rate over nflfastR's expectation rises {iv(cp['cpoe_per_yard'], 1)} points per yard of his average separation that game (target-weighted slope, interval resampling receivers). Under 1 yard he caught {P(bins[lo_bin]['catch_rate'])} of {bins[lo_bin]['targets']:,} targets against {P(bins[lo_bin]['exp_rate'])} expected ({bins[lo_bin]['cpoe']:+.1f} points); at {hi_bin} yards, {P(bins[hi_bin]['catch_rate'])} of {bins[hi_bin]['targets']:,} against {P(bins[hi_bin]['exp_rate'])} ({bins[hi_bin]['cpoe']:+.1f}). The catch rate itself rises {cp['cpoe_per_yard'][0] + cp['xcomp_per_yard']:.1f} points per yard; nflfastR's expected rate catches {cp['xcomp_per_yard']:.1f} of those, because open receivers tend to be on shorter, easier throws, and misses the other {P(cp['cpoe_per_yard'][0] / (cp['cpoe_per_yard'][0] + cp['xcomp_per_yard']))}. Cushion at the snap, measured before the play develops, barely moves CPOE (r = {cp['cushion_r']:.2f}, against {cp['sep_r']:.2f} for separation).
+2. **Across quarterback-seasons, the separation of his targets explains {P(ex['r2_sep'][0], 1)} of box-score CPOE, and nothing out of sample.** In sample the R² is {iv(ex['r2_sep'], 3)}, resampling quarterbacks, at {ex['slope_sep'][0]:.1f} points of CPOE per yard of separation; with NGS aggressiveness (the share of his throws into a window under a yard) added, {P(ex['r2_sep_aggr'][0], 1)}. Fit on {f['train']} and scored on {int(f['train'].split('-')[1]) + 1}-{last}, separation's R² is {ex['oos_r2_sep']:+.3f}: it predicts a quarterback's CPOE worse than the league average does. A quarterback's targets do not vary much in separation over a season (SD {f['sd']['sep']:.2f} yards between quarterbacks against {cp['sep_sd']:.2f} between receiver-games), so it cannot carry much of a {f['sd']['cpoe']:.1f}-point spread in CPOE.
+3. **Box-score and tracking CPOE mostly agree (r = {tc['r'][0]:.2f}); the part only tracking sees is {P(tc['share_gap'][0])} of box-score CPOE.** Box-score CPOE is tracking CPOE plus the gap between the two expected-completion models (tracking minus box score; a residual SD of {f['identity_resid_sd']:.1f} points comes from the two sources counting slightly different throws). The gap carries {P(tc['share_gap'][0])} of the variance in box-score CPOE between quarterbacks (95% interval {P(tc['share_gap'][1])} to {P(tc['share_gap'][2])}), and tracking CPOE {P(tc['share_ngs'][0])}. Separation is only part of that gap: the gap tracks his targets' separation at r = {tc['gap_sep_r'][0]:.2f} ({tc['gap_sep_r'][1]:.2f} to {tc['gap_sep_r'][2]:.2f}) and his tight-window rate at r = {tc['gap_aggr_r']:.2f}; the rest is what tracking sees and play-by-play does not, such as the rush and the quarterback's movement at the throw. On {rb['n']} quarterback-seasons from 2018-2024, before NGS rebuilt its model for 2025, the gap's share is {P(rb['share_gap'])}.
+4. **Separation travels with the receiver, not with the quarterback.** A receiver's separation repeats from one season to the next at r = {iv(rv['stayed']['r'])} when he stays ({rv['stayed']['n']} receiver-seasons with {fo['min_receiver_targets']}+ measured targets) and {iv(rv['moved']['r'])} when he changes teams ({rv['moved']['n']}). The separation of a quarterback's targets repeats at {iv(qb['stayed']['r'])} when he stays and {iv(qb['moved']['r'])} when he changes teams ({qb['moved']['n']}). Separation is mostly the receiver's (and his scheme's), so a quarterback should not be charged or credited for it.
+5. **Tracking CPOE repeats about as well as box-score CPOE but forecasts next season no better.** Over {f['pairs']} consecutive seasons by the same quarterback, box-score CPOE repeats at r = {iv(rp['cpoe']['yoy'])} and tracking CPOE at {iv(rp['ngs_cpoe']['yoy'])}; the difference, {ivs(f['yoy_diff_ngs_minus_box'], 2)}, is not clear of zero. For next season's EPA per dropback, box-score CPOE correlates at {rp['cpoe']['next_epa'][0]:.2f} and tracking CPOE at {rp['ngs_cpoe']['next_epa'][0]:.2f}. Out of sample (fit on {fc['train_pairs']} pairs starting {f['train']}, tested on {fc['test_pairs']} starting {f['test']}), R² for next season's EPA per dropback is {fc['r2']['cpoe']:.3f} from box-score CPOE and {fc['r2']['ngs_cpoe']:.3f} from tracking CPOE, a difference of {ivs(fc['diff']['ngs_minus_box'])}; box-score CPOE with separation removed, {fc['r2']['cpoe_adj']:.3f}. EPA per dropback alone gives {fc['r2']['epa']:.3f}, and adding either CPOE to it changes little ({fc['r2']['epa_cpoe']:.3f} box score, {fc['r2']['epa_ngs_cpoe']:.3f} tracking; the gain from adding box-score CPOE is {ivs(fc['diff']['epa_cpoe_minus_epa'])}). Adding his targets' separation as well changes it by {ivs(fc['diff']['sep_added'])}.
+6. **The {last} board: who box-score CPOE flatters and who it shortchanges.** Among {bl['n']} qualified passers, tracking and box-score CPOE rank them alike (rank r = {bl['rank_r']:.2f}). Measured as tracking minus box-score expected completion, in points over the league, tracking rated the throws easiest against what play-by-play expected for {nm(bl['most_helped'])}, so box-score CPOE flatters them; it rated them hardest for {nm(bl['least_helped'])}, so box-score CPOE undersells them. Separation itself moves no qualified {last} passer's box-score CPOE by more than {bl['max_abs_sep_part']:.1f} points. {cur} through Week {f['through_week']} ({bc['n']} passers): easiest {nm(bc['most_helped'])}; hardest {nm(bc['least_helped'])}. Both boards are in `qb_board_{last}.csv` and `qb_board_{cur}.csv`.
+
+![Two CPOEs](two_cpoe.png)
+![By separation](cpoe_by_separation.png)
+![Which CPOE](which_cpoe.png)
+![Follows](separation_follows.png)
+
+## Method
+- **Attempts:** regular-season pass attempts with nflfastR's completion probability, sacks, spikes and two-point tries left out. Box-score CPOE = completions minus the sum of nflfastR's `cp`, per 100 attempts (the mean of `cpoe`).
+- **Separation of a quarterback's targets:** each attempt takes its receiver's NGS average separation for that game, when NGS has a weekly row for him (5+ targets); the quarterback-season value is the mean over his measured attempts (median coverage {P(f['qb_sep_cov'][0])}, range {P(f['qb_sep_cov'][1])} to {P(f['qb_sep_cov'][2])}).
+- **Tracking CPOE and the gap:** NGS season rows give expected completion and CPOE for qualified passers. Gap = NGS expected completion minus nflfastR expected completion, so box-score CPOE is close to tracking CPOE plus the gap. Every quarterback number is centred on its season's mean before it is compared, so league-wide shifts (including the 2025 rebuild of the NGS model) are not read as player signal.
+- **Shares:** the share of box-score CPOE carried by a part = cov(CPOE, part) / var(CPOE); the parts' shares add up to one.
+- **Receiver against quarterback:** year-to-year r of separation for receiver-seasons with {fo['min_receiver_targets']}+ measured targets on one team, split by whether the receiver changed teams; the same for the separation of a quarterback's targets, split by whether the quarterback changed teams.
+- **Which CPOE to trust:** year-to-year r and the correlation with next season's EPA per dropback (nflfastR `qb_epa`), over consecutive seasons by the same quarterback. The forecast test fits a one- or two-variable linear model on pairs starting {f['train']} and scores R² on pairs starting {f['test']} against the training mean; its intervals resample quarterbacks in both sets and refit on every draw ({f['boot']:,} draws). Separation-removed CPOE subtracts the training seasons' slope of CPOE on separation ({f['adj_slope_train']:.2f} points per yard).
+
+## Limits
+- This is tracking-derived, not frame-level: NGS publishes separation as a per-game average for receivers with 5+ targets, so I see a receiver's typical separation that game, not the separation on each throw, and {P(1 - f['sep_coverage'])} of attempts have none. The frame-level version is the next step (below).
+- Separation is measured when the ball arrives, so it carries the quarterback's timing and placement as well as the route, and a catch and an incompletion end at different moments. Finding 4 is the check on how much is the receiver's.
+- I see only the receiver the quarterback threw to, not the open receivers he passed up, so this cannot grade reads.
+- The NGS expected-completion model is the NFL's and is not public; it was introduced for 2018 and rebuilt for 2025. Centring by season handles a level shift, not a change in what the model rewards; the 2018-2024 check in finding 3 is the guard.
+- Qualified passers only (NGS season rows), {f['qb_seasons']} quarterback-seasons and {f['pairs']} consecutive pairs; the forecast test has {fc['test_pairs']} test pairs, so its intervals are wide.
+
+## Files
+`cpoe_by_separation.csv`, `separation_follows.csv`, `qb_board_{last}.csv`, `qb_board_{cur}.csv`, `findings.json`
+"""
+
+
 REPORTS = [("01-flag-audit", flag_audit), ("02-fourth-down-bot", fourth), ("03-sack-leverage", sacks),
            ("04-luck-index", luck), ("05-kickoff-value", kickoff), ("06-pass-run", passrun), ("07-box-score-tax", box_score_tax), ("08-yac-tax", yac_tax),
            ("09-run-game-value", run_game_value), ("10-draft-value", draft_value), ("11-turnovers-forced", turnovers_forced),
@@ -1276,7 +1336,8 @@ REPORTS = [("01-flag-audit", flag_audit), ("02-fourth-down-bot", fourth), ("03-s
            ("14-explosive-plays", explosive_plays),
            ("15-third-down-luck", third_down_luck),
            ("16-two-point-decisions", two_point),
-           ("17-short-yardage", short_yardage)]
+           ("17-short-yardage", short_yardage),
+           ("18-separation-cpoe", separation_cpoe)]
 
 
 UPCOMING = [("09", "Run Game Value", "How much of a running back's production is his, and do contracts pay for that part?"),
@@ -1587,6 +1648,7 @@ I'm Dylan Fanelli, and this is the NFL analytics portfolio I am building toward 
 | Offensive staff, pro personnel and pro scouting | Are explosive plays a skill a team keeps, what is one worth, and should they change a forecast? | [14 Explosive Plays](reports/14-explosive-plays/) |
 | Pro scouting, self-scout and front office | Is a team's third-down and red-zone success a trait or a streak, and how much of it will last? | [15 Third Downs and the Red Zone](reports/15-third-down-luck/) |
 | Head coach and offensive staff | Is a quarterback sneak worth calling on 3rd and 4th and short, and how does it move the fourth-down chart? | [17 Short Yardage](reports/17-short-yardage/) |
+| Quarterback evaluation, pro scouting and the draft room | How much of a quarterback's CPOE is his receivers getting open, and should we judge him on the box-score or the tracking version? | [18 Separation and CPOE](reports/18-separation-cpoe/) |
 
 <a id="how-i-work"></a>
 ## How I work
