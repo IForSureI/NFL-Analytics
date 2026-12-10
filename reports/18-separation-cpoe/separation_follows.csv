@@ -1,0 +1,5 @@
+group,n,r,lo,hi
+receivers (stayed),553,0.57,0.497,0.631
+receivers (moved),105,0.564,0.464,0.646
+quarterbacks' targets (stayed),209,0.42,0.279,0.529
+quarterbacks' targets (moved),52,0.118,-0.131,0.316
