@@ -33,5 +33,7 @@ Terms used across the studies, in plain language first and the formal version se
 | **Regression constant** (k) | The sample at which a number is half signal and half noise; after n plays, pull the number k / (n + k) of the way to the league average | Reliability of $`n`$ trials $`= n / (n + k)`$, from a split-half $`r`$ on halves of $`n_h`$: $`k = n_h (1 - r) / r`$ |
 | **Spearman-Brown** | How reliable a sample twice as long would be | $`\rho_{2n} = 2r / (1 + r)`$ |
 | **CPOE** (completion % over expected) | Completions beyond what the throw's difficulty predicts | Completion minus nflfastR completion probability, per attempt |
+| **Tracking CPOE** (NGS) | CPOE against the NFL Next Gen Stats completion probability, which is built from player tracking (separation, air distance, the rush, the quarterback's movement) | NFL Next Gen Stats; see study 18 |
+| **Separation** (NGS) | Distance in yards from the receiver to the nearest defender when the ball arrives (catch or incompletion) | NFL Next Gen Stats player tracking |
 | **aDOT** (average depth of target) | How far downfield the passes travel | Mean air yards per attempt (QB) or per target (receiver) |
 | **Pressure** (FTN) | A pass play where the quarterback was pressured, sacks included | FTN charting via nflverse participation, 2023 on |
