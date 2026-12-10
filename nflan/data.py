@@ -108,6 +108,11 @@ def load_ngs_receiving(refresh: bool = False) -> pd.DataFrame:
     return _release("nextgen_stats", "ngs_receiving.parquet", refresh)
 
 
+def load_ngs_passing(refresh: bool = False) -> pd.DataFrame:
+    """NFL Next Gen Stats passing (2016+): expected completion, CPOE, aggressiveness. week == 0 rows are season totals."""
+    return _release("nextgen_stats", "ngs_passing.parquet", refresh)
+
+
 def contract_end_year(history) -> float:
     """Last season of a player's current deal from Over The Cap contract_history.
 
