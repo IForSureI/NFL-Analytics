@@ -1,4 +1,4 @@
-<sub>[← Portfolio](../../README.md) &nbsp;|&nbsp; [← 16 Two-Point Decisions](../16-two-point-decisions/)</sub>
+<sub>[← Portfolio](../../README.md) &nbsp;|&nbsp; [← 16 Two-Point Decisions](../16-two-point-decisions/) &nbsp;|&nbsp; [18 Separation and CPOE →](../18-separation-cpoe/)</sub>
 
 # 17 Short Yardage
 ### The sneak beats every other short-yardage play, but the Eagles' sneak is not measurably better than other teams' (my bet on an Eagles edge failed); their edge was calling it more
@@ -155,6 +155,6 @@ Code: [`projects/short_yardage.py`](../../projects/short_yardage.py). Builds on 
 | [`findings.json`](findings.json) | Every number quoted on this page, machine-readable |
 
 ---
-<sub>[← Portfolio](../../README.md) &nbsp;|&nbsp; [← 16 Two-Point Decisions](../16-two-point-decisions/)</sub>
+<sub>[← Portfolio](../../README.md) &nbsp;|&nbsp; [← 16 Two-Point Decisions](../16-two-point-decisions/) &nbsp;|&nbsp; [18 Separation and CPOE →](../18-separation-cpoe/)</sub>
 
 <sub>© 2026 Dylan Fanelli. All rights reserved. To cite: Fanelli, D. (2026). *Short Yardage*. NFL Analytics. https://github.com/IForSureI/NFL-Analytics/tree/main/reports/17-short-yardage</sub>
