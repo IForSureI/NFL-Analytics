@@ -8,6 +8,8 @@ I'm Dylan Fanelli, and this is the NFL analytics portfolio I am building toward 
 
 **Headline work:** a [fourth-down decision bot](reports/02-fourth-down-bot/) on my own win-probability model, which comes close to nflfastR out of sample without beating it (Brier 0.1495 vs 0.1488 on 80,613 plays), and a [test of whether teams overpay for sacks](reports/07-box-score-tax/): a sack beyond what pressures predict adds about \$0.57M a year to a contract, and against a pressure it is priced 2.1 times what it predicts (90% interval 1.0 to 8.8).
 
+**Try the player evaluation board:** I also built a [player evaluation app](https://github.com/IForSureI/nfl-player-eval) in C#, React and SQL Server on the same nflverse data, with player files, position boards, 2026 projections and draft boards. [Open the live demo](https://iforsurei.github.io/nfl-player-eval/), no sign-in needed.
+
 <p align="center"><img src="assets/at-a-glance.png" alt="Selected studies at a glance" width="100%"></p>
 
 <p><img src="assets/img/strip-helmets.jpg" width="100%" alt="All 32 NFL helmets on one wall"></p>
