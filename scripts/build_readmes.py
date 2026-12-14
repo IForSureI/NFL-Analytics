@@ -1618,6 +1618,8 @@ I'm Dylan Fanelli, and this is the NFL analytics portfolio I am building toward 
 
 **Headline work:** a [fourth-down decision bot](reports/02-fourth-down-bot/) on my own win-probability model, which comes close to nflfastR out of sample without beating it (Brier {f2['brier_ours']:.4f} vs {f2['brier_nflfastR_vegas_wp']:.4f} on {f2['wp_test_plays']:,} plays), and a [test of whether teams overpay for sacks](reports/07-box-score-tax/): a sack beyond what pressures predict adds about ${F('07-box-score-tax')['musd_per_lucky_sack_2026']:.2f}M a year to a contract, and against a pressure it is priced {F('07-box-score-tax')['tax_ratio']:.1f} times what it predicts (90% interval {F('07-box-score-tax')['tax_ratio_ci90'][0]:.1f} to {F('07-box-score-tax')['tax_ratio_ci90'][1]:.1f}).
 
+**Try the player evaluation board:** I also built a [player evaluation app](https://github.com/IForSureI/nfl-player-eval) in C#, React and SQL Server on the same nflverse data, with player files, position boards, 2026 projections and draft boards. [Open the live demo](https://iforsurei.github.io/nfl-player-eval/), no sign-in needed.
+
 <p align="center"><img src="assets/at-a-glance.png" alt="Selected studies at a glance" width="100%"></p>
 
 <p><img src="assets/img/strip-helmets.jpg" width="100%" alt="All 32 NFL helmets on one wall"></p>
