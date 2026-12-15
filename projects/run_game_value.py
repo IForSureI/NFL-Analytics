@@ -41,6 +41,8 @@ B = 1000      # bootstrap draws (players resampled)
 
 # News check of the free-agent list (report standard rule 6), checked 2026-11-12. Over The Cap via nflverse can
 # lag; these notes override it. "drop" removes a player who is not a 2027 free agent.
+# 2026-12-14: Dobbins, Pacheco and Estime joined the list as their 2026 carries passed the floor, and Miller has a new
+# team. Their notes come from the Over The Cap contract table itself (via nflverse, pulled 2026-12-14) and say so.
 NEWS = {
     "Christian McCaffrey": ("drop", "not a 2027 free agent: his 2024 two-year extension runs through 2027; Over The Cap's end year misses "
                                     "the fifth-year option year on his rookie deal"),
@@ -55,7 +57,10 @@ NEWS = {
     "Rachaad White": ("note", "one-year deal with Washington for 2026"),
     "Emanuel Wilson": ("note", "one-year deal with Seattle for 2026"),
     "Devin Singletary": ("note", "kept by the Giants on a restructured deal for 2026"),
-    "Kendre Miller": ("note", "released by New Orleans on November 7, 2026, a year after an October 2025 ACL tear; a free agent now unless claimed"),
+    "Kendre Miller": ("note", "released by New Orleans on November 7, 2026, a year after an October 2025 ACL tear; Over The Cap now lists a one-year deal with Dallas"),
+    "J.K. Dobbins": ("note", "Over The Cap lists an active one-year 2026 deal with Jacksonville; the two-year deal he signed with Denver in 2026 is no longer active"),
+    "Isiah Pacheco": ("note", "one-year deal with Detroit for 2026 after his Kansas City rookie deal ended (Over The Cap)"),
+    "Audric Estime": ("note", "one-year deal with New Orleans for 2026 (Over The Cap)"),
     "Sean Tucker": ("note", "signed a one-year deal with Tampa Bay in August 2026"),
     "Samaje Perine": ("note", "final year of a two-year Cincinnati deal, 2025-26"),
     "Zonovan Knight": ("note", "one-year deal with Arizona for 2026"),

@@ -42,7 +42,9 @@ CHEAP, PRICEY = 2.0, 10.0       # $M APY: the two backups the question asks abou
 N_BOOT = 1000
 # Checked against news on 2026-11-26 for every team that can appear in the exposure chart. The data flag counts any
 # missed start; this note says whether the absences were injuries, and what is happening now.
-NEWS_CHECKED = "2026-11-26"
+# Rechecked on 2026-12-14 for the teams on the chart against the NFL injury reports (nflverse injuries_2026, through
+# Week 14) and the play-by-play through Dec. 13: LAC and DET added; SF, SEA and NO updated.
+NEWS_CHECKED = "2026-12-14"
 NEWS = {
     "CLE": ("injury", "Watson tore his Achilles in 2024 and missed all of 2025; Sanders started in Week 9 of 2026 while Watson was in the concussion protocol"),
     "HOU": ("injury", "Stroud missed games with a concussion in 2025"),
@@ -50,12 +52,14 @@ NEWS = {
     "TB": ("injury", "Mayfield missed three 2026 games with a thumb injury and is back"),
     "CHI": ("injury", "Williams missed three 2026 games with a hamstring injury and is back"),
     "JAX": ("injury", "Lawrence missed most of the second half of 2024 (shoulder, concussion)"),
-    "SF": ("injury", "Purdy missed 2025 games with a toe injury; an ankle sprain has him uncertain for Week 12"),
+    "SF": ("injury", "Purdy missed 2025 games with a toe injury and Week 12 of 2026 with an ankle injury; he started Weeks 13 and 14"),
     "NYJ": ("none", "Smith left the Week 10 game with an ankle injury and started Week 11; no full games missed"),
-    "SEA": ("injury", "Darnold missed 2026 games with an oblique injury; reported on Nov. 25 as expected to start Week 12"),
+    "SEA": ("injury", "Darnold missed four 2026 starts (listed out with glute, quadriceps and rib injuries) and has started every game since Week 12"),
     "CIN": ("injury", "Burrow missed much of 2025 with a turf toe injury; Flacco returned as his backup"),
     "CAR": ("benching", "Young's 2024 absences were a benching, not an injury"),
-    "NO": ("none", "Shough has no missed starts as the starter"),
+    "NO": ("starter out now", "Shough was ruled out of Weeks 13 and 14 with a shoulder injury; Rattler is starting"),
+    "LAC": ("injury", "Herbert was ruled out of Week 12 with a concussion and started Weeks 13 and 14"),
+    "DET": ("none", "Goff has started every 2026 game"),
     "BAL": ("starter out now", "Lamar Jackson is on injured reserve with a fractured thumb; Brissett is starting"),
     "PIT": ("starter changed", "Aaron Rodgers was benched and released on Nov. 25; Rudolph is the starter"),
     "IND": ("starter changed", "Daniel Jones was released on Nov. 20; Richardson is the starter"),

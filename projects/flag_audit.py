@@ -108,10 +108,15 @@ def main():
 
     # 2. Referee crews (referee name = crew), flags per game, year-to-year stability
     off = data.load_officials()
-    refs = off[off.position == "Referee"][["game_id", "official_name"]].rename(columns={"game_id": "old_game_id", "official_name": "referee"})
-    fpg = flags.groupby("old_game_id").size().rename("n_flags")
-    gm = pbp[["old_game_id", "season", "season_type"]].drop_duplicates().merge(fpg, on="old_game_id", how="left").fillna({"n_flags": 0})
-    gm = gm.merge(refs, on="old_game_id", how="inner")
+    # nflverse keyed this table by the ten-digit GSIS id until Dec. 2026 and by its own game_id (2025_01_ARI_NO) since;
+    # join on whichever the file carries, and stop if neither matches so the crew section can't silently go empty
+    key = "game_id" if off.game_id.astype(str).str.contains("_").all() else "old_game_id"
+    refs = off[off.position == "Referee"][["game_id", "official_name"]].rename(columns={"game_id": key, "official_name": "referee"})
+    refs[key] = refs[key].astype(str)
+    fpg = flags.groupby(key).size().rename("n_flags")
+    gm = pbp[[key, "season", "season_type"]].drop_duplicates().merge(fpg, on=key, how="left").fillna({"n_flags": 0})
+    gm = gm.merge(refs, on=key, how="inner")
+    assert len(gm) > 0.9 * pbp[key].nunique(), "officials table matched too few games"
     gm = gm[gm.season_type == "REG"]
     crew = gm.groupby(["referee", "season"]).agg(games=("n_flags", "size"), n_flags=("n_flags", "sum")).reset_index()
     crew["fpg"] = crew["n_flags"] / crew["games"]
