@@ -1347,7 +1347,7 @@ season,round,pick,team,pfr_player_name,position,pos,w_av,w_av_adj,surplus_av,sea
 2013,7,236,CHI,Marquess Wilson,WR,WR,6.0,6.345,-0.032,0,0,0,0.5,0.0,19.0
 2013,7,237,SFO,B.J. Daniels,QB,QB,0.0,0.0,-6.357,0,0,0,0.4,0.0,0.0
 2013,7,238,BAL,Aaron Mellette,WR,WR,0.0,0.0,-6.339,0,0,0,0.0,0.0,0.0
-2013,7,239,PHI,David King,DE,IDL,1.0,1.057,-5.263,0,0,0,0.4,0.0,0.0
+2013,7,239,PHI,David King,DE,EDGE,1.0,1.057,-5.263,0,0,0,0.4,0.0,0.0
 2013,7,240,CIN,Reid Fragel,OL,OT,0.0,0.0,-6.303,0,0,0,0.4,0.0,0.0
 2013,7,241,SEA,Jared Smith,DT,IDL,0.0,0.0,-6.285,0,0,0,0.3,0.0,0.0
 2013,7,242,SEA,Michael Bowie,T,OT,4.0,4.23,-2.038,0,0,0,0.3,0.0,8.0

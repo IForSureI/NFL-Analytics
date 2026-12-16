@@ -4,8 +4,8 @@
 Dep. Variable:             sk100_next   R-squared:                       0.319
 Model:                            OLS   Adj. R-squared:                  0.318
 Method:                 Least Squares   F-statistic:                     209.8
-Date:                Sat, 14 Nov 2026   Prob (F-statistic):           1.03e-76
-Time:                        22:09:51   Log-Likelihood:                -553.32
+Date:                Wed, 16 Dec 2026   Prob (F-statistic):           1.03e-76
+Time:                        04:21:57   Log-Likelihood:                -553.32
 No. Observations:                 995   AIC:                             1113.
 Df Residuals:                     992   BIC:                             1127.
 Df Model:                           2                                         
@@ -17,7 +17,7 @@ const          0.1548      0.027      5.674      0.000       0.101       0.208
 sk100          0.2620      0.035      7.521      0.000       0.194       0.330
 ns100          0.1830      0.016     11.392      0.000       0.152       0.214
 ==============================================================================
-Omnibus:                       72.066   Durbin-Watson:                   1.970
+Omnibus:                       72.066   Durbin-Watson:                   1.916
 Prob(Omnibus):                  0.000   Jarque-Bera (JB):               89.931
 Skew:                           0.646   Prob(JB):                     2.96e-20
 Kurtosis:                       3.707   Cond. No.                         6.75
@@ -30,26 +30,26 @@ Notes:
                             OLS Regression Results                            
 ==============================================================================
 Dep. Variable:                apy_pct   R-squared:                       0.526
-Model:                            OLS   Adj. R-squared:                  0.524
-Method:                 Least Squares   F-statistic:                     136.2
-Date:                Sat, 14 Nov 2026   Prob (F-statistic):           1.86e-59
-Time:                        22:09:51   Log-Likelihood:                -1689.9
-No. Observations:                 775   AIC:                             3388.
-Df Residuals:                     771   BIC:                             3406.
+Model:                            OLS   Adj. R-squared:                  0.525
+Method:                 Least Squares   F-statistic:                     137.1
+Date:                Wed, 16 Dec 2026   Prob (F-statistic):           7.72e-60
+Time:                        04:21:57   Log-Likelihood:                -1696.2
+No. Observations:                 778   AIC:                             3400.
+Df Residuals:                     774   BIC:                             3419.
 Df Model:                           3                                         
 Covariance Type:              cluster                                         
 ==============================================================================
                  coef    std err          z      P>|z|      [0.025      0.975]
 ------------------------------------------------------------------------------
-const         -1.4233      0.299     -4.754      0.000      -2.010      -0.837
-sk             0.2841      0.044      6.505      0.000       0.199       0.370
-ns_prss        0.1134      0.019      5.907      0.000       0.076       0.151
-def_snaps      0.3936      0.075      5.249      0.000       0.247       0.541
+const         -1.4022      0.300     -4.677      0.000      -1.990      -0.815
+sk             0.2849      0.044      6.527      0.000       0.199       0.370
+ns_prss        0.1146      0.019      5.981      0.000       0.077       0.152
+def_snaps      0.3877      0.075      5.174      0.000       0.241       0.535
 ==============================================================================
-Omnibus:                       98.668   Durbin-Watson:                   1.007
-Prob(Omnibus):                  0.000   Jarque-Bera (JB):              174.816
-Skew:                           0.799   Prob(JB):                     1.09e-38
-Kurtosis:                       4.691   Cond. No.                         57.3
+Omnibus:                       97.498   Durbin-Watson:                   0.998
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              171.728
+Skew:                           0.791   Prob(JB):                     5.12e-38
+Kurtosis:                       4.672   Cond. No.                         57.4
 ==============================================================================
 
 Notes:
@@ -61,8 +61,8 @@ Notes:
 Dep. Variable:                sk_next   R-squared:                       0.392
 Model:                            OLS   Adj. R-squared:                  0.390
 Method:                 Least Squares   F-statistic:                     98.83
-Date:                Sat, 14 Nov 2026   Prob (F-statistic):           1.49e-45
-Time:                        22:09:51   Log-Likelihood:                -2491.7
+Date:                Wed, 16 Dec 2026   Prob (F-statistic):           1.49e-45
+Time:                        04:21:57   Log-Likelihood:                -2491.7
 No. Observations:                 995   AIC:                             4991.
 Df Residuals:                     991   BIC:                             5011.
 Df Model:                           3                                         
@@ -75,7 +75,7 @@ sk             0.3286      0.055      6.009      0.000       0.221       0.436
 ns_prss        0.1713      0.018      9.724      0.000       0.137       0.206
 def_snaps     -0.1116      0.079     -1.410      0.159      -0.267       0.044
 ==============================================================================
-Omnibus:                      102.984   Durbin-Watson:                   1.945
+Omnibus:                      102.984   Durbin-Watson:                   1.853
 Prob(Omnibus):                  0.000   Jarque-Bera (JB):              159.212
 Skew:                           0.733   Prob(JB):                     2.68e-35
 Kurtosis:                       4.301   Cond. No.                         68.3
@@ -88,62 +88,62 @@ Notes:
                             OLS Regression Results                            
 ==============================================================================
 Dep. Variable:                apy_pct   R-squared:                       0.592
-Model:                            OLS   Adj. R-squared:                  0.587
-Method:                 Least Squares   F-statistic:                     74.73
-Date:                Sat, 14 Nov 2026   Prob (F-statistic):           1.44e-72
-Time:                        22:09:51   Log-Likelihood:                -1632.2
-No. Observations:                 775   AIC:                             3282.
-Df Residuals:                     766   BIC:                             3324.
+Model:                            OLS   Adj. R-squared:                  0.588
+Method:                 Least Squares   F-statistic:                     75.59
+Date:                Wed, 16 Dec 2026   Prob (F-statistic):           2.80e-73
+Time:                        04:21:57   Log-Likelihood:                -1637.9
+No. Observations:                 778   AIC:                             3294.
+Df Residuals:                     769   BIC:                             3336.
 Df Model:                           8                                         
 Covariance Type:              cluster                                         
 ==============================================================================
                  coef    std err          z      P>|z|      [0.025      0.975]
 ------------------------------------------------------------------------------
-const          8.1665      6.111      1.336      0.181      -3.811      20.144
-prss           0.1204      0.012     10.087      0.000       0.097       0.144
-sack_luck      0.1887      0.046      4.121      0.000       0.099       0.278
-snaps100       0.3804      0.070      5.450      0.000       0.244       0.517
-age           -0.4577      0.415     -1.104      0.270      -1.271       0.355
-age2           0.0045      0.007      0.644      0.520      -0.009       0.018
-prev_prss      0.0457      0.018      2.513      0.012       0.010       0.081
-prev_sk        0.0986      0.053      1.843      0.065      -0.006       0.203
-has_prev      -0.6726      0.214     -3.144      0.002      -1.092      -0.253
+const          8.5503      6.084      1.405      0.160      -3.374      20.475
+prss           0.1215      0.012     10.215      0.000       0.098       0.145
+sack_luck      0.1882      0.046      4.110      0.000       0.098       0.278
+snaps100       0.3746      0.070      5.372      0.000       0.238       0.511
+age           -0.4817      0.413     -1.166      0.244      -1.291       0.328
+age2           0.0049      0.007      0.701      0.484      -0.009       0.019
+prev_prss      0.0448      0.018      2.464      0.014       0.009       0.080
+prev_sk        0.1003      0.054      1.874      0.061      -0.005       0.205
+has_prev      -0.6601      0.214     -3.085      0.002      -1.080      -0.241
 ==============================================================================
-Omnibus:                       44.497   Durbin-Watson:                   1.078
-Prob(Omnibus):                  0.000   Jarque-Bera (JB):               58.357
-Skew:                           0.510   Prob(JB):                     2.13e-13
-Kurtosis:                       3.876   Cond. No.                     6.69e+04
+Omnibus:                       43.730   Durbin-Watson:                   1.081
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               57.025
+Skew:                           0.504   Prob(JB):                     4.14e-13
+Kurtosis:                       3.861   Cond. No.                     6.67e+04
 ==============================================================================
 
 Notes:
 [1] Standard Errors are robust to cluster correlation (CRV1)
-[2] The condition number is large, 6.69e+04. This might indicate that there are
+[2] The condition number is large, 6.67e+04. This might indicate that there are
 strong multicollinearity or other numerical problems.
 
 === Coverage market: APY % of cap ~ INTs + yards/target + snaps
                             OLS Regression Results                            
 ==============================================================================
-Dep. Variable:                apy_pct   R-squared:                       0.241
-Model:                            OLS   Adj. R-squared:                  0.237
-Method:                 Least Squares   F-statistic:                     67.38
-Date:                Sat, 14 Nov 2026   Prob (F-statistic):           3.37e-34
-Time:                        22:09:51   Log-Likelihood:                -1294.6
-No. Observations:                 597   AIC:                             2597.
-Df Residuals:                     593   BIC:                             2615.
+Dep. Variable:                apy_pct   R-squared:                       0.245
+Model:                            OLS   Adj. R-squared:                  0.242
+Method:                 Least Squares   F-statistic:                     68.76
+Date:                Wed, 16 Dec 2026   Prob (F-statistic):           8.93e-35
+Time:                        04:21:57   Log-Likelihood:                -1299.2
+No. Observations:                 599   AIC:                             2606.
+Df Residuals:                     595   BIC:                             2624.
 Df Model:                           3                                         
 Covariance Type:              cluster                                         
 ==============================================================================
                  coef    std err          z      P>|z|      [0.025      0.975]
 ------------------------------------------------------------------------------
-const          1.5993      0.468      3.417      0.001       0.682       2.517
-int            0.3005      0.073      4.105      0.000       0.157       0.444
-ypt           -0.2826      0.054     -5.280      0.000      -0.387      -0.178
-def_snaps      0.3513      0.036      9.813      0.000       0.281       0.421
+const          1.5943      0.468      3.408      0.001       0.678       2.511
+int            0.3006      0.073      4.116      0.000       0.157       0.444
+ypt           -0.2871      0.053     -5.388      0.000      -0.391      -0.183
+def_snaps      0.3579      0.036      9.985      0.000       0.288       0.428
 ==============================================================================
-Omnibus:                      147.887   Durbin-Watson:                   0.516
-Prob(Omnibus):                  0.000   Jarque-Bera (JB):              306.130
-Skew:                           1.358   Prob(JB):                     3.35e-67
-Kurtosis:                       5.221   Cond. No.                         61.1
+Omnibus:                      144.585   Durbin-Watson:                   0.523
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              294.211
+Skew:                           1.333   Prob(JB):                     1.30e-64
+Kurtosis:                       5.164   Cond. No.                         61.1
 ==============================================================================
 
 Notes:
@@ -152,26 +152,26 @@ Notes:
 === Next-year yards/target ~ INTs + yards/target
                             OLS Regression Results                            
 ==============================================================================
-Dep. Variable:               ypt_next   R-squared:                       0.018
-Model:                            OLS   Adj. R-squared:                  0.015
-Method:                 Least Squares   F-statistic:                     5.209
-Date:                Sat, 14 Nov 2026   Prob (F-statistic):            0.00572
-Time:                        22:09:51   Log-Likelihood:                -1059.1
-No. Observations:                 605   AIC:                             2124.
-Df Residuals:                     602   BIC:                             2137.
+Dep. Variable:               ypt_next   R-squared:                       0.019
+Model:                            OLS   Adj. R-squared:                  0.016
+Method:                 Least Squares   F-statistic:                     5.560
+Date:                Wed, 16 Dec 2026   Prob (F-statistic):            0.00405
+Time:                        04:21:57   Log-Likelihood:                -1064.1
+No. Observations:                 608   AIC:                             2134.
+Df Residuals:                     605   BIC:                             2147.
 Df Model:                           2                                         
 Covariance Type:                  HC1                                         
 ==============================================================================
                  coef    std err          z      P>|z|      [0.025      0.975]
 ------------------------------------------------------------------------------
-const          6.3424      0.326     19.456      0.000       5.703       6.981
-int            0.0212      0.034      0.630      0.528      -0.045       0.087
-ypt            0.1366      0.043      3.214      0.001       0.053       0.220
+const          6.3152      0.323     19.524      0.000       5.681       6.949
+int            0.0218      0.034      0.648      0.517      -0.044       0.088
+ypt            0.1399      0.042      3.322      0.001       0.057       0.223
 ==============================================================================
-Omnibus:                       16.647   Durbin-Watson:                   2.042
-Prob(Omnibus):                  0.000   Jarque-Bera (JB):               17.573
-Skew:                           0.373   Prob(JB):                     0.000153
-Kurtosis:                       3.373   Cond. No.                         42.7
+Omnibus:                       16.706   Durbin-Watson:                   2.096
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               17.615
+Skew:                           0.374   Prob(JB):                     0.000150
+Kurtosis:                       3.368   Cond. No.                         42.6
 ==============================================================================
 
 Notes:

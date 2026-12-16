@@ -8,8 +8,8 @@
 **TL;DR**
 
 - YAC over expected is noisy per catch (r = 0.36), but a season of it predicts next year like air yards (0.66 vs 0.55 yards per yard).
-- No YAC tax detected: \$4.71M per 100 future yards bought through YAC over expected vs \$4.55M through air yards (371 veteran WR/TE contracts).
-- The test has low power: the price-to-prediction ratio is 1.04 with a 90% interval of 0.54 to 2.06, so it cannot rule out a tax or a discount of about 2x.
+- No YAC tax detected: \$4.83M per 100 future yards bought through YAC over expected vs \$4.57M through air yards (373 veteran WR/TE contracts).
+- The test has low power: the price-to-prediction ratio is 1.05 with a 90% interval of 0.56 to 2.05, so it cannot rule out a tax or a discount of about 2x.
 
 <p align="center"><img src="yac_tax.png" width="720" alt="Price per 100 future yards for each part of a receiver's production."></p>
 <p align="center"><sub>Price per 100 future yards for each part of a receiver's production.</sub></p>
@@ -21,9 +21,9 @@
 | YAC over expected per catch, year-to-year r | **0.36** |
 | Next-year yards per yard: YAC over expected | **0.66** |
 | Next-year yards per yard: air yards | **0.55** |
-| Price per 100 future yards: YACOE / air / expected YAC | **\$4.71M / \$4.55M / \$5.82M** |
-| Test ratio: relative price / relative prediction (1 = fair) | **1.04 (90% 0.54-2.06)** |
-| Contracts / players | **371 / 216** |
+| Price per 100 future yards: YACOE / air / expected YAC | **\$4.83M / \$4.57M / \$6.08M** |
+| Test ratio: relative price / relative prediction (1 = fair) | **1.05 (90% 0.56-2.05)** |
+| Contracts / players | **373 / 217** |
 
 ## Why it matters for a club
 
@@ -40,7 +40,7 @@ Study 07 tested whether teams pay for sacks beyond what pressures predict. Recei
 
 ## Data
 
-NFL Next Gen Stats receiving (2016-2025, qualified receivers, 1,251 player-seasons) and 371 veteran WR/TE contracts from Over The Cap (216 players, signed 2019-2026), via [nflverse](https://github.com/nflverse/nflverse-data). Dollars in 2026 cap terms (\$301.2M).
+NFL Next Gen Stats receiving (2016-2025, qualified receivers, 1,251 player-seasons) and 373 veteran WR/TE contracts from Over The Cap (217 players, signed 2019-2026), via [nflverse](https://github.com/nflverse/nflverse-data). Dollars in 2026 cap terms (\$301.2M).
 
 ## Results
 
@@ -57,7 +57,7 @@ Per catch it is noisy. Over a season each yard of it predicts 0.66 yards the nex
 
 ### 3. No YAC tax detected, and the test could not have seen a moderate one.
 
-Contracts pay \$3.12M a year per 100 yards of YAC above expected, \$2.49M per 100 air yards and \$1.94M per 100 expected-YAC yards. Per future yard that is \$4.71M (YAC above expected, 90% interval \$2.79M to \$8.71M) against \$4.55M (air yards, \$3.29M to \$6.78M) per 100. The test ratio (relative price over relative prediction, 1.00 = fairly priced) is 1.04, with a 90% interval of 0.54 to 2.06 from 2,000 samples that resample players. That range runs from a discount of about half to a tax of about double, so this is a null result with low power, not proof the market is efficient.
+Contracts pay \$3.19M a year per 100 yards of YAC above expected, \$2.50M per 100 air yards and \$2.03M per 100 expected-YAC yards. Per future yard that is \$4.83M (YAC above expected, 90% interval \$2.93M to \$8.79M) against \$4.57M (air yards, \$3.35M to \$6.75M) per 100. The test ratio (relative price over relative prediction, 1.00 = fairly priced) is 1.05, with a 90% interval of 0.56 to 2.05 from 2,000 samples that resample players. That range runs from a discount of about half to a tax of about double, so this is a null result with low power, not proof the market is efficient.
 
 ### 4. What that means for a front office.
 
@@ -84,7 +84,7 @@ Contracts ending after 2026 (Over The Cap, extensions counted), still active: mo
 
 - 5 robustness versions (WR only, TE only, multi-year deals, deals over 1% of the cap, 2023-2026 deals) recompute the price per 100 yards (not per future yard). YAC over expected is priced at or above air yards in 4 of them.
 - 95% interval for next-year yards per YACOE yard: 0.35-0.97, overlapping air yards.
-- A null result is reported as one, with its power: the ratio is above 1 in 52% of 2,000 bootstrap samples.
+- A null result is reported as one, with its power: the ratio is above 1 in 53% of 2,000 bootstrap samples.
 
 ## Limitations
 

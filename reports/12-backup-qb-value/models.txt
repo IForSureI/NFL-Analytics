@@ -1,4 +1,4 @@
-Data pulled 2026-11-26. Team-season fixed effects are in each model but not printed.
+Data pulled 2026-12-16. Team-season fixed effects are in each model but not printed.
 
 === epa_db (n = 6545, clustered by franchise)
                coef      se       p
@@ -75,10 +75,10 @@ home         0.0036  0.0062  0.5569
 opp_def_epa  0.4818  0.0300  0.0000
 
 === qb_market (n = 149, clustered by franchise)
-          coef      se      p
-const   1.0377  1.6685  0.534
-epa_s  42.1388  7.3909  0.000
-n       0.0158  0.0034  0.000
+          coef      se       p
+const   1.0344  1.6683  0.5352
+epa_s  42.1388  7.3909  0.0000
+n       0.0158  0.0034  0.0000
 
 === win% ~ point margin per game (n = 640 team-seasons, clustered by franchise)
              coef      se    p

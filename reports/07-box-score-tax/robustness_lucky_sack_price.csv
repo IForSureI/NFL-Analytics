@@ -1,9 +1,9 @@
 sample,contracts,musd_per_lucky_sack,ci_low,ci_high
-base (age + prior season),775,0.57,0.3,0.84
-no age or prior-season controls,775,0.59,0.27,0.92
-deals >= 1% of cap,548,0.47,0.19,0.75
-edge only,356,0.68,0.36,1.01
+base (age + prior season),778,0.57,0.3,0.84
+no age or prior-season controls,778,0.59,0.27,0.92
+deals >= 1% of cap,550,0.47,0.19,0.75
+edge only,359,0.68,0.36,1.01
 interior only,419,0.63,0.2,1.06
-multi-year deals,340,0.64,0.29,0.99
-signed 2023-2026,402,0.52,0.1,0.94
+multi-year deals,343,0.64,0.28,0.99
+signed 2023-2026,405,0.52,0.1,0.94
 signed 2019-2022,373,0.52,0.17,0.86

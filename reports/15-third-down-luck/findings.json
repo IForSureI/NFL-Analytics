@@ -1,10 +1,10 @@
 {
  "pulled": {
-  "pbp_2026.parquet": "2026-12-08"
+  "pbp_2026.parquet": "2026-12-16"
  },
  "seasons": "2006-2025",
  "current_season": 2026,
- "through_week": 13,
+ "through_week": 14,
  "model_train": "2018-2023",
  "model_test": "2024-2025",
  "eb_train": "2006-2017",
@@ -597,69 +597,69 @@
  "current": {
   "teams": 32,
   "games_range": [
-   12,
+   13,
    13
   ],
-  "league_third_rate": 0.399,
-  "league_third_expected": 0.404,
-  "league_rz_rate": 0.59,
+  "league_third_rate": 0.404,
+  "league_third_expected": 0.405,
+  "league_rz_rate": 0.591,
   "league_rz_expected": 0.588,
   "third_rel_range": [
-   0.373,
-   0.448
+   0.395,
+   0.453
   ],
   "rz_rel_range": [
-   0.144,
+   0.159,
    0.259
   ],
   "rule": "points over expected per game so far with a 95% interval above zero",
   "fall_back": [
    {
     "team": "CIN",
-    "games": 12,
-    "games_left": 5,
-    "third_att": 141,
-    "third_conv": 68,
-    "third_rate": 0.482,
-    "third_expected": 0.428,
-    "third_oe": 0.059,
+    "games": 13,
+    "games_left": 4,
+    "third_att": 151,
+    "third_conv": 73,
+    "third_rate": 0.483,
+    "third_expected": 0.426,
+    "third_oe": 0.0586,
     "third_oe_ci": [
-     -0.0182,
-     0.1362
+     -0.0161,
+     0.1333
     ],
-    "third_reg": 0.0229,
+    "third_reg": 0.0237,
     "third_reg_ci": [
-     -0.0238,
-     0.0697
+     -0.0224,
+     0.0698
     ],
-    "rz_trips": 45,
-    "rz_td": 31,
-    "rz_rate": 0.689,
-    "rz_expected": 0.583,
-    "rz_oe": 0.1045,
+    "rz_trips": 48,
+    "rz_td": 33,
+    "rz_rate": 0.688,
+    "rz_expected": 0.588,
+    "rz_oe": 0.0965,
     "rz_oe_ci": [
-     -0.0365,
-     0.2455
+     -0.0393,
+     0.2323
     ],
-    "rz_reg": 0.0243,
+    "rz_reg": 0.0236,
     "rz_reg_ci": [
-     -0.0445,
-     0.0932
+     -0.0447,
+     0.0919
     ],
-    "pts_pg_obs": 3.68,
+    "pts_pg_obs": 3.48,
     "pts_pg_obs_ci": [
-     0.21,
-     7.15
+     0.18,
+     6.78
     ],
     "pts_pg_reg": 1.13,
     "pts_pg_reg_ci": [
-     -0.75,
-     3.02
+     -0.71,
+     2.97
     ],
-    "fallback_pts_pg": 2.55,
-    "fallback_wins_rest": 0.35,
-    "wins": 8.0,
-    "epa_play": 0.112
+    "fallback_pts_pg": 2.35,
+    "fallback_wins_rest": 0.26,
+    "wins": 9.0,
+    "epa_play": 0.1
    },
    {
     "team": "DAL",
@@ -669,91 +669,91 @@
     "third_conv": 79,
     "third_rate": 0.476,
     "third_expected": 0.435,
-    "third_oe": 0.0455,
+    "third_oe": 0.0418,
     "third_oe_ci": [
-     -0.0256,
-     0.1167
+     -0.0294,
+     0.113
     ],
-    "third_reg": 0.0195,
+    "third_reg": 0.0179,
     "third_reg_ci": [
-     -0.0257,
-     0.0647
+     -0.0274,
+     0.0631
     ],
     "rz_trips": 52,
     "rz_td": 38,
     "rz_rate": 0.731,
     "rz_expected": 0.6,
-    "rz_oe": 0.1286,
+    "rz_oe": 0.1274,
     "rz_oe_ci": [
-     -0.0012,
-     0.2584
+     -0.0024,
+     0.2572
     ],
-    "rz_reg": 0.0334,
+    "rz_reg": 0.0331,
     "rz_reg_ci": [
-     -0.0343,
-     0.101
+     -0.0346,
+     0.1007
     ],
-    "pts_pg_obs": 3.99,
+    "pts_pg_obs": 3.85,
     "pts_pg_obs_ci": [
-     0.56,
-     7.43
+     0.41,
+     7.28
     ],
-    "pts_pg_reg": 1.29,
+    "pts_pg_reg": 1.23,
     "pts_pg_reg_ci": [
-     -0.69,
-     3.26
+     -0.75,
+     3.21
     ],
-    "fallback_pts_pg": 2.71,
-    "fallback_wins_rest": 0.3,
+    "fallback_pts_pg": 2.62,
+    "fallback_wins_rest": 0.29,
     "wins": 5.0,
     "epa_play": 0.113
    },
    {
     "team": "SF",
-    "games": 12,
-    "games_left": 5,
-    "third_att": 132,
-    "third_conv": 69,
-    "third_rate": 0.523,
-    "third_expected": 0.457,
-    "third_oe": 0.0708,
+    "games": 13,
+    "games_left": 4,
+    "third_att": 145,
+    "third_conv": 76,
+    "third_rate": 0.524,
+    "third_expected": 0.458,
+    "third_oe": 0.0668,
     "third_oe_ci": [
-     -0.0091,
-     0.1507
+     -0.0095,
+     0.1432
     ],
     "third_reg": 0.0264,
     "third_reg_ci": [
-     -0.0209,
-     0.0737
+     -0.0201,
+     0.0729
     ],
-    "rz_trips": 44,
-    "rz_td": 35,
-    "rz_rate": 0.795,
-    "rz_expected": 0.583,
-    "rz_oe": 0.2106,
+    "rz_trips": 47,
+    "rz_td": 37,
+    "rz_rate": 0.787,
+    "rz_expected": 0.579,
+    "rz_oe": 0.2049,
     "rz_oe_ci": [
-     0.0677,
-     0.3534
+     0.0664,
+     0.3433
     ],
-    "rz_reg": 0.0482,
+    "rz_reg": 0.0493,
     "rz_reg_ci": [
-     -0.0209,
-     0.1172
+     -0.0192,
+     0.1178
     ],
-    "pts_pg_obs": 5.76,
+    "pts_pg_obs": 5.52,
     "pts_pg_obs_ci": [
-     2.36,
-     9.16
+     2.25,
+     8.79
     ],
-    "pts_pg_reg": 1.6,
+    "pts_pg_reg": 1.62,
     "pts_pg_reg_ci": [
-     -0.21,
-     3.42
+     -0.17,
+     3.41
     ],
-    "fallback_pts_pg": 4.15,
-    "fallback_wins_rest": 0.57,
-    "wins": 11.0,
-    "epa_play": 0.193
+    "fallback_pts_pg": 3.9,
+    "fallback_wins_rest": 0.43,
+    "wins": 12.0,
+    "epa_play": 0.191
    }
   ],
   "bounce_up": [
@@ -765,44 +765,91 @@
     "third_conv": 68,
     "third_rate": 0.378,
     "third_expected": 0.427,
-    "third_oe": -0.0445,
+    "third_oe": -0.0483,
     "third_oe_ci": [
-     -0.112,
-     0.023
+     -0.1158,
+     0.0192
     ],
-    "third_reg": -0.0199,
+    "third_reg": -0.0216,
     "third_reg_ci": [
-     -0.0643,
-     0.0245
+     -0.066,
+     0.0228
     ],
     "rz_trips": 42,
     "rz_td": 19,
     "rz_rate": 0.452,
     "rz_expected": 0.578,
-    "rz_oe": -0.1269,
+    "rz_oe": -0.1281,
     "rz_oe_ci": [
-     -0.2737,
-     0.0198
+     -0.2749,
+     0.0186
     ],
-    "rz_reg": -0.028,
+    "rz_reg": -0.0283,
     "rz_reg_ci": [
-     -0.0974,
-     0.0414
+     -0.0977,
+     0.0411
     ],
-    "pts_pg_obs": -3.57,
+    "pts_pg_obs": -3.73,
     "pts_pg_obs_ci": [
-     -6.89,
-     -0.25
+     -7.05,
+     -0.4
+    ],
+    "pts_pg_reg": -1.21,
+    "pts_pg_reg_ci": [
+     -3.12,
+     0.7
+    ],
+    "fallback_pts_pg": -2.52,
+    "fallback_wins_rest": -0.28,
+    "wins": 4.0,
+    "epa_play": -0.052
+   },
+   {
+    "team": "NYJ",
+    "games": 13,
+    "games_left": 4,
+    "third_att": 164,
+    "third_conv": 59,
+    "third_rate": 0.36,
+    "third_expected": 0.413,
+    "third_oe": -0.0519,
+    "third_oe_ci": [
+     -0.1225,
+     0.0188
+    ],
+    "third_reg": -0.022,
+    "third_reg_ci": [
+     -0.0674,
+     0.0233
+    ],
+    "rz_trips": 38,
+    "rz_td": 16,
+    "rz_rate": 0.421,
+    "rz_expected": 0.565,
+    "rz_oe": -0.1469,
+    "rz_oe_ci": [
+     -0.3022,
+     0.0084
+    ],
+    "rz_reg": -0.0299,
+    "rz_reg_ci": [
+     -0.1001,
+     0.0402
+    ],
+    "pts_pg_obs": -3.76,
+    "pts_pg_obs_ci": [
+     -6.94,
+     -0.59
     ],
     "pts_pg_reg": -1.14,
     "pts_pg_reg_ci": [
-     -3.06,
-     0.77
+     -2.91,
+     0.63
     ],
-    "fallback_pts_pg": -2.43,
-    "fallback_wins_rest": -0.27,
+    "fallback_pts_pg": -2.63,
+    "fallback_wins_rest": -0.29,
     "wins": 4.0,
-    "epa_play": -0.052
+    "epa_play": -0.003
    }
   ],
   "third_ci_above_zero": [],
@@ -810,8 +857,8 @@
    "SF"
   ],
   "third_reg_ci_above_zero": [],
-  "max_abs_third_reg": 0.0277,
-  "max_abs_rz_reg": 0.0482
+  "max_abs_third_reg": 0.0305,
+  "max_abs_rz_reg": 0.0493
  },
  "third_label": "about half skill",
  "rz_label": "mostly luck",

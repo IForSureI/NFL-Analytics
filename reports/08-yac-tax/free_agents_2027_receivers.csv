@@ -13,10 +13,10 @@ gsis_id,player,position,team,apy,yards,targets,air_yds,xyac_yds,yacoe_yds,avg_se
 00-0035662,Marquise Brown,WR,Eagles,5.0,587.0,74,375.36,241.55,-29.91,3.19,11.18,7.93,-0.05,YAC below expected
 00-0039067,Rashee Rice,WR,Chiefs,1.62,571.0,78,139.57,400.64,30.79,3.57,4.46,7.32,0.05,
 00-0038997,Josh Downs,WR,KC/IND,1.38,559.0,88,406.04,145.71,7.25,2.63,7.79,6.35,0.01,
-00-0038608,Kayshon Boutte,WR,HOU/NE,1.01,551.0,46,507.08,54.59,-10.67,2.44,17.12,11.98,-0.02,YAC below expected
+00-0038608,Kayshon Boutte,WR,NE/HOU,1.01,551.0,46,507.08,54.59,-10.67,2.44,17.12,11.98,-0.02,YAC below expected
 00-0033555,Mack Hollins,WR,Patriots,4.2,550.0,65,444.38,117.73,-12.11,2.73,12.96,8.46,-0.02,YAC below expected
 00-0030061,Zach Ertz,TE,Eagles,0.33,504.0,72,358.66,184.02,-38.68,2.73,8.68,7.0,-0.08,YAC below expected
-00-0039065,Sam LaPorta,TE,Lions,2.37,489.0,49,204.99,243.07,40.94,3.44,5.64,9.98,0.08,
+00-0039065,Sam LaPorta,TE,Lions,19.0,489.0,49,204.99,243.07,40.94,3.44,5.64,9.98,0.08,
 00-0033881,Evan Engram,TE,Broncos,11.5,461.0,76,143.84,317.33,-0.17,4.58,4.29,6.07,-0.0,YAC below expected
 00-0038621,Demario Douglas,WR,Patriots,0.99,447.0,46,229.83,193.8,23.37,3.96,9.96,9.72,0.05,
 00-0036309,Darnell Mooney,WR,Giants,3.0,443.0,72,365.58,83.81,-6.39,2.94,14.21,6.15,-0.01,YAC below expected
@@ -24,8 +24,8 @@ gsis_id,player,position,team,apy,yards,targets,air_yds,xyac_yds,yacoe_yds,avg_se
 00-0038619,Andrei Iosivas,WR,Bengals,1.0,435.0,58,321.38,116.89,-3.27,2.44,9.86,7.5,-0.01,YAC below expected
 00-0038618,Xavier Hutchinson,WR,Texans,1.0,428.0,57,269.73,141.59,16.68,2.99,9.15,7.51,0.04,
 00-0036244,Colby Parkinson,TE,Rams,7.5,408.0,56,122.72,265.48,19.8,3.5,4.74,7.29,0.05,
-00-0032385,Sterling Shepard,WR,Jets,0.42,371.0,53,219.05,142.92,9.03,3.27,8.71,7.0,0.02,
-00-0036415,Van Jefferson,WR,Commanders,0.41,350.0,52,259.05,74.37,16.58,2.7,12.0,6.73,0.05,
+00-0032385,Sterling Shepard,WR,Texans,1.3,371.0,53,219.05,142.92,9.03,3.27,8.71,7.0,0.02,
+00-0036415,Van Jefferson,WR,Commanders,1.22,350.0,52,259.05,74.37,16.58,2.7,12.0,6.73,0.05,
 00-0038976,Marvin Mims,WR,Broncos,1.52,322.0,51,81.79,222.99,17.22,4.52,9.05,6.31,0.05,
 00-0033885,David Njoku,TE,Chargers,3.0,293.0,48,116.09,150.17,26.74,2.71,4.99,6.1,0.09,
 00-0037614,John Metchie III,WR,Panthers,1.9,274.0,48,124.17,177.06,-27.23,3.83,5.26,5.71,-0.1,YAC below expected

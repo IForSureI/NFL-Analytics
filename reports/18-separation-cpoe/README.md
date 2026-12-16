@@ -44,7 +44,7 @@ CPOE (completion percentage over expected) is the public quarterback accuracy nu
 
 ## Data
 
-nflverse play-by-play 2016-2025 (nflfastR's completion probability `cp` and `cpoe`, and EPA; 173,256 regular-season pass attempts), and nflverse's copy of the NFL Next Gen Stats passing and receiving tables, season and weekly rows (2026 through Week 13, used only for the current board). Separation is NGS's average distance in yards from the receiver to the nearest defender at the moment of the catch or the incompletion, from the player-tracking chips. NGS posts a receiver's weekly row only when he had 5+ targets that week, so 57% of attempts (98,902) carry their target's separation for that game. Quarterbacks are the 407 NGS-qualified quarterback-seasons (112 passers, median 421 attempts). Pulled 2026-12-10.
+nflverse play-by-play 2016-2025 (nflfastR's completion probability `cp` and `cpoe`, and EPA; 173,256 regular-season pass attempts), and nflverse's copy of the NFL Next Gen Stats passing and receiving tables, season and weekly rows (2026 through Week 14, used only for the current board). Separation is NGS's average distance in yards from the receiver to the nearest defender at the moment of the catch or the incompletion, from the player-tracking chips. NGS posts a receiver's weekly row only when he had 5+ targets that week, so 57% of attempts (98,902) carry their target's separation for that game. Quarterbacks are the 407 NGS-qualified quarterback-seasons (112 passers, median 421 attempts). Pulled 2026-12-16.
 
 ## Results
 
@@ -79,7 +79,7 @@ Over 261 consecutive seasons by the same quarterback, box-score CPOE repeats at 
 
 ### 6. The 2025 board: who box-score CPOE flatters and who it shortchanges.
 
-Among 42 qualified passers, tracking and box-score CPOE rank them alike (rank r = 0.88). Measured as tracking minus box-score expected completion, in points over the league, tracking rated the throws easiest against what play-by-play expected for L.Jackson (BAL, +4.6), J.Dart (NYG, +2.7), J.Burrow (CIN, +2.6), so box-score CPOE flatters them; it rated them hardest for J.Flacco (CIN, -4.0), D.Mills (HOU, -3.8), S.Sanders (CLE, -3.6), so box-score CPOE undersells them. Separation itself moves no qualified 2025 passer's box-score CPOE by more than 2.5 points. 2026 through Week 13 (36 passers): easiest T.Huntley (BAL, +6.9), D.Watson (CLE, +5.4), J.Burrow (CIN, +3.6); hardest J.Brissett (ARI, -4.2), C.Stroud (HOU, -4.1), D.Jones (IND, -3.9). Both boards are in `qb_board_2025.csv` and `qb_board_2026.csv`.
+Among 42 qualified passers, tracking and box-score CPOE rank them alike (rank r = 0.88). Measured as tracking minus box-score expected completion, in points over the league, tracking rated the throws easiest against what play-by-play expected for L.Jackson (BAL, +4.6), J.Dart (NYG, +2.7), J.Burrow (CIN, +2.6), so box-score CPOE flatters them; it rated them hardest for J.Flacco (CIN, -4.0), D.Mills (HOU, -3.8), S.Sanders (CLE, -3.6), so box-score CPOE undersells them. Separation itself moves no qualified 2025 passer's box-score CPOE by more than 2.5 points. 2026 through Week 14 (38 passers): easiest T.Huntley (BAL, +6.7), D.Watson (CLE, +5.4), J.Burrow (CIN, +3.1); hardest D.Jones (IND, -3.4), J.Brissett (ARI, -3.3), C.Stroud (HOU, -3.3). Both boards are in `qb_board_2025.csv` and `qb_board_2026.csv`.
 
 ## Method
 

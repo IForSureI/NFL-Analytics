@@ -8,8 +8,8 @@
 **TL;DR**
 
 - Pressures repeat (r = 0.71); sacks bounce (r = 0.46); sacks beyond what pressures predict barely repeat (r = 0.08).
-- A sack beyond what pressures predict adds about \$0.57M a year to a veteran contract (775 contracts, 95% CI \$0.30-0.84M) and predicts 0.13 extra sacks the next year.
-- Priced against a pressure, that is 2.12 times what it predicts (90% interval 1.01 to 8.76; 95% interval 0.86 to 24.33). Suggestive of overpaying; the 95% interval includes 1, so it is not settled.
+- A sack beyond what pressures predict adds about \$0.57M a year to a veteran contract (778 contracts, 95% CI \$0.30-0.84M) and predicts 0.13 extra sacks the next year.
+- Priced against a pressure, that is 2.10 times what it predicts (90% interval 1.01 to 9.01; 95% interval 0.88 to 25.93). Suggestive of overpaying; the 95% interval includes 1, so it is not settled.
 
 <p align="center"><img src="sack_tax.png" width="720" alt="Cost of one expected future sack bought through sack luck vs through pressures, with 90% bootstrap intervals."></p>
 <p align="center"><sub>Cost of one expected future sack bought through sack luck vs through pressures, with 90% bootstrap intervals.</sub></p>
@@ -24,9 +24,9 @@
 | Sacks per pressure: edge / interior | **0.271 / 0.247** |
 | Paid per lucky sack, per year (2026 dollars) | **\$0.57M (95% CI \$0.30-0.84M)** |
 | Next-year sacks per lucky sack | **0.13 (95% CI 0.01 to 0.24)** |
-| Test ratio: relative price / relative prediction (1 = fair) | **2.12 (90% 1.01-8.76; 95% 0.86-24.33)** |
+| Test ratio: relative price / relative prediction (1 = fair) | **2.10 (90% 1.01-9.01; 95% 0.88-25.93)** |
 | Price per lucky sack, deals signed 2023-2026 | **\$0.52M (95% CI 0.10 to 0.94)** |
-| Contracts / players | **775 / 371** |
+| Contracts / players | **778 / 373** |
 
 ## Why it matters for a club
 
@@ -43,7 +43,7 @@ My bet: in the gap between what a stat says about the past and what it says abou
 
 ## Data
 
-Pro Football Reference advanced defense (2018-2026), nflverse snap counts, and 775 veteran edge and interior DL contracts (371 players) from Over The Cap (signed 2019-2026), all via [nflverse](https://github.com/nflverse/nflverse-data). Dollars use the 2026 salary cap (\$301.2M).
+Pro Football Reference advanced defense (2018-2026), nflverse snap counts, and 778 veteran edge and interior DL contracts (373 players) from Over The Cap (signed 2019-2026), all via [nflverse](https://github.com/nflverse/nflverse-data). Dollars use the 2026 salary cap (\$301.2M).
 
 ## Results
 
@@ -60,11 +60,11 @@ For pass rushers with 300+ snaps in back-to-back seasons (995 pairs), pressure r
 
 ### 3. The test: sack luck looks overpriced, short of the 95% bar.
 
-Stated before running it: relative to a pressure, is a lucky sack priced above what it predicts? The ratio is 2.12 (1.00 means fairly priced), with a 90% bootstrap interval of 1.01 to 8.76 and a 95% interval of 0.86 to 24.33; it is above 1 in 95% of 2,000 samples that resample players. In dollars, an expected future sack costs about \$4.41M bought through sack luck (90% interval \$2.06M to \$18.21M) against \$2.08M through pressures (\$1.66M to \$2.59M). The wide upper end comes from dividing by a small, noisy number.
+Stated before running it: relative to a pressure, is a lucky sack priced above what it predicts? The ratio is 2.10 (1.00 means fairly priced), with a 90% bootstrap interval of 1.01 to 9.01 and a 95% interval of 0.88 to 25.93; it is above 1 in 95% of 2,000 samples that resample players. In dollars, an expected future sack costs about \$4.40M bought through sack luck (90% interval \$2.12M to \$19.09M) against \$2.10M through pressures (\$1.68M to \$2.60M). The wide upper end comes from dividing by a small, noisy number.
 
 ### 4. It has not clearly faded.
 
-Deals signed 2023-2026 (402 contracts): \$0.52M per lucky sack (95% interval \$0.10M to \$0.94M). Deals signed 2019-2022: \$0.52M (\$0.17M to \$0.86M). Across the 8 versions in `robustness_lucky_sack_price.csv` the price runs \$0.47M to \$0.68M, and 8 of 8 intervals exclude zero.
+Deals signed 2023-2026 (405 contracts): \$0.52M per lucky sack (95% interval \$0.10M to \$0.94M). Deals signed 2019-2022: \$0.52M (\$0.17M to \$0.86M). Across the 8 versions in `robustness_lucky_sack_price.csv` the price runs \$0.47M to \$0.68M, and 8 of 8 intervals exclude zero.
 
 ### 5. Sacks short of pressures (2025).
 
@@ -83,7 +83,7 @@ Contracts ending after 2026 (Over The Cap via nflverse), still active in 2026, r
 
 ### 8. Coverage: the same idea failed, and that matters.
 
-I expected interceptions to be the coverage version of sacks. In PFR's charting, interception rate repeats best (r = 0.32), above completion % allowed (r = 0.24) and yards per target allowed (r = 0.13). The market pays about \$0.91M per platform-year interception. Public coverage stats are too noisy to call that a mistake, so I don't.
+I expected interceptions to be the coverage version of sacks. In PFR's charting, interception rate repeats best (r = 0.32), above completion % allowed (r = 0.24) and yards per target allowed (r = 0.14). The market pays about \$0.91M per platform-year interception. Public coverage stats are too noisy to call that a mistake, so I don't.
 
 <p align="center"><img src="coverage_stability.png" width="720" alt="Coverage stats: how much each one repeats."></p>
 <p align="center"><sub>Coverage stats: how much each one repeats.</sub></p>

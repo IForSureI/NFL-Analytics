@@ -2,18 +2,18 @@
  "season": 2026,
  "weeks": [
   1,
-  13
+  14
  ],
  "last_weeks": [
-  10,
-  13
+  11,
+  14
  ],
- "built": "2026-12-09",
- "plays": 23561,
+ "built": "2026-12-16",
+ "plays": 25420,
  "rows": {
-  "team_week": 2560,
-  "team_week_current": 386,
-  "player_week": 3764,
+  "team_week": 2590,
+  "team_week_current": 416,
+  "player_week": 4066,
   "seasons": [
    2022,
    2026
@@ -24,62 +24,62 @@
    20,
    10
   ],
-  "league_off": 0.0878,
+  "league_off": 0.0873,
   "top5_off": [
    {
     "team": "DET",
-    "off_explosive": 0.1162
+    "off_explosive": 0.1146
    },
    {
     "team": "SF",
-    "off_explosive": 0.114
+    "off_explosive": 0.1129
    },
    {
     "team": "BUF",
-    "off_explosive": 0.1121
+    "off_explosive": 0.1085
+   },
+   {
+    "team": "GB",
+    "off_explosive": 0.1
    },
    {
     "team": "KC",
-    "off_explosive": 0.1025
-   },
-   {
-    "team": "NE",
-    "off_explosive": 0.0986
+    "off_explosive": 0.0997
    }
   ],
   "top5_def": [
    {
     "team": "SEA",
-    "def_explosive": 0.0556
+    "def_explosive": 0.0564
    },
    {
     "team": "SF",
-    "def_explosive": 0.0571
+    "def_explosive": 0.0593
    },
    {
     "team": "KC",
-    "def_explosive": 0.065
+    "def_explosive": 0.0687
+   },
+   {
+    "team": "WAS",
+    "def_explosive": 0.0688
    },
    {
     "team": "JAX",
-    "def_explosive": 0.0702
-   },
-   {
-    "team": "LA",
-    "def_explosive": 0.0713
+    "def_explosive": 0.0719
    }
   ],
-  "corr_with_off_epa": 0.637
+  "corr_with_off_epa": 0.678
  },
  "red_zone": {
-  "league": 0.5899,
-  "trips": 1229,
+  "league": 0.591,
+  "trips": 1335,
   "top5": [
    {
     "team": "SF",
-    "rz_td_rate": 0.7955,
-    "rz_td": 35,
-    "rz_trips": 44
+    "rz_td_rate": 0.7872,
+    "rz_td": 37,
+    "rz_trips": 47
    },
    {
     "team": "DAL",
@@ -88,36 +88,36 @@
     "rz_trips": 52
    },
    {
-    "team": "PHI",
-    "rz_td_rate": 0.7037,
-    "rz_td": 19,
-    "rz_trips": 27
+    "team": "CAR",
+    "rz_td_rate": 0.7115,
+    "rz_td": 37,
+    "rz_trips": 52
    },
    {
     "team": "DEN",
-    "rz_td_rate": 0.7027,
-    "rz_td": 26,
-    "rz_trips": 37
+    "rz_td_rate": 0.7,
+    "rz_td": 28,
+    "rz_trips": 40
    },
    {
     "team": "CIN",
-    "rz_td_rate": 0.6889,
-    "rz_td": 31,
-    "rz_trips": 45
+    "rz_td_rate": 0.6875,
+    "rz_td": 33,
+    "rz_trips": 48
    }
   ],
   "bottom3": [
    {
     "team": "PIT",
-    "rz_td_rate": 0.4242,
+    "rz_td_rate": 0.4,
     "rz_td": 14,
-    "rz_trips": 33
+    "rz_trips": 35
    },
    {
     "team": "NYJ",
-    "rz_td_rate": 0.4286,
-    "rz_td": 15,
-    "rz_trips": 35
+    "rz_td_rate": 0.4211,
+    "rz_td": 16,
+    "rz_trips": 38
    },
    {
     "team": "ARI",
@@ -128,7 +128,7 @@
   ]
  },
  "third_down": {
-  "league_rate": 0.3991,
+  "league_rate": 0.4037,
   "model_third_downs": 27694,
   "model_coef": [
    1.1838,
@@ -144,53 +144,53 @@
   "top5": [
    {
     "team": "SF",
-    "third_oe": 0.0748,
-    "third_rate": 0.5227,
-    "third_att": 132
-   },
-   {
-    "team": "CIN",
-    "third_oe": 0.0556,
-    "third_rate": 0.4823,
-    "third_att": 141
+    "third_oe": 0.0744,
+    "third_rate": 0.5241,
+    "third_att": 145
    },
    {
     "team": "LV",
-    "third_oe": 0.0516,
-    "third_rate": 0.4367,
-    "third_att": 158
+    "third_oe": 0.0637,
+    "third_rate": 0.4407,
+    "third_att": 177
    },
    {
     "team": "BUF",
-    "third_oe": 0.0497,
-    "third_rate": 0.4583,
-    "third_att": 144
+    "third_oe": 0.062,
+    "third_rate": 0.4706,
+    "third_att": 153
    },
    {
-    "team": "DAL",
-    "third_oe": 0.0437,
-    "third_rate": 0.4759,
-    "third_att": 166
+    "team": "CIN",
+    "third_oe": 0.0607,
+    "third_rate": 0.4834,
+    "third_att": 151
+   },
+   {
+    "team": "SEA",
+    "third_oe": 0.0474,
+    "third_rate": 0.4277,
+    "third_att": 159
    }
   ],
   "bottom3": [
    {
     "team": "ATL",
-    "third_oe": -0.066,
-    "third_rate": 0.3288,
-    "third_att": 146
-   },
-   {
-    "team": "IND",
-    "third_oe": -0.0577,
-    "third_rate": 0.3464,
-    "third_att": 153
+    "third_oe": -0.0675,
+    "third_rate": 0.3205,
+    "third_att": 156
    },
    {
     "team": "WAS",
-    "third_oe": -0.0542,
-    "third_rate": 0.3377,
-    "third_att": 154
+    "third_oe": -0.0532,
+    "third_rate": 0.3473,
+    "third_att": 167
+   },
+   {
+    "team": "ARI",
+    "third_oe": -0.0473,
+    "third_rate": 0.3778,
+    "third_att": 180
    }
   ]
  },
@@ -198,44 +198,44 @@
   "hottest": [
    {
     "team": "CLE",
-    "season": -0.0036,
-    "last4": 0.1421,
-    "change": 0.1456
+    "season": 0.0079,
+    "last4": 0.1689,
+    "change": 0.161
    },
    {
-    "team": "PHI",
-    "season": -0.148,
-    "last4": -0.0155,
-    "change": 0.1326
+    "team": "IND",
+    "season": -0.1059,
+    "last4": 0.0384,
+    "change": 0.1443
    },
    {
-    "team": "DET",
-    "season": 0.0863,
-    "last4": 0.2056,
-    "change": 0.1193
+    "team": "SEA",
+    "season": 0.101,
+    "last4": 0.2339,
+    "change": 0.1329
    }
   ],
   "coldest": [
    {
-    "team": "GB",
-    "season": 0.0334,
-    "last4": -0.1085,
-    "change": -0.1419
+    "team": "LA",
+    "season": 0.1209,
+    "last4": -0.1078,
+    "change": -0.2286
    },
    {
-    "team": "ATL",
-    "season": -0.1227,
-    "last4": -0.258,
-    "change": -0.1352
+    "team": "CIN",
+    "season": 0.0968,
+    "last4": -0.0416,
+    "change": -0.1384
    },
    {
-    "team": "ARI",
-    "season": -0.1537,
-    "last4": -0.289,
-    "change": -0.1352
+    "team": "JAX",
+    "season": 0.1796,
+    "last4": 0.0538,
+    "change": -0.1258
    }
   ],
-  "corr_season_last4": 0.857
+  "corr_season_last4": 0.73
  },
  "form_test": {
   "r_season_to_date": 0.464,
@@ -329,30 +329,30 @@
   {
    "player": "J.Cook",
    "team": "BUF",
-   "explosive": 34,
+   "explosive": 37,
    "explosive_catches": 2,
-   "explosive_runs": 32
-  },
-  {
-   "player": "Bi.Robinson",
-   "team": "ATL",
-   "explosive": 32,
-   "explosive_catches": 5,
-   "explosive_runs": 27
+   "explosive_runs": 35
   },
   {
    "player": "C.Hubbard",
    "team": "CAR",
-   "explosive": 31,
+   "explosive": 36,
    "explosive_catches": 5,
-   "explosive_runs": 26
+   "explosive_runs": 31
+  },
+  {
+   "player": "Bi.Robinson",
+   "team": "ATL",
+   "explosive": 33,
+   "explosive_catches": 5,
+   "explosive_runs": 28
   },
   {
    "player": "J.Taylor",
    "team": "IND",
-   "explosive": 28,
+   "explosive": 29,
    "explosive_catches": 3,
-   "explosive_runs": 25
+   "explosive_runs": 26
   }
  ]
 }

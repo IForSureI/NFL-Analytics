@@ -7,9 +7,9 @@
 
 **TL;DR**
 
-- Road teams drew 0.27 more judgment-call flags a game than home teams in 2016-22; since 2023 the gap has averaged 0.00. The drop is real per snap (95% interval 0.02 to 0.29 per 100 snaps) but not yet in close games only, and I picked 2023 from the chart.
-- Referee crews have a modest style (year-to-year r = 0.24, 95% interval 0.03 to 0.41); a team's flag luck does not carry over (r = 0.08).
-- Mahomes ranks #20 of 42 QBs in roughing flags drawn, right at the league rate.
+- Road teams drew 0.27 more judgment-call flags a game than home teams in 2016-22; since 2023 the gap has averaged 0.01. The drop is real per snap (95% interval 0.02 to 0.29 per 100 snaps) but not yet in close games only, and I picked 2023 from the chart.
+- Referee crews have a modest style (year-to-year r = 0.22, 95% interval 0.04 to 0.38); a team's flag luck does not carry over (r = 0.07).
+- Mahomes ranks #17 of 42 QBs in roughing flags drawn, right at the league rate.
 
 <p align="center"><img src="home_edge.png" width="720" alt="Road team's extra flags per game, by flag type and season."></p>
 <p align="center"><sub>Road team's extra flags per game, by flag type and season.</sub></p>
@@ -19,13 +19,13 @@
 | Measure | Value |
 |---|---|
 | Road team's extra judgment-call flags per game, 2016-22 | **0.27** |
-| Same, 2023-26 | **0.00** |
+| Same, 2023-26 | **0.01** |
 | Drop in the road gap per 100 snaps, all snaps (95% interval) | **0.16 (0.02 to 0.29)** |
-| Same, close game states only | **0.12 (-0.06 to 0.29)** |
-| Crew flags per game, year-to-year r | **0.24 (0.03 to 0.41)** |
-| Team net flags, odd vs even weeks r | **0.08** |
-| Mahomes' rank in roughing flags drawn | **#20 of 42** |
-| Flags that swung win probability 10+ points, per season | **84** |
+| Same, close game states only | **0.12 (-0.04 to 0.29)** |
+| Crew flags per game, year-to-year r | **0.22 (0.04 to 0.38)** |
+| Team net flags, odd vs even weeks r | **0.07** |
+| Mahomes' rank in roughing flags drawn | **#17 of 42** |
+| Flags that swung win probability 10+ points, per season | **82** |
 
 ## Why it matters for a club
 
@@ -41,39 +41,39 @@
 
 ## Data
 
-nflverse play-by-play and officials, 2016-2026 (2,898 games, 35,327 accepted flags). Declined and offsetting flags removed.
+nflverse play-by-play and officials, 2016-2026 (2,969 games, 36,170 accepted flags). Declined and offsetting flags removed.
 
 ## Results
 
 ### 1. The road team's extra judgment-call flags have shrunk since 2023, and the data cannot yet say they are gone.
 
-In 2016-22, road teams drew 0.27 more subjective flags per game than home teams (holding, pass interference, roughing). Since 2023 the gap is 0.00. Per 100 snaps that is 0.18 (95% interval 0.09 to 0.26) before and 0.02 (95% interval -0.09 to 0.13) since. The drop is 0.16 (95% interval 0.02 to 0.29). Two cautions. I picked 2023 after looking at the chart, and it gives the biggest drop of the 8 break years I could have picked. And in close game states only (score within 8), the drop is 0.12 (95% interval -0.06 to 0.29), which includes zero.
+In 2016-22, road teams drew 0.27 more subjective flags per game than home teams (holding, pass interference, roughing). Since 2023 the gap is 0.01. Per 100 snaps that is 0.18 (95% interval 0.09 to 0.26) before and 0.02 (95% interval -0.09 to 0.12) since. The drop is 0.16 (95% interval 0.02 to 0.29). Two cautions. I picked 2023 after looking at the chart, and it gives the biggest drop of the 8 break years I could have picked. And in close game states only (score within 8), the drop is 0.12 (95% interval -0.04 to 0.29), which includes zero.
 
 ### 2. The road gap that is clearly still there is in rule-book flags.
 
-Road teams still take about 0.17 extra rule-book flags a game. Neutral zone infractions go against the road defense 60% of the time, and delay of game against the road offense 56%. False starts, the flag fans blame on crowd noise, split almost evenly (49.6% on the road team). Crowd noise is one reading of the first two. This data cannot test it.
+Road teams still take about 0.20 extra rule-book flags a game. Neutral zone infractions go against the road defense 60% of the time, and delay of game against the road offense 57%. False starts, the flag fans blame on crowd noise, split almost evenly (49.6% on the road team). Crowd noise is one reading of the first two. This data cannot test it.
 
 ### 3. Referee crews have a real, modest style.
 
-A crew's flags per game this season predicts next season at r = 0.24 (95% interval 0.03 to 0.41, 141 back-to-back crew seasons, crews resampled). In 2025, Alex Moore's crew averaged 16.0 flags a game and Brad Allen's averaged 9.9.
+A crew's flags per game this season predicts next season at r = 0.22 (95% interval 0.04 to 0.38, 158 back-to-back crew seasons, crews resampled). In 2026, Craig Wrolstad's crew averaged 16.5 flags a game and Brad Rogers's averaged 10.8.
 
 <p align="center"><img src="crew_stability.png" width="720" alt="A crew's flags per game in one season vs the next."></p>
 <p align="center"><sub>A crew's flags per game in one season vs the next.</sub></p>
 
 ### 4. A team's flag luck does not carry over.
 
-Within a season, a team's net subjective flags (drawn minus committed) in odd weeks predicts even weeks at only r = 0.08. Committing flags is a bit more stable (r = 0.29) than drawing them (r = 0.18): discipline is partly real, getting calls is mostly not.
+Within a season, a team's net subjective flags (drawn minus committed) in odd weeks predicts even weeks at only r = 0.07. Committing flags is a bit more stable (r = 0.30) than drawing them (r = 0.18): discipline is partly real, getting calls is mostly not.
 
 ### 5. Mahomes is not the roughing-flag king.
 
-Among 42 QBs with 1,500+ dropbacks since 2018, he ranks #20 (by shrunk rate) at 0.22 roughing flags per 100 dropbacks, about the league rate of 0.23. The top of the list is J.Goff (0.35 raw), A.Dalton (0.45) and M.Ryan (0.39). J.Goff and A.Dalton have a 95% interval above the league rate. With 42 quarterbacks, about 1.1 would by chance alone. None of them stays above it once the test is corrected for checking 42 quarterbacks at once.
+Among 42 QBs with 1,500+ dropbacks since 2018, he ranks #17 (by shrunk rate) at 0.23 roughing flags per 100 dropbacks, about the league rate of 0.22. The top of the list is J.Goff (0.34 raw), M.Ryan (0.39) and A.Dalton (0.43). A.Dalton has a 95% interval above the league rate. With 42 quarterbacks, about 1.1 would by chance alone. None of them stays above it once the test is corrected for checking 42 quarterbacks at once.
 
 <p align="center"><img src="qb_roughing.png" width="720" alt="Roughing-the-passer flags drawn per 100 dropbacks, shrunk toward the league rate, with 95% intervals."></p>
 <p align="center"><sub>Roughing-the-passer flags drawn per 100 dropbacks, shrunk toward the league rate, with 95% intervals.</sub></p>
 
 ### 6. Big calls are real but random.
 
-928 accepted flags (893 in the regular season) moved win probability by 10+ points, about 84 per full regular season. Pass interference leads. A team's net big calls this year predicts next year at r = 0.04: no team is owed them.
+917 accepted flags (881 in the regular season) moved win probability by 10+ points, about 82 per full regular season. Pass interference leads. A team's net big calls this year predicts next year at r = 0.05: no team is owed them.
 
 ## Method
 
@@ -90,7 +90,7 @@ Among 42 QBs with 1,500+ dropbacks since 2018, he ranks #20 (by shrunk rate) at 
 
 ## Validation
 
-- Stability is tested before anything is called a skill: crews 0.24, team flags committed 0.29, drawn 0.18, net 0.08.
+- Stability is tested before anything is called a skill: crews 0.22, team flags committed 0.30, drawn 0.18, net 0.07.
 - Quarterback rates are shrunk and shown with Wilson 95% intervals. 42 quarterbacks are tested at once, so about 1.1 would clear the league rate by chance; 0 clear it after a Bonferroni correction.
 - The home-edge drop is reported per snap, in close game states, without 2020, and for every break year, with game-bootstrap intervals.
 - Unit tests check the flag categories on a small made-up play-by-play table (`tests/`).

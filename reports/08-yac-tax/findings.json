@@ -31,52 +31,52 @@
     ]
   },
   "yoy_r_yacoe_yards":0.428,
-  "contracts_before_dedupe":2046,
-  "market_contracts":371,
-  "market_players":216,
+  "contracts_before_dedupe":2057,
+  "market_contracts":373,
+  "market_players":217,
   "musd_per_100_yards":{
-    "air_yds":2.489,
-    "xyac_yds":1.937,
-    "yacoe_yds":3.121
+    "air_yds":2.502,
+    "xyac_yds":2.026,
+    "yacoe_yds":3.195
   },
   "musd_per_100_yards_ci":{
     "air_yds":[
-      1.897,
-      3.081
+      1.91,
+      3.094
     ],
     "xyac_yds":[
-      0.845,
-      3.028
+      0.926,
+      3.125
     ],
     "yacoe_yds":[
-      1.966,
-      4.277
+      2.033,
+      4.357
     ]
   },
   "musd_per_100_future_yards":{
-    "air_yds":4.55,
-    "xyac_yds":5.82,
-    "yacoe_yds":4.71
+    "air_yds":4.57,
+    "xyac_yds":6.08,
+    "yacoe_yds":4.83
   },
-  "tax_ratio":1.04,
+  "tax_ratio":1.05,
   "tax_ratio_ci90":[
-    0.54,
-    2.06
+    0.56,
+    2.05
   ],
   "tax_ratio_ci95":[
-    0.47,
-    2.41
+    0.49,
+    2.42
   ],
-  "tax_ratio_share_above_1":0.517,
+  "tax_ratio_share_above_1":0.529,
   "tax_ratio_boot_n":2000,
   "musd_per_100_future_yards_ci90":{
     "yacoe_yds":[
-      2.79,
-      8.71
+      2.93,
+      8.79
     ],
     "air_yds":[
-      3.29,
-      6.78
+      3.35,
+      6.75
     ]
   },
   "qualified_seasons":1251,
@@ -84,10 +84,10 @@
   "robustness":[
     {
       "sample":"all",
-      "contracts":371,
-      "air_yds_musd_per_100":2.49,
-      "xyac_yds_musd_per_100":1.94,
-      "yacoe_yds_musd_per_100":3.12
+      "contracts":373,
+      "air_yds_musd_per_100":2.5,
+      "xyac_yds_musd_per_100":2.03,
+      "yacoe_yds_musd_per_100":3.19
     },
     {
       "sample":"WR only",
@@ -98,31 +98,31 @@
     },
     {
       "sample":"TE only",
-      "contracts":91,
-      "air_yds_musd_per_100":1.44,
-      "xyac_yds_musd_per_100":0.74,
-      "yacoe_yds_musd_per_100":2.8
+      "contracts":93,
+      "air_yds_musd_per_100":1.49,
+      "xyac_yds_musd_per_100":1.16,
+      "yacoe_yds_musd_per_100":3.35
     },
     {
       "sample":"deals >= 1% of cap",
-      "contracts":302,
-      "air_yds_musd_per_100":2.3,
-      "xyac_yds_musd_per_100":1.65,
-      "yacoe_yds_musd_per_100":2.9
+      "contracts":303,
+      "air_yds_musd_per_100":2.31,
+      "xyac_yds_musd_per_100":1.74,
+      "yacoe_yds_musd_per_100":2.92
     },
     {
       "sample":"multi-year deals",
-      "contracts":192,
-      "air_yds_musd_per_100":2.07,
-      "xyac_yds_musd_per_100":0.81,
-      "yacoe_yds_musd_per_100":2.32
+      "contracts":193,
+      "air_yds_musd_per_100":2.09,
+      "xyac_yds_musd_per_100":0.93,
+      "yacoe_yds_musd_per_100":2.34
     },
     {
       "sample":"signed 2023-2026",
-      "contracts":186,
-      "air_yds_musd_per_100":3.16,
-      "xyac_yds_musd_per_100":2.36,
-      "yacoe_yds_musd_per_100":3.01
+      "contracts":188,
+      "air_yds_musd_per_100":3.19,
+      "xyac_yds_musd_per_100":2.51,
+      "yacoe_yds_musd_per_100":3.15
     }
   ],
   "most_yacoe_last_full":[

@@ -7,8 +7,8 @@
 
 **TL;DR**
 
-- Inconclusive: study 02's win-probability model is not precise enough at one-point steps to grade try calls. It charges 2,787 calls since 2018, 98% of the points for kicking, but 98% of all the points it charges sit on calls a smooth benchmark puts under a quarter of a point, so my bet that coaches kick too often is untested and the team card (odd vs even weeks r = 0.00, -0.11 to 0.10) does not rank anyone.
-- The rates are solid: a two-point try converts 47.9% of the time (95% interval 45.4% to 50.5%, 1,488 tries since 2015), with no measurable difference by era (p = 0.87) or team (p = 0.37). Held out on 2024-2026 it converted 45.0% against 48.9% predicted; extra points are made 94.5% of the time and the distance-and-roof model only ties the league rate and loses to a plain distance table.
+- Inconclusive: study 02's win-probability model is not precise enough at one-point steps to grade try calls. It charges 2,778 calls since 2018, 98% of the points for kicking, but 98% of all the points it charges sit on calls a smooth benchmark puts under a quarter of a point, so my bet that coaches kick too often is untested and the team card (odd vs even weeks r = 0.01, -0.10 to 0.12) does not rank anyone.
+- The rates are solid: a two-point try converts 47.9% of the time (95% interval 45.4% to 50.4%, 1,491 tries since 2015), with no measurable difference by era (p = 0.87) or team (p = 0.37). Held out on 2024-2026 it converted 44.9% against 48.9% predicted; extra points are made 94.4% of the time and the distance-and-roof model only ties the league rate and loses to a plain distance table.
 - Late in games the model's one-point steps miss real win rates (down 2 to down 1 it adds 12 points, the data 5.5), and the data alone are too thin to settle those spots. The fix is a win-probability model built to be smooth in score; until then, only the call-sheet cells where both models agree are worth carrying.
 
 <p align="center"><img src="call_sheet.png" width="720" alt="Go for two (green) or kick (orange) by score margin and minutes left in the fourth quarter, even teams; a letter only where 95% of refits and the smooth benchmark pick the same side."></p>
@@ -18,19 +18,19 @@
 
 | Measure | Value |
 |---|---|
-| Two-point conversion rate since 2015 (95% interval) | **47.9% (45.4% to 50.5%)** |
-| Extra-point make rate since 2015 (95% interval) | **94.5% (94.1% to 94.8%)** |
+| Two-point conversion rate since 2015 (95% interval) | **47.9% (45.4% to 50.4%)** |
+| Extra-point make rate since 2015 (95% interval) | **94.4% (94.0% to 94.8%)** |
 | Two-point rate differs by era / by team (p) | **0.87 / 0.37** |
-| Two-point rate held out, 2024-2026 (predicted) | **45.0% (48.9%)** |
-| Extra points held out: made (predicted) | **95.7% (93.6%)** |
-| Tries scored, regulation | **12,436** |
-| Charged calls: kicks / two-point tries | **2,711 / 76** |
+| Two-point rate held out, 2024-2026 (predicted) | **44.9% (48.9%)** |
+| Extra points held out: made (predicted) | **95.5% (93.6%)** |
+| Tries scored, regulation | **12,518** |
+| Charged calls: kicks / two-point tries | **2,713 / 65** |
 | Share of charged win probability from kicking (model) | **98%** |
 | Charged points on calls the benchmark puts under 0.25 points | **98%** |
-| Calls charged by both the model and the benchmark | **6** |
-| Median standard error of the go-for-two margin (WP points) | **0.75** |
-| Team card, odd vs even weeks r (95% interval) | **0.00 (-0.11 to 0.10)** |
-| Team card, year-to-year r | **0.14 (-0.02 to 0.30)** |
+| Calls charged by both the model and the benchmark | **5** |
+| Median standard error of the go-for-two margin (WP points) | **0.76** |
+| Team card, odd vs even weeks r (95% interval) | **0.01 (-0.10 to 0.12)** |
+| Team card, year-to-year r | **0.13 (-0.04 to 0.29)** |
 
 ## Why it matters for a club
 
@@ -49,13 +49,13 @@ After a touchdown, kick the extra point or go for two? I wrote down two bets bef
 
 ## Data
 
-nflverse play-by-play 2015-2026 (2026 through Week 13): 1,488 two-point tries and 14,963 kicked extra points since the kick moved back to the 15 in 2015, and 12,436 tries after touchdowns in regulation from 2018-2026 (1,177 of them two-point tries). The win-probability model is trained on 2006-2025.
+nflverse play-by-play 2015-2026 (2026 through Week 14): 1,491 two-point tries and 15,042 kicked extra points since the kick moved back to the 15 in 2015, and 12,518 tries after touchdowns in regulation from 2018-2026 (1,180 of them two-point tries). The win-probability model is trained on 2006-2025.
 
 ## Results
 
 ### 1. A two-point try converts 47.9% of the time, and the rate does not differ by era or by team.
 
-Since 2015, 47.9% (45.4% to 50.5%) of 1,488 two-point tries converted (95% Wilson interval). By era: 2015-2017: 46.7% (41.2% to 52.3%) on 306 tries; 2018-2021: 48.6% (44.5% to 52.7%) on 560 tries; 2022-2026: 47.9% (44.0% to 51.8%) on 622 tries. A test that every era has the same rate gives p = 0.87, and the same test across seasons p = 0.55. Across the 32 teams (2018-2025, 20 to 55 tries each) the test gives p = 0.37; the spread of true team rates is about 1.6 points once coin-flip noise is taken out, and DAL and LAC fall outside the band where 95% of teams would land if every team had the league rate, against about 1.6 by chance. A team's rate one season predicts its next at r = -0.11 (-0.28 to 0.06, 137 pairs of seasons with 3+ tries each). Adding the offense's pregame spread does not help out of sample (finding 3), so the bot uses one league rate for every team. A two is worth the same expected points as a kick at a 47.2% rate, so in expected points alone the two is slightly ahead; everything else is in the win-probability model.
+Since 2015, 47.9% (45.4% to 50.4%) of 1,491 two-point tries converted (95% Wilson interval). By era: 2015-2017: 46.7% (41.2% to 52.3%) on 306 tries; 2018-2021: 48.6% (44.5% to 52.7%) on 560 tries; 2022-2026: 47.8% (44.0% to 51.8%) on 625 tries. A test that every era has the same rate gives p = 0.87, and the same test across seasons p = 0.56. Across the 32 teams (2018-2025, 20 to 55 tries each) the test gives p = 0.37; the spread of true team rates is about 1.6 points once coin-flip noise is taken out, and DAL and LAC fall outside the band where 95% of teams would land if every team had the league rate, against about 1.6 by chance. A team's rate one season predicts its next at r = -0.11 (-0.28 to 0.06, 137 pairs of seasons with 3+ tries each). Adding the offense's pregame spread does not help out of sample (finding 3), so the bot uses one league rate for every team. A two is worth the same expected points as a kick at a 47.2% rate, so in expected points alone the two is slightly ahead; everything else is in the win-probability model.
 
 <p align="center"><img src="rates_by_season.png" width="720" alt="Two-point and extra-point success by season, with 95% Wilson intervals."></p>
 <p align="center"><sub>Two-point and extra-point success by season, with 95% Wilson intervals.</sub></p>
@@ -63,13 +63,13 @@ Since 2015, 47.9% (45.4% to 50.5%) of 1,488 two-point tries converted (95% Wilso
 <p align="center"><img src="two_point_by_team.png" width="720" alt="Each team's two-point rate against its number of tries; the shaded band is where 95% of teams would land if all had the league rate."></p>
 <p align="center"><sub>Each team's two-point rate against its number of tries; the shaded band is where 95% of teams would land if all had the league rate.</sub></p>
 
-### 2. Extra points are made 94.5% of the time, more often under a roof, and the rate has moved across seasons.
+### 2. Extra points are made 94.4% of the time, more often under a roof, and the rate has moved across seasons.
 
-Of 14,963 kicked tries since 2015, 94.5% (94.1% to 94.8%) were good. The model (distance, distance squared, roof) gives a standard 33-yard try 94.2% outdoors and 95.6% under a roof; the raw rates are 94.0% (10,524 kicks) and 95.5% (4,439). The make rate is not flat across seasons (p = 0.008); `rates_by_season.csv` has every season.
+Of 15,042 kicked tries since 2015, 94.4% (94.0% to 94.8%) were good. The model (distance, distance squared, roof) gives a standard 33-yard try 94.1% outdoors and 95.7% under a roof; the raw rates are 94.0% (10,591 kicks) and 95.5% (4,451). The make rate is not flat across seasons (p = 0.012); `rates_by_season.csv` has every season.
 
 ### 3. The two-point rate holds on seasons it never saw; the extra-point model only ties the league rate and loses to a plain distance table.
 
-Fit on 2015-2023 and scored on 2024-2026: the two-point rate was 48.9% in training and 45.0% (40.0% to 50.2%) on 362 test tries. Adding the offense's spread (+0.033 log-odds per point) changes the Brier score by -0.0021 (-0.0077 to +0.0032, league rate minus the spread model). On 3,516 test extra points the model predicted 93.6% and 95.7% were made; its Brier score is 0.0425 (0.0365 to 0.0492) against 0.0419 for the training seasons' league rate and 0.0416 for a distance table, a difference of +0.0006 (-0.0012 to +0.0025). Almost every try is from 33 yards, so distance has little to work with, and the test seasons made more kicks than the model expected. The rates barely move the answer: with the test seasons' 95.7% extra-point rate, 0.4% of recommendations change (0 charged calls); with the two-point rate at the low or high end of its interval, 3.0% and 2.2% (0 and 0 charged calls). Finding 10 shows the win-probability model moves it far more.
+Fit on 2015-2023 and scored on 2024-2026: the two-point rate was 48.9% in training and 44.9% (39.9% to 50.1%) on 365 test tries. Adding the offense's spread (+0.033 log-odds per point) changes the Brier score by -0.0020 (-0.0073 to +0.0029, league rate minus the spread model). On 3,595 test extra points the model predicted 93.6% and 95.5% were made; its Brier score is 0.0436 (0.0377 to 0.0499) against 0.0430 for the training seasons' league rate and 0.0428 for a distance table, a difference of +0.0006 (-0.0011 to +0.0024). Almost every try is from 33 yards, so distance has little to work with, and the test seasons made more kicks than the model expected. The rates barely move the answer: with the test seasons' 95.5% extra-point rate, 0.3% of recommendations change (0 charged calls); with the two-point rate at the low or high end of its interval, 2.3% and 2.2% (0 and 0 charged calls). Finding 10 shows the win-probability model moves it far more.
 
 <p align="center"><img src="holdout_rates.png" width="720" alt="Both success-rate models on 2024 on, fit on 2015-2023: predicted against actual with 95% intervals."></p>
 <p align="center"><sub>Both success-rate models on 2024 on, fit on 2015-2023: predicted against actual with 95% intervals.</sub></p>
@@ -80,7 +80,7 @@ Made or missed is close to a coin the coach does not control, so the gap in real
 
 ### 5. The model charges big misses where a smooth benchmark says the call is worth almost nothing.
 
-In expected points the two options differ by 0.014 points (47.9% x 2 against 94.5% x 1), so early in a game neither can be worth a full win-probability point. The benchmark (the final margin is normal around today's margin, standard deviation 13.45 points over a game) agrees: its largest go-for-two margin on any try is 0.12 points in the first quarter, 0.17 in the second and 0.31 in the third. Study 02's model puts 74% of first-quarter tries, 45% of second-quarter and 35% of third-quarter tries at 1+ point (median 1.65, 0.86 and 0.59), and picks the same side as the benchmark on 12% of first-quarter tries. 98% of the win probability it charges sits on calls the benchmark puts under a quarter of a point, and 0.3% on calls the benchmark also puts at 1+ point. All 10 of the model's costliest calls of 2026 are in the first half; the top one is CAR's kick at 6-0 in quarter 2 (Week 10, CAR at NO), charged 6.35 points, which the benchmark puts at 0.00. The cause is the trees' steps from one margin to the next at margins that are rare early in games; the refits share them, so they survive the uncertainty rule. Read finding 7 with that in mind: the share of charged win probability that comes from kicking is the model's answer, not a tested one, so my first bet is untested.
+In expected points the two options differ by 0.013 points (47.9% x 2 against 94.4% x 1), so early in a game neither can be worth a full win-probability point. The benchmark (the final margin is normal around today's margin, standard deviation 13.45 points over a game) agrees: its largest go-for-two margin on any try is 0.11 points in the first quarter, 0.17 in the second and 0.31 in the third. Study 02's model puts 73% of first-quarter tries, 45% of second-quarter and 35% of third-quarter tries at 1+ point (median 1.65, 0.86 and 0.58), and picks the same side as the benchmark on 12% of first-quarter tries. 98% of the win probability it charges sits on calls the benchmark puts under a quarter of a point, and 0.3% on calls the benchmark also puts at 1+ point. All 10 of the model's costliest calls of 2026 are in the first half; the top one is CAR's kick at 6-0 in quarter 2 (Week 10, CAR at NO), charged 6.35 points, which the benchmark puts at 0.00. The cause is the trees' steps from one margin to the next at margins that are rare early in games; the refits share them, so they survive the uncertainty rule. Read finding 7 with that in mind: the share of charged win probability that comes from kicking is the model's answer, not a tested one, so my first bet is untested.
 
 ### 6. Late in games, the model's one-point steps also miss, and the data are too thin to settle the calls.
 
@@ -98,43 +98,43 @@ With 1 to 5 minutes left, first and ten between the own 15 and 40, the team with
 | +2 | 134 | 68.7% | 60.4% to 75.9% | 76.3% |
 | +3 | 319 | 83.1% | 78.6% to 86.8% | 80.3% |
 
-### 7. By the model's own grades, 98% of the charged win probability comes from kicking, 82% of it in the first half.
+### 7. By the model's own grades, 98% of the charged win probability comes from kicking, 83% of it in the first half.
 
-I refit the win-probability model, the two-point rate and the extra-point model on 30 resamples of games; the typical try's go-for-two margin moves by 0.75 points (median standard error), and 72% of 1-point misses survive. 2,787 calls are charged (2,711 kicks, 76 two-point tries), 7,994 points in all, about 1.59 per team per game in 2025. By quarter (tries, charged, points): Q1: 2,491, 1,432, 4,574; Q2: 3,707, 741, 2,008; Q3: 2,646, 343, 769; Q4: 3,592, 271, 643. At a 0.5-point line 3,121 calls would be charged, at 2 points 1,233; with the refit average as the point estimate, 2,768 (98% from kicking). Only 6 calls (21 points) are charged by both the model and the benchmark, all in the fourth quarter, and 39% of those points come from kicking; the commonest are up 1 after the touchdown and went for two (4); down 4 after the touchdown and kicked (2). Those sit on the field-goal key numbers that finding 6 says neither model prices well.
+I refit the win-probability model, the two-point rate and the extra-point model on 30 resamples of games; the typical try's go-for-two margin moves by 0.76 points (median standard error), and 72% of 1-point misses survive. 2,778 calls are charged (2,713 kicks, 65 two-point tries), 7,976 points in all, about 1.60 per team per game in 2025. By quarter (tries, charged, points): Q1: 2,506, 1,432, 4,581; Q2: 3,732, 764, 2,042; Q3: 2,667, 324, 737; Q4: 3,613, 258, 617. At a 0.5-point line 3,116 calls would be charged, at 2 points 1,241; with the refit average as the point estimate, 2,737 (98% from kicking). Only 5 calls (21 points) are charged by both the model and the benchmark, all in the fourth quarter, and 0% of those points come from kicking; the commonest are up 1 after the touchdown and went for two (5). Those sit on the field-goal key numbers that finding 6 says neither model prices well.
 
-### 8. By the model's clear spots, teams went for two in 3% of clear go-for-two spots in 2025, but the spots are mostly the model's steps.
+### 8. By the model's clear spots, teams went for two in 2% of clear go-for-two spots in 2025, but the spots are mostly the model's steps.
 
-In clear go-for-two spots (1+ point, holding in 95% of refits) teams went for two 4% (2% to 6%) of the time in 2018 (317 spots) and 3% (1% to 5%) in 2025 (290 spots); 2026 so far 4% (2% to 8%) (188). In clear kick spots they went for two anyway 4% (2% to 11%) in 2018 and 8% (4% to 16%) in 2025. Across all tries the two-point share went from 10% to 9%.
+In clear go-for-two spots (1+ point, holding in 95% of refits) teams went for two 4% (2% to 7%) of the time in 2018 (323 spots) and 2% (1% to 5%) in 2025 (309 spots); 2026 so far 3% (1% to 6%) (206). In clear kick spots they went for two anyway 4% (2% to 11%) in 2018 and 7% (3% to 15%) in 2025. Across all tries the two-point share went from 10% to 9%.
 
 <p align="center"><img src="compliance.png" width="720" alt="How often teams went for two in the model's clear go-for-two spots and in its clear kick spots, by season."></p>
 <p align="center"><sub>How often teams went for two in the model's clear go-for-two spots and in its clear kick spots, by season.</sub></p>
 
 ### 9. The call sheet keeps only the calls both models agree on.
 
-For even teams in the fourth quarter, down 2 with 2 minutes left, going for two is worth +7.0 points against the kick; down 1 with a minute left, -5.4; down 8 with 10 minutes left, -1.2; up 5 with 10 minutes left, -2.5. Of the sheet's 330 cells, 18 say go for two and 17 say kick with both the refits and the benchmark on that side; the rest are left blank. Tied in the first quarter, the model alone puts going for two at +3.35 points, which finding 5 says is the model, not football.
+For even teams in the fourth quarter, down 2 with 2 minutes left, going for two is worth +7.0 points against the kick; down 1 with a minute left, -5.4; down 8 with 10 minutes left, -1.2; up 5 with 10 minutes left, -2.5. Of the sheet's 330 cells, 17 say go for two and 20 say kick with both the refits and the benchmark on that side; the rest are left blank. Tied in the first quarter, the model alone puts going for two at +3.34 points, which finding 5 says is the model, not football.
 
 ### 10. The answer depends on which seasons train the win-probability model, not on the rates.
 
-With the two rates fit on 2015-2023 only, 1.2% (0.8% to 1.5%) of the 3,864 tries of 2024-2026 (759 games) change recommendation, all close calls (median margin 0.02 points against 0.80 for all tries; 0 of 1,126 counted calls flip). Charged calls: 863 with the production bot, 887 held out, 860 in both. With the win-probability model also held to 2006-2023, 13.1% (12.0% to 14.1%) of recommendations change.
+With the two rates fit on 2015-2023 only, 1.1% (0.8% to 1.4%) of the 3,946 tries of 2024-2026 (774 games) change recommendation, all close calls (median margin 0.02 points against 0.79 for all tries; 0 of 1,125 counted calls flip). Charged calls: 865 with the production bot, 895 held out, 861 in both. With the win-probability model also held to 2006-2023, 13.2% (12.1% to 14.2%) of recommendations change.
 
 ### 11. 2026 team card (regular season): a description of what the model charged, not a ranking.
 
-Most win probability charged per game: NE (3.08, 90% interval 1.25 to 5.09), TEN (2.75, 90% interval 1.30 to 4.26), IND (2.53, 90% interval 1.32 to 3.67). Least: NO (0.16, 90% interval 0.00 to 0.48), SEA (0.27, 90% interval 0.00 to 0.82), TB (0.57, 90% interval 0.00 to 1.52). Odd weeks against even weeks of the same season, r = 0.00 (-0.11 to 0.10, 256 team-seasons); one season to the next, r = 0.14 (-0.02 to 0.30, 224 pairs). That is noise, so the card describes what the model charged and does not rank coaches. 6 of 32 teams have a 90% interval that clears the league median this season. The tables below list the ten costliest calls of 2026 by the model, with the benchmark's view of each, and the calls both charge.
+Most win probability charged per game: NE (2.84, 90% interval 1.13 to 4.71), TEN (2.53, 90% interval 1.18 to 3.99), GB (2.46, 90% interval 1.45 to 3.57). Least: NO (0.15, 90% interval 0.00 to 0.44), SEA (0.25, 90% interval 0.00 to 0.76), TB (0.44, 90% interval 0.00 to 1.32). Odd weeks against even weeks of the same season, r = 0.01 (-0.10 to 0.12, 256 team-seasons); one season to the next, r = 0.13 (-0.04 to 0.29, 224 pairs). That is noise, so the card describes what the model charged and does not rank coaches. 6 of 32 teams have a 90% interval that clears the league median this season. The tables below list the ten costliest calls of 2026 by the model, with the benchmark's view of each, and the calls both charge.
 
 **The costliest try calls of 2026 by the model.** Score is the scoring team's score after the touchdown, before the try. Refit range: 5th to 95th percentile of the miss across the refits. Benchmark: the same miss under the smooth benchmark (0.00 means the benchmark says the call was the better one).
 
 | Week | Game | Team | Quarter, clock | Score | Call | Model says | WP points charged | Refit range | Benchmark | Try made |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 10 | CAR at NO | CAR | Q2, 6:43 | 6-0 | Kick | Two | 6.35 | 3.79 to 7.43 | 0.00 | yes |
-| 3 | LA at DEN | LA | Q1, 4:55 | 6-0 | Kick | Two | 6.22 | 3.42 to 7.47 | 0.00 | yes |
-| 4 | ATL at NO | ATL | Q1, 13:34 | 6-0 | Kick | Two | 5.95 | 3.41 to 7.07 | 0.00 | yes |
-| 6 | NO at NYG | NYG | Q1, 5:14 | 6-0 | Kick | Two | 5.91 | 3.40 to 7.54 | 0.00 | yes |
-| 7 | CIN at BAL | BAL | Q1, 13:36 | 6-0 | Kick | Two | 5.87 | 3.60 to 6.88 | 0.00 | yes |
-| 13 | JAX at CHI | JAX | Q1, 3:42 | 6-0 | Kick | Two | 5.86 | 3.32 to 6.57 | 0.00 | no |
-| 12 | NE at LAC | LAC | Q1, 3:23 | 6-0 | Kick | Two | 5.86 | 3.32 to 6.37 | 0.00 | yes |
-| 2 | CIN at HOU | CIN | Q2, 3:29 | 6-0 | Kick | Two | 5.84 | 3.16 to 6.65 | 0.00 | yes |
-| 7 | CLE at TEN | TEN | Q1, 12:57 | 6-0 | Kick | Two | 5.83 | 3.62 to 6.91 | 0.00 | yes |
-| 13 | CIN at CLE | CLE | Q1, 13:10 | 6-0 | Kick | Two | 5.74 | 3.48 to 7.11 | 0.00 | yes |
+| 10 | CAR at NO | CAR | Q2, 6:43 | 6-0 | Kick | Two | 6.35 | 4.08 to 7.29 | 0.00 | yes |
+| 3 | LA at DEN | LA | Q1, 4:55 | 6-0 | Kick | Two | 6.21 | 3.85 to 7.50 | 0.00 | yes |
+| 4 | ATL at NO | ATL | Q1, 13:34 | 6-0 | Kick | Two | 5.95 | 3.43 to 6.75 | 0.00 | yes |
+| 6 | NO at NYG | NYG | Q1, 5:14 | 6-0 | Kick | Two | 5.91 | 3.67 to 6.78 | 0.00 | yes |
+| 7 | CIN at BAL | BAL | Q1, 13:36 | 6-0 | Kick | Two | 5.86 | 3.74 to 6.63 | 0.00 | yes |
+| 13 | JAX at CHI | JAX | Q1, 3:42 | 6-0 | Kick | Two | 5.86 | 3.63 to 6.67 | 0.00 | no |
+| 12 | NE at LAC | LAC | Q1, 3:23 | 6-0 | Kick | Two | 5.86 | 3.55 to 6.56 | 0.00 | yes |
+| 2 | CIN at HOU | CIN | Q2, 3:29 | 6-0 | Kick | Two | 5.83 | 2.73 to 6.40 | 0.00 | yes |
+| 7 | CLE at TEN | TEN | Q1, 12:57 | 6-0 | Kick | Two | 5.82 | 3.67 to 6.96 | 0.00 | yes |
+| 13 | CIN at CLE | CLE | Q1, 13:10 | 6-0 | Kick | Two | 5.74 | 3.97 to 6.49 | 0.00 | yes |
 
 No 2026 call is charged by both the model and the benchmark.
 
@@ -162,10 +162,10 @@ No 2026 call is charged by both the model and the benchmark.
 - Win-probability model: study 02's code and settings; trained through 2023 it scores Brier 0.1495 on 80,613 plays of 2024-25 (nflfastR 0.1481).
 - The model's value of the try's points is checked against made and missed tries (finding 4): for extra points the model's value minus the real gap is -1.8 points (-4.5 to +0.9).
 - Both success-rate models are fit on 2015-2023 and scored on 2024-2026 with Brier score and log loss against baselines, 95% intervals from resampling games (finding 3); calibration by distance and roof is in `holdout_pat_calibration.csv`.
-- A bot built from the training-season rates rescored every 2024-2026 try (finding 10): 1.2% of recommendations change; with the win-probability model also held out, 13.1%.
+- A bot built from the training-season rates rescored every 2024-2026 try (finding 10): 1.1% of recommendations change; with the win-probability model also held out, 13.2%.
 - Model-form check (findings 5 and 6): every try rescored with a smooth benchmark, and the model's late-game one-point steps compared with real win rates. The model fails it: most of what it charges, the benchmark does not.
 - The win-probability model and both rates are refit on 30 resamples of games; a call is charged only when its miss holds in 95% of them. The charged count at 0.5, 1 and 2-point lines and with the refit average as the point estimate are reported.
-- The team card is tested for repeatability before it is read: odd vs even weeks r = 0.00, year to year r = 0.14, with 95% intervals from resampling teams.
+- The team card is tested for repeatability before it is read: odd vs even weeks r = 0.01, year to year r = 0.13, with 95% intervals from resampling teams.
 - Logic tests on made-up data (`tests/test_two_point_decisions.py`) check the try arithmetic against a closed-form model, the break-even rate, the grading rule, the one-try-per-touchdown rule, the extra-point model, the rate tests and the benchmark.
 
 ## Limitations

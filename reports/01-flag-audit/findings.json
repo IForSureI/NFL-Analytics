@@ -1,24 +1,24 @@
 {
-  "games":2898,
-  "flags":35327,
+  "games":2969,
+  "flags":36170,
   "seasons":"2016-2026",
-  "away_share_objective":0.5176310707,
-  "away_share_subjective":0.5124228063,
+  "away_share_objective":0.5183664951,
+  "away_share_subjective":0.5123381497,
   "home_edge_by_era":{
     "('2016-22', 'objective')":0.168,
     "('2016-22', 'other')":0.005,
     "('2016-22', 'subjective')":0.273,
-    "('2023-26', 'objective')":0.174,
-    "('2023-26', 'other')":0.009,
-    "('2023-26', 'subjective')":-0.002
+    "('2023-26', 'objective')":0.196,
+    "('2023-26', 'other')":0.011,
+    "('2023-26', 'subjective')":0.005
   },
   "objective_road_skew_top":{
-    "Neutral Zone Infraction":0.597,
-    "Delay of Game":0.565,
-    "Encroachment":0.569,
-    "Illegal Formation":0.535
+    "Neutral Zone Infraction":0.598,
+    "Delay of Game":0.567,
+    "Encroachment":0.565,
+    "Illegal Formation":0.534
   },
-  "false_start_road_share":0.4960274186,
+  "false_start_road_share":0.4958301744,
   "close_score_points":8,
   "road_subj_per_game_ci|2016-22":[
     0.238,
@@ -27,28 +27,28 @@
   ],
   "road_subj_per_100_snaps_ci|2016-22":[
     0.177,
-    0.094,
+    0.093,
     0.263
   ],
   "road_subj_per_100_close_snaps_ci|2016-22":[
     0.207,
     0.105,
-    0.307
+    0.306
   ],
   "road_subj_per_game_ci|2023-26":[
-    0.026,
-    -0.119,
-    0.171
+    0.024,
+    -0.114,
+    0.162
   ],
   "road_subj_per_100_snaps_ci|2023-26":[
-    0.02,
-    -0.09,
-    0.13
+    0.019,
+    -0.086,
+    0.123
   ],
   "road_subj_per_100_close_snaps_ci|2023-26":[
-    0.086,
-    -0.049,
-    0.224
+    0.082,
+    -0.046,
+    0.212
   ],
   "road_subj_per_game_ci|2016-22 without 2020":[
     0.243,
@@ -66,14 +66,14 @@
     0.324
   ],
   "road_subj_drop_per_100_snaps_ci":[
-    0.157,
-    0.016,
+    0.158,
+    0.019,
     0.288
   ],
   "road_subj_drop_per_100_close_snaps_ci":[
-    0.12,
-    -0.055,
-    0.29
+    0.124,
+    -0.037,
+    0.287
   ],
   "road_subj_per_100_snaps_by_season":{
     "2016":0.231,
@@ -86,51 +86,43 @@
     "2023":0.018,
     "2024":0.053,
     "2025":-0.04,
-    "2026":0.077
+    "2026":0.051
   },
   "drop_by_break_year":{
-    "2018":0.095,
-    "2019":0.022,
-    "2020":0.076,
-    "2021":0.082,
-    "2022":0.095,
-    "2023":0.157,
-    "2024":0.136,
+    "2018":0.098,
+    "2019":0.026,
+    "2020":0.08,
+    "2021":0.086,
+    "2022":0.099,
+    "2023":0.158,
+    "2024":0.138,
     "2025":0.146
   },
-  "crew_yoy_r":0.2382110704,
-  "crew_pairs":141,
+  "crew_yoy_r":0.2248188781,
+  "crew_pairs":158,
   "crew_yoy_r_ci":[
-    0.034,
-    0.411
+    0.041,
+    0.376
   ],
-  "crew_latest_season":2025,
+  "crew_latest_season":2026,
   "crew_spread_latest":[
-    16.0,
-    "Alex Moore",
-    9.9333333333,
-    "Brad Allen"
+    16.5,
+    "Craig Wrolstad",
+    10.8461538462,
+    "Brad Rogers"
   ],
-  "split_r_net":0.0808794515,
-  "split_r_committed":0.2867874421,
-  "split_r_drawn":0.1774872424,
-  "rtp_league_per100":0.2255904124,
+  "split_r_net":0.0657895292,
+  "split_r_committed":0.2956594814,
+  "split_r_drawn":0.1751008538,
+  "rtp_league_per100":0.2246538497,
   "rtp_top":[
     [
       "J.Goff",
       19.0,
-      5386,
-      0.35,
-      0.23,
-      0.55
-    ],
-    [
-      "A.Dalton",
-      10.0,
-      2236,
-      0.45,
-      0.24,
-      0.82
+      5549,
+      0.34,
+      0.22,
+      0.53
     ],
     [
       "M.Ryan",
@@ -141,24 +133,31 @@
       0.68
     ],
     [
-      "J.Allen",
-      17.0,
-      5153,
-      0.33,
-      0.21,
-      0.53
+      "A.Dalton",
+      10.0,
+      2318,
+      0.43,
+      0.23,
+      0.79
     ],
     [
-      "B.Young",
-      8.0,
-      1885,
-      0.42,
-      0.22,
-      0.84
+      "D.Prescott",
+      16.0,
+      4798,
+      0.33,
+      0.21,
+      0.54
+    ],
+    [
+      "J.Allen",
+      17.0,
+      5312,
+      0.32,
+      0.2,
+      0.51
     ]
   ],
   "rtp_above_league":[
-    "J.Goff",
     "A.Dalton"
   ],
   "rtp_qbs":42,
@@ -167,19 +166,19 @@
 
   ],
   "rtp_mahomes":[
-    0.2188920694,
-    20,
+    0.2286087524,
+    17,
     42
   ],
-  "big_calls":928,
-  "big_calls_reg":893,
-  "big_calls_per_full_season_reg":84.5,
+  "big_calls":917,
+  "big_calls_reg":881,
+  "big_calls_per_full_season_reg":81.5,
   "big_call_top_types":{
-    "Defensive Pass Interference":244,
-    "Unnecessary Roughness":125,
+    "Defensive Pass Interference":247,
+    "Unnecessary Roughness":128,
     "Roughing the Passer":97,
     "Unsportsmanlike Conduct":71,
-    "Offensive Holding":61
+    "Offensive Holding":49
   },
-  "big_call_net_yoy_r":0.0405980708
+  "big_call_net_yoy_r":0.052646567
 }

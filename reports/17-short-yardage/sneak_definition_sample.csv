@@ -1,34 +1,34 @@
 group,season,week,posteam,down,ydstogo,yardline_100,shotgun,run_location,run_gap,yards_gained,desc
-counted as sneak,2022,9,CIN,3.0,1.0,72.0,0.0,right,guard,2.0,(2:19) 8-B.Allen right guard to CIN 30 for 2 yards (54-D.Nixon).
-counted as sneak,2025,15,HOU,3.0,1.0,28.0,0.0,middle,,3.0,(8:09) 57-B.Fisher reported in as eligible. 7-C.Stroud up the middle to ARI 25 for 3 yards (94-D.Tomlinson).
-counted as sneak,2025,2,NE,3.0,1.0,12.0,0.0,middle,,2.0,(3:34) 10-D.Maye up the middle to MIA 10 for 2 yards (90-K.Grant).
-counted as sneak,2019,15,DEN,3.0,1.0,75.0,0.0,middle,,3.0,(7:10) 3-D.Lock up the middle to DEN 28 for 3 yards (95-C.Jones).
-counted as sneak,2022,8,SF,3.0,2.0,24.0,0.0,middle,,3.0,(3:09) 10-J.Garoppolo up the middle to LA 21 for 3 yards (99-A.Donald).
-counted as sneak,2025,5,DEN,3.0,1.0,73.0,0.0,middle,,2.0,(11:59) 63-A.Palczewski reported in as eligible. 10-B.Nix up the middle to DEN 29 for 2 yards (90-J.Davis).
-counted as sneak,2022,17,NYG,3.0,1.0,54.0,0.0,middle,,2.0,(10:21) 8-D.Jones up the middle to NYG 48 for 2 yards (44-Z.Franklin).
-counted as sneak,2020,14,NE,3.0,1.0,25.0,0.0,middle,,3.0,(9:26) 4-J.Stidham up the middle to LA 22 for 3 yards (51-T.Reeder).
-counted as sneak,2021,7,DEN,3.0,1.0,51.0,0.0,middle,,2.0,(9:41) 5-T.Bridgewater up the middle to CLE 49 for 2 yards (51-Ma.Wilson).
-counted as sneak,2019,7,LA,3.0,1.0,45.0,0.0,left,guard,2.0,(11:08) 16-J.Goff left guard to ATL 43 for 2 yards (93-A.Bailey).
-counted as sneak,2026,5,IND,4.0,1.0,25.0,0.0,middle,,2.0,(11:44) 17-D.Jones up the middle to PIT 23 for 2 yards (23-D.Everette).
-counted as sneak,2023,8,HOU,4.0,1.0,1.0,0.0,middle,,1.0,"(:42) 78-L.Tunsil reported in as eligible. 7-C.Stroud up the middle for 1 yard, TOUCHDOWN."
+counted as sneak,2026,7,ARI,4.0,1.0,41.0,0.0,middle,,1.0,(2:46) (No Huddle) 7-J.Brissett up the middle to DEN 40 for 1 yard (49-A.Singleton).
+counted as sneak,2026,12,ATL,4.0,1.0,2.0,0.0,left,guard,1.0,(11:05) 9-M.Penix left guard to MIN 1 for 1 yard (0-I.Pace).
+counted as sneak,2025,14,DAL,3.0,1.0,16.0,0.0,middle,,1.0,(10:48) 4-D.Prescott up the middle to DET 15 for 1 yard (92-M.Davenport).
+counted as sneak,2026,12,BUF,3.0,1.0,16.0,0.0,left,guard,2.0,(6:29) 17-J.Allen left guard to KC 14 for 2 yards (32-N.Bolton).
+counted as sneak,2023,17,LV,3.0,1.0,1.0,0.0,middle,,0.0,(1:13) (No Huddle) 4-A.O'Connell up the middle to IND 1 for no gain (99-D.Buckner).
+counted as sneak,2023,1,BUF,3.0,1.0,22.0,0.0,middle,,2.0,(:45) 17-J.Allen up the middle to NYJ 20 for 2 yards (57-C.Mosley).
+counted as sneak,2025,15,ARI,3.0,1.0,66.0,0.0,middle,,0.0,(13:57) (No Huddle) 7-J.Brissett up the middle to ARI 34 for no gain (90-S.Rankins).
 counted as sneak,2023,20,DET,3.0,1.0,66.0,0.0,middle,,3.0,(3:06) 16-J.Goff up the middle to DET 37 for 3 yards (52-K.Britt).
-counted as sneak,2019,9,CLE,4.0,1.0,5.0,0.0,right,guard,0.0,"(5:23) 6-B.Mayfield right guard to DEN 5 for no gain (51-T.Davis; 58-V.Miller). Cleveland challenged the short of the line to gain ruling, and the play was Upheld. The ruling on the field stands. (Timeout #1 at 05:16.)"
-counted as sneak,2025,1,IND,3.0,1.0,20.0,0.0,middle,,3.0,(:57) 17-D.Jones up the middle to MIA 17 for 3 yards (94-Jo.Phillips).
-counted as sneak,2024,19,MIN,3.0,1.0,87.0,0.0,middle,,2.0,(:59) 14-S.Darnold up the middle to MIN 15 for 2 yards (48-O.Speights).
-counted as sneak,2020,13,PHI,3.0,1.0,66.0,0.0,middle,,3.0,(13:32) 11-C.Wentz up the middle to PHI 37 for 3 yards (94-D.Lowry; 96-K.Keke).
-counted as sneak,2018,7,CLE,4.0,1.0,1.0,0.0,middle,,0.0,(5:02) 6-B.Mayfield up the middle to TB 1 for no gain (59-D.Bond).
-counted as sneak,2026,5,HOU,3.0,1.0,65.0,0.0,middle,,2.0,(13:36) 7-C.Stroud up the middle to HOU 37 for 2 yards (98-J.Simmons).
-counted as sneak,2024,14,LAC,3.0,1.0,89.0,0.0,middle,,2.0,(3:48) 10-J.Herbert up the middle to LAC 13 for 2 yards (56-G.Karlaftis).
-counted as sneak,2019,9,BUF,4.0,1.0,1.0,0.0,middle,,1.0,"(4:52) 17-Jos.Allen up the middle for 1 yard, TOUCHDOWN."
-counted as sneak,2018,14,JAX,4.0,1.0,5.0,0.0,right,guard,2.0,(9:34) 6-C.Kessler right guard to TEN 3 for 2 yards (94-A.Johnson).
-counted as sneak,2026,2,NO,3.0,1.0,1.0,0.0,middle,,0.0,(1:40) 6-T.Shough up the middle to BAL 1 for no gain (14-K.Hamilton).
-counted as sneak,2020,9,SF,4.0,1.0,5.0,0.0,middle,,0.0,(14:32) (No Huddle) 4-N.Mullens up the middle to GB 5 for no gain (52-R.Gary; 44-T.Summers).
-counted as sneak,2024,9,MIN,4.0,1.0,44.0,0.0,middle,,2.0,(7:59) 14-S.Darnold up the middle to IND 42 for 2 yards (99-D.Buckner).
-counted as sneak,2024,1,BUF,4.0,1.0,12.0,0.0,middle,,1.0,(3:24) 17-J.Allen up the middle to ARI 11 for 1 yard (25-Z.Collins; 7-K.White).
-counted as sneak,2018,16,CHI,4.0,1.0,65.0,0.0,middle,,2.0,(4:19) 10-M.Trubisky up the middle to CHI 37 for 2 yards (48-F.Warner).
+counted as sneak,2026,7,ARI,3.0,1.0,9.0,0.0,middle,,1.0,(7:00) (No Huddle) 7-J.Brissett up the middle to DEN 8 for 1 yard (49-A.Singleton; 92-D.Tillman).
+counted as sneak,2022,10,CAR,3.0,1.0,27.0,0.0,middle,,3.0,(11:33) 11-P.Walker up the middle to ATL 24 for 3 yards (47-A.Ebiketie).
+counted as sneak,2018,5,NYJ,3.0,1.0,16.0,0.0,middle,,3.0,(4:40) 14-S.Darnold up the middle to DEN 13 for 3 yards (55-B.Chubb).
+counted as sneak,2023,2,ATL,3.0,1.0,26.0,0.0,middle,,0.0,(:35) (No Huddle) 9-D.Ridder up the middle to GB 26 for no gain (25-K.Nixon; 59-D.Campbell).
+counted as sneak,2026,13,CLE,3.0,1.0,16.0,0.0,middle,,2.0,(5:36) 2-S.Sanders up the middle to CIN 14 for 2 yards (97-D.Lawrence).
+counted as sneak,2026,7,ARI,3.0,1.0,20.0,0.0,middle,,0.0,"(9:22) (No Huddle) 7-J.Brissett up the middle to DEN 20 for no gain (49-A.Singleton; 51-Q.Robinson). Arizona challenged the short of the line to gain ruling, and the play was Upheld. The ruling on the field stands. (Timeout #1.)"
+counted as sneak,2026,9,TB,4.0,1.0,65.0,0.0,left,guard,0.0,(7:11) 6-B.Mayfield left guard to TB 35 for no gain (12-D.Bush; 97-J.Lynch).
+counted as sneak,2019,1,PHI,3.0,1.0,66.0,0.0,middle,,2.0,(1:27) 11-C.Wentz up the middle to PHI 36 for 2 yards (53-J.Bostic; 91-R.Kerrigan). WAS-93-J.Allen was injured during the play. His return is Probable.
+counted as sneak,2023,3,PHI,3.0,1.0,78.0,0.0,middle,,2.0,(5:42) 1-J.Hurts up the middle to PHI 24 for 2 yards (92-W.Gholston).
+counted as sneak,2018,14,BUF,3.0,1.0,64.0,0.0,middle,,8.0,(13:18) 17-J.Allen up the middle to BUF 44 for 8 yards (54-A.Williamson).
+counted as sneak,2021,3,NYJ,3.0,1.0,66.0,0.0,middle,,2.0,(8:17) (No Huddle) 2-Z.Wilson up the middle to NYJ 36 for 2 yards (99-S.Stephen).
 counted as sneak,2019,11,NO,4.0,1.0,47.0,0.0,middle,,2.0,(9:07) 64-W.Clapp and 60-P.Omameh reported in as eligible. 9-D.Brees up the middle to TB 45 for 2 yards (50-V.Vea).
-counted as sneak,2021,6,DAL,3.0,1.0,1.0,0.0,middle,,0.0,(2:00) 66-C.McGovern reported in as eligible. 4-D.Prescott up the middle to NE 1 for no gain (9-M.Judon).
-counted as sneak,2022,16,CIN,3.0,1.0,42.0,0.0,middle,,0.0,(10:10) 74-M.Scharping reported in as eligible. 9-J.Burrow up the middle to NE 42 for no gain (48-J.Tavai; 58-A.Jennings).
+counted as sneak,2022,1,SF,3.0,2.0,49.0,0.0,right,guard,2.0,(11:53) 5-T.Lance right guard to CHI 47 for 2 yards (93-Ju.Jones).
+counted as sneak,2023,17,PHI,3.0,1.0,16.0,0.0,middle,,0.0,(12:57) (No Huddle) 1-J.Hurts up the middle to ARI 16 for no gain (33-A.Hamilton; 18-B.Ojulari).
+counted as sneak,2024,12,PHI,3.0,1.0,49.0,0.0,left,guard,5.0,(9:16) 1-J.Hurts left guard to LA 44 for 5 yards (3-K.Curl; 90-T.Davis).
+counted as sneak,2026,5,NYJ,3.0,1.0,60.0,0.0,middle,,2.0,(4:59) 7-G.Smith up the middle to NYJ 42 for 2 yards (54-S.Williams).
+counted as sneak,2022,18,ARI,4.0,1.0,61.0,0.0,middle,,0.0,(5:26) (No Huddle) 17-D.Blough up the middle to ARI 39 for no gain (50-M.Dwumfour).
+counted as sneak,2021,6,BUF,4.0,1.0,3.0,0.0,middle,,0.0,(:22) 17-J.Allen up the middle to TEN 3 for no gain (98-J.Simmons).
+counted as sneak,2025,4,NO,3.0,1.0,40.0,0.0,middle,,3.0,(7:38) 2-S.Rattler up the middle to BUF 37 for 3 yards (42-D.Williams). ** Injury Update: BUF-8-T.Bernard has returned to the game.
+counted as sneak,2021,3,MIA,4.0,1.0,43.0,0.0,middle,,0.0,(4:33) (No Huddle) 14-J.Brissett up the middle to LV 43 for no gain (96-D.Philon; 90-J.Hankins).
+counted as sneak,2020,9,SF,4.0,1.0,5.0,0.0,middle,,0.0,(14:32) (No Huddle) 4-N.Mullens up the middle to GB 5 for no gain (52-R.Gary; 44-T.Summers).
+counted as sneak,2020,13,BUF,3.0,1.0,44.0,0.0,middle,,2.0,(7:35) 17-J.Allen up the middle to SF 42 for 2 yards (54-F.Warner).
 "under-center QB run, not counted",2019,13,BUF,3.0,1.0,30.0,0.0,left,tackle,0.0,(2:40) 17-J.Allen left tackle to DAL 30 for no gain (54-J.Smith).
 "under-center QB run, not counted",2020,10,MIA,3.0,1.0,9.0,0.0,,,0.0,"(10:28) 1-T.Tagovailoa Aborted. 67-T.Karras FUMBLES at LAC 9, touched at LAC 9, RECOVERED by LAC-59-N.Vigil at LAC 19. 59-N.Vigil to MIA 37 for 44 yards (1-T.Tagovailoa). LAC-23-R.Jenkins was injured during the play."
 "under-center QB run, not counted",2022,7,ATL,3.0,1.0,66.0,0.0,,,2.0,"(13:37) (No Huddle) 1-M.Mariota FUMBLES (Aborted) at ATL 34, and recovers at ATL 33. 1-M.Mariota to ATL 36 for 3 yards (59-A.Davis-Gaither)."

@@ -9,7 +9,7 @@
 
 - Passing beat running on neutral early downs in 21 of 21 seasons.
 - Teams moved slowly: early-down pass rate 48% to 52%.
-- At team level, passing more than expected goes with better efficiency at r = 0.28 (95% interval 0.18 to 0.38, 640 team-seasons). It is a correlation, not proof a team should pass more.
+- At team level, passing more than expected goes with better efficiency at r = 0.38 (95% interval 0.29 to 0.47, 640 team-seasons). It is a correlation, not proof a team should pass more.
 
 <p align="center"><img src="epa_pass_vs_run.png" width="720" alt="EPA per play on neutral early downs: dropbacks vs designed runs, by season."></p>
 <p align="center"><sub>EPA per play on neutral early downs: dropbacks vs designed runs, by season.</sub></p>
@@ -19,11 +19,11 @@
 | Measure | Value |
 |---|---|
 | Seasons passing beat running (neutral early downs) | **21 of 21** |
-| EPA per play gap, last full season | **0.14** |
+| EPA per play gap, last full season | **0.09** |
 | Pass rate, first to last full season | **48% to 52%** |
-| Team pass rate over expected vs EPA, all team-seasons (r) | **0.28 (0.18 to 0.38)** |
-| Same team, change vs change (r) | **0.21 (0.10 to 0.33)** |
-| Last full season alone (r) | **0.20 (-0.16 to 0.51)** |
+| Team pass rate over expected vs EPA, all team-seasons (r) | **0.38 (0.29 to 0.47)** |
+| Same team, change vs change (r) | **0.28 (0.16 to 0.39)** |
+| Last full season alone (r) | **0.30 (-0.10 to 0.61)** |
 
 ## Why it matters for a club
 
@@ -45,7 +45,7 @@ nflverse play-by-play, regular seasons 2006-2026.
 
 ### 1. Passing beat running on neutral early downs in 21 of 21 seasons.
 
-The gap's 95% interval sits above zero in 21 of them. The gap in expected points per play ranged from 0.11 to 0.24; 2025 was 0.14. Success rate favored passing by 9.4 points in 2025.
+The gap's 95% interval sits above zero in 21 of them. The gap in expected points per play ranged from 0.08 to 0.19; 2025 was 0.09. Success rate favored passing by 7.5 points in 2025.
 
 ### 2. Teams barely moved.
 
@@ -53,14 +53,14 @@ Neutral early-down pass rate went from 48% in 2006 to 52% in 2025.
 
 ### 3. Teams that pass more than expected are a little more efficient.
 
-Across 640 team-seasons, pass rate over expected and EPA per play correlate at r = 0.28 (95% interval 0.18 to 0.38). The sign is positive in 18 of 20 full seasons, and single seasons run from -0.08 to 0.54. One season is too few teams to read: 2025 alone is r = 0.20 (95% interval -0.16 to 0.51).
+Across 640 team-seasons, pass rate over expected and EPA per play correlate at r = 0.38 (95% interval 0.29 to 0.47). The sign is positive in 20 of 20 full seasons, and single seasons run from 0.01 to 0.64. One season is too few teams to read: 2025 alone is r = 0.30 (95% interval -0.10 to 0.61).
 
 <p align="center"><img src="proe_vs_epa.png" width="720" alt="Team pass rate over expected vs EPA per play, every team-season, last full season labeled."></p>
 <p align="center"><sub>Team pass rate over expected vs EPA per play, every team-season, last full season labeled.</sub></p>
 
 ### 4. The same team gets a little better when it passes more.
 
-A team's year-to-year change in pass rate over expected tracks its change in EPA per play at r = 0.21 (95% interval 0.10 to 0.33) (608 back-to-back team seasons). That is about 0.004 EPA per play for each extra point of pass rate. It is still not cause and effect. A team that upgrades at quarterback passes more and scores more for the same reason.
+A team's year-to-year change in pass rate over expected tracks its change in EPA per play at r = 0.28 (95% interval 0.16 to 0.39) (608 back-to-back team seasons). That is about 0.004 EPA per play for each extra point of pass rate. It is still not cause and effect. A team that upgrades at quarterback passes more and scores more for the same reason.
 
 ## Method
 

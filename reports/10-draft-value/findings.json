@@ -21,8 +21,8 @@
     "TE":232,
     "OT":327,
     "IOL":344,
-    "EDGE":379,
-    "IDL":401,
+    "EDGE":380,
+    "IDL":400,
     "LB":376,
     "CB":418,
     "S":318
@@ -193,7 +193,7 @@
       "R4":2.5,
       "R5":0.6,
       "R6":-1.6,
-      "R7":-2.7
+      "R7":-2.8
     },
     "IDL":{
       "R1":2.8,
@@ -395,7 +395,7 @@
       "R4":52,
       "R5":42,
       "R6":37,
-      "R7":62
+      "R7":63
     },
     "IDL":{
       "R1":55,
@@ -404,7 +404,7 @@
       "R4":56,
       "R5":49,
       "R6":54,
-      "R7":68
+      "R7":67
     },
     "LB":{
       "R1":38,
@@ -496,7 +496,7 @@
       "R4":0.95,
       "R5":0.13,
       "R6":-0.23,
-      "R7":-0.14
+      "R7":-0.15
     },
     "IDL":{
       "R1":0.63,
@@ -505,7 +505,7 @@
       "R4":0.07,
       "R5":0.49,
       "R6":0.09,
-      "R7":0.05
+      "R7":0.06
     },
     "LB":{
       "R1":-1.54,
@@ -913,127 +913,127 @@
       ]
     },
     "EDGE":{
-      "picks":247,
-      "avg_pick":156.3,
-      "av_surplus":-0.374,
+      "picks":248,
+      "avg_pick":156.7,
+      "av_surplus":-0.393,
       "av_ci":[
-        -2.1,
-        1.374
+        -2.101,
+        1.356
       ],
-      "av_rel":-0.032,
+      "av_rel":-0.034,
       "av_rel_ci":[
-        -0.182,
-        0.116
+        -0.184,
+        0.114
       ],
-      "av_p":0.706,
-      "av_p_holm":0.706,
-      "picks_earlier":-4.0,
+      "av_p":0.69,
+      "av_p_holm":0.69,
+      "picks_earlier":-4.3,
       "picks_earlier_ci":[
-        -27.9,
+        -28.2,
         13.4
       ],
-      "sharpe":-0.025,
+      "sharpe":-0.027,
       "sharpe_ci":[
-        -0.164,
+        -0.165,
         0.085
       ],
-      "av_sd":14.703,
-      "apy_picks":176,
-      "apy_surplus":0.147,
+      "av_sd":14.676,
+      "apy_picks":177,
+      "apy_surplus":0.145,
       "apy_ci":[
         -0.164,
-        0.473
+        0.471
       ],
-      "apy_rel":0.102,
-      "apy_p":0.394,
+      "apy_rel":0.101,
+      "apy_p":0.4,
       "apy_p_holm":1.0,
-      "apy_sharpe":0.064,
-      "start_rate":0.336,
+      "apy_sharpe":0.063,
+      "start_rate":0.335,
       "start_expected":0.414,
-      "start_over":-0.078,
+      "start_over":-0.079,
       "start_over_ci":[
         -0.129,
-        -0.023
+        -0.024
       ],
-      "second_rate":0.307,
-      "second_expected":0.327,
+      "second_rate":0.305,
+      "second_expected":0.326,
       "second_over":-0.02,
       "second_over_ci":[
         -0.08,
-        0.042
+        0.041
       ],
-      "snap_surplus":-3.1,
+      "snap_surplus":-3.114,
       "snap_ci":[
-        -5.179,
-        -1.219
+        -5.175,
+        -1.295
       ],
-      "snap_picks":158,
-      "dr_surplus":-0.455,
+      "snap_picks":159,
+      "dr_surplus":-0.465,
       "dr_ci":[
-        -1.717,
-        0.806
+        -1.722,
+        0.784
       ]
     },
     "IDL":{
-      "picks":300,
-      "avg_pick":155.6,
-      "av_surplus":2.457,
+      "picks":299,
+      "avg_pick":155.3,
+      "av_surplus":2.483,
       "av_ci":[
-        0.937,
-        3.968
+        0.98,
+        4.0
       ],
-      "av_rel":0.209,
+      "av_rel":0.211,
       "av_rel_ci":[
-        0.078,
-        0.338
+        0.08,
+        0.341
       ],
       "av_p":0.001,
       "av_p_holm":0.011,
-      "picks_earlier":23.3,
+      "picks_earlier":23.4,
       "picks_earlier_ci":[
-        9.5,
+        9.6,
         34.9
       ],
-      "sharpe":0.164,
+      "sharpe":0.165,
       "sharpe_ci":[
-        0.066,
-        0.249
+        0.067,
+        0.25
       ],
-      "av_sd":15.001,
-      "apy_picks":210,
-      "apy_surplus":0.203,
+      "av_sd":15.02,
+      "apy_picks":209,
+      "apy_surplus":0.205,
       "apy_ci":[
         -0.037,
-        0.438
+        0.445
       ],
-      "apy_rel":0.143,
+      "apy_rel":0.144,
       "apy_p":0.104,
       "apy_p_holm":0.96,
-      "apy_sharpe":0.105,
-      "start_rate":0.48,
-      "start_expected":0.417,
-      "start_over":0.063,
+      "apy_sharpe":0.106,
+      "start_rate":0.482,
+      "start_expected":0.418,
+      "start_over":0.064,
       "start_over_ci":[
         0.018,
-        0.111
+        0.112
       ],
-      "second_rate":0.381,
-      "second_expected":0.322,
-      "second_over":0.059,
+      "second_rate":0.383,
+      "second_expected":0.323,
+      "second_over":0.06,
       "second_over_ci":[
-        0.002,
-        0.122
+        0.003,
+        0.123
       ],
-      "snap_surplus":-1.801,
+      "snap_surplus":-1.781,
       "snap_ci":[
-        -3.428,
-        -0.073
+        -3.421,
+        -0.045
       ],
-      "snap_picks":172,
-      "dr_surplus":0.956,
+      "snap_picks":171,
+      "dr_surplus":0.969,
       "dr_ci":[
-        -0.128,
-        2.113
+        -0.101,
+        2.126
       ]
     },
     "LB":{
@@ -1298,9 +1298,9 @@
     {
       "pos":"IDL",
       "direction":"drafted too late",
-      "z_av":3.19,
-      "z_apy":1.64,
-      "strength":1.64,
+      "z_av":3.22,
+      "z_apy":1.65,
+      "strength":1.65,
       "apy_clear":false
     },
     {
@@ -1340,9 +1340,9 @@
     {
       "pos":"IDL",
       "direction":"drafted too late",
-      "z_av":3.19,
-      "z_apy":1.64,
-      "strength":1.64,
+      "z_av":3.22,
+      "z_apy":1.65,
+      "strength":1.65,
       "apy_clear":false
     },
     {
@@ -1557,14 +1557,14 @@
       4.89
     ],
     "EDGE":[
-      -0.37,
-      -2.23,
-      1.48
+      -0.39,
+      -2.24,
+      1.46
     ],
     "IDL":[
-      2.46,
-      0.95,
-      3.97
+      2.48,
+      0.97,
+      3.99
     ],
     "LB":[
       1.8,
@@ -1609,14 +1609,14 @@
       7.11
     ],
     "EDGE":[
-      1.47,
-      -0.6,
-      3.54
+      1.45,
+      -0.62,
+      3.52
     ],
     "IDL":[
-      4.4,
-      2.29,
-      6.51
+      4.42,
+      2.32,
+      6.53
     ],
     "LB":[
       3.71,
@@ -1650,9 +1650,9 @@
       "OT_clear":true,
       "IOL":0.265,
       "IOL_clear":true,
-      "EDGE":-0.032,
+      "EDGE":-0.034,
       "EDGE_clear":false,
-      "IDL":0.209,
+      "IDL":0.211,
       "IDL_clear":true,
       "LB":0.162,
       "LB_clear":true,
@@ -1676,9 +1676,9 @@
       "OT_clear":true,
       "IOL":0.249,
       "IOL_clear":true,
-      "EDGE":-0.017,
+      "EDGE":-0.02,
       "EDGE_clear":false,
-      "IDL":0.235,
+      "IDL":0.238,
       "IDL_clear":true,
       "LB":0.112,
       "LB_clear":false,
@@ -1702,9 +1702,9 @@
       "OT_clear":true,
       "IOL":0.307,
       "IOL_clear":true,
-      "EDGE":-0.061,
+      "EDGE":-0.063,
       "EDGE_clear":false,
-      "IDL":0.218,
+      "IDL":0.221,
       "IDL_clear":true,
       "LB":0.181,
       "LB_clear":true,
@@ -1728,9 +1728,9 @@
       "OT_clear":true,
       "IOL":0.244,
       "IOL_clear":true,
-      "EDGE":-0.033,
+      "EDGE":-0.034,
       "EDGE_clear":false,
-      "IDL":0.228,
+      "IDL":0.23,
       "IDL_clear":true,
       "LB":0.153,
       "LB_clear":true,
@@ -1754,9 +1754,9 @@
       "OT_clear":true,
       "IOL":0.133,
       "IOL_clear":false,
-      "EDGE":-0.06,
+      "EDGE":-0.061,
       "EDGE_clear":false,
-      "IDL":0.124,
+      "IDL":0.126,
       "IDL_clear":false,
       "LB":0.16,
       "LB_clear":true,
@@ -1780,9 +1780,9 @@
       "OT_clear":false,
       "IOL":0.118,
       "IOL_clear":false,
-      "EDGE":0.102,
+      "EDGE":0.101,
       "EDGE_clear":false,
-      "IDL":0.143,
+      "IDL":0.144,
       "IDL_clear":false,
       "LB":-0.122,
       "LB_clear":false,
@@ -1806,9 +1806,9 @@
       "OT_clear":false,
       "IOL":0.134,
       "IOL_clear":false,
-      "EDGE":-0.06,
+      "EDGE":-0.063,
       "EDGE_clear":false,
-      "IDL":0.182,
+      "IDL":0.184,
       "IDL_clear":true,
       "LB":0.066,
       "LB_clear":false,
@@ -1832,9 +1832,9 @@
       "OT_clear":true,
       "IOL":0.422,
       "IOL_clear":true,
-      "EDGE":-0.233,
+      "EDGE":-0.235,
       "EDGE_clear":true,
-      "IDL":-0.137,
+      "IDL":-0.135,
       "IDL_clear":false,
       "LB":-0.058,
       "LB_clear":false,
@@ -1858,9 +1858,9 @@
       "OT_clear":false,
       "IOL":0.215,
       "IOL_clear":true,
-      "EDGE":-0.189,
+      "EDGE":-0.191,
       "EDGE_clear":true,
-      "IDL":0.151,
+      "IDL":0.154,
       "IDL_clear":true,
       "LB":0.13,
       "LB_clear":true,
@@ -1884,9 +1884,9 @@
       "OT_clear":true,
       "IOL":0.255,
       "IOL_clear":true,
-      "EDGE":-0.002,
+      "EDGE":-0.005,
       "EDGE_clear":false,
-      "IDL":0.235,
+      "IDL":0.238,
       "IDL_clear":true,
       "LB":0.116,
       "LB_clear":false,
@@ -1936,9 +1936,9 @@
       "OT_clear":false,
       "IOL":0.084,
       "IOL_clear":false,
-      "EDGE":0.177,
+      "EDGE":0.176,
       "EDGE_clear":false,
-      "IDL":0.125,
+      "IDL":0.126,
       "IDL_clear":false,
       "LB":-0.092,
       "LB_clear":false,
@@ -2062,11 +2062,11 @@
         4.76
       ],
       "EDGE":[
-        -1.721,
-        1.079
+        -1.76,
+        1.071
       ],
       "IDL":[
-        1.679,
+        1.697,
         3.312
       ],
       "LB":[
@@ -2108,12 +2108,12 @@
         0.434
       ],
       "EDGE":[
-        -0.13,
+        -0.131,
         0.484
       ],
       "IDL":[
-        0.007,
-        0.404
+        0.008,
+        0.411
       ],
       "LB":[
         -0.29,
@@ -2151,8 +2151,8 @@
     "TE":0.201,
     "OT":0.401,
     "IOL":0.382,
-    "EDGE":0.312,
-    "IDL":0.413,
+    "EDGE":0.31,
+    "IDL":0.415,
     "LB":0.413,
     "CB":0.287,
     "S":0.399

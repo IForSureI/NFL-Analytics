@@ -38,7 +38,7 @@
   "next_wins_per_fg_point_of_luck":[
     0.005,
     -0.039,
-    0.05
+    0.051
   ],
   "next_wins_per_one_score_win_over_half":[
     -0.075,
@@ -56,36 +56,36 @@
   "slope_change_per_lucky_win":-1.29,
   "current_luckiest":[
     [
-      "CLE",
-      5.0,
-      3.5
+      "CHI",
+      11.0,
+      8.7
     ],
     [
-      "BUF",
-      7.0,
-      5.4
+      "SF",
+      12.0,
+      9.5
     ],
     [
       "DEN",
-      7.0,
-      4.8
+      10.0,
+      7.5
     ]
   ],
   "current_unluckiest":[
     [
-      "TB",
-      3.0,
-      5.2
-    ],
-    [
-      "LAC",
-      0.0,
-      1.6
+      "HOU",
+      5.0,
+      7.4
     ],
     [
       "TEN",
+      2.0,
+      4.0
+    ],
+    [
+      "MIA",
       1.0,
-      2.5
+      2.9
     ]
   ]
 }

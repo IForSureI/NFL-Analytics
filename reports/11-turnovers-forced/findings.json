@@ -3,19 +3,19 @@
   "split_week":10,
   "seasons":"2006-2025",
   "current_season":2026,
-  "through_week":10,
-  "pbp_pulled":"2026-11-20",
-  "current_last_game_date":"2026-11-16",
+  "through_week":14,
+  "pbp_pulled":"2026-12-16",
+  "current_last_game_date":"2026-12-14",
   "team_seasons":640,
   "league_means":{
     "takeaways_pg":1.3815,
-    "to_rate":2.2164,
+    "to_rate":2.2171,
     "int_rate":2.3177,
-    "ff_rate":1.2459,
+    "ff_rate":1.2462,
     "fum_rec_share":0.5169,
     "press_rate":0.1369,
-    "succ_noto":0.4386,
-    "epa_noto":0.0831,
+    "succ_noto":0.4443,
+    "epa_noto":0.0894,
     "pa_pg":22.4804
   },
   "league_fum_rec_share_pooled":0.516,
@@ -29,11 +29,11 @@
     "to_rate":[
       0.108,
       0.01,
-      0.192
+      0.191
     ],
     "int_rate":[
       0.135,
-      0.031,
+      0.032,
       0.224
     ],
     "ff_rate":[
@@ -48,23 +48,23 @@
     ],
     "press_rate":[
       0.333,
-      0.257,
+      0.258,
       0.403
     ],
     "succ_noto":[
-      0.351,
-      0.253,
-      0.422
+      0.352,
+      0.24,
+      0.438
     ],
     "epa_noto":[
-      0.309,
-      0.212,
-      0.386
+      0.315,
+      0.211,
+      0.393
     ],
     "epa_all":[
-      0.284,
-      0.195,
-      0.354
+      0.288,
+      0.198,
+      0.358
     ],
     "pa_pg":[
       0.305,
@@ -79,9 +79,9 @@
     "ff_rate":0.117,
     "fum_rec_share":0.049,
     "press_rate":0.422,
-    "succ_noto":0.344,
-    "epa_noto":0.293,
-    "epa_all":0.276,
+    "succ_noto":0.362,
+    "epa_noto":0.299,
+    "epa_all":0.275,
     "pa_pg":0.308
   },
   "league_int_rate_first_last":[
@@ -90,14 +90,14 @@
   ],
   "yoy_r_diff":{
     "epa_noto_minus_to_rate":[
-      0.201,
-      0.061,
-      0.338
+      0.208,
+      0.064,
+      0.348
     ],
     "epa_noto_minus_int_rate":[
-      0.174,
-      0.045,
-      0.298
+      0.18,
+      0.05,
+      0.307
     ],
     "press_rate_minus_int_rate":[
       0.198,
@@ -105,9 +105,9 @@
       0.328
     ],
     "succ_noto_minus_to_rate":[
-      0.243,
-      0.098,
-      0.384
+      0.244,
+      0.084,
+      0.394
     ],
     "int_rate_minus_fum_rec_share":[
       0.092,
@@ -118,7 +118,7 @@
   "split_half":{
     "to_rate":{
       "split_half_r":0.18,
-      "full_season_reliability":0.305
+      "full_season_reliability":0.306
     },
     "int_rate":{
       "split_half_r":0.199,
@@ -129,19 +129,19 @@
       "full_season_reliability":-0.01
     },
     "epa_noto":{
-      "split_half_r":0.332,
-      "full_season_reliability":0.498
+      "split_half_r":0.333,
+      "full_season_reliability":0.499
     },
     "succ_noto":{
-      "split_half_r":0.38,
-      "full_season_reliability":0.551
+      "split_half_r":0.402,
+      "full_season_reliability":0.573
     },
     "press_rate":{
       "split_half_r":0.406,
       "full_season_reliability":0.578
     }
   },
-  "to_rate_k_plays":2308.0,
+  "to_rate_k_plays":2307.0,
   "r_next_pa":{
     "takeaways_pg":[
       -0.115,
@@ -164,24 +164,24 @@
       0.094
     ],
     "press_rate":[
-      -0.126,
-      -0.193,
+      -0.125,
+      -0.192,
       -0.052
     ],
     "succ_noto":[
-      0.218,
-      0.11,
-      0.321
+      0.215,
+      0.093,
+      0.326
     ],
     "epa_noto":[
-      0.265,
-      0.168,
-      0.345
+      0.273,
+      0.172,
+      0.354
     ],
     "epa_all":[
-      0.267,
-      0.177,
-      0.348
+      0.274,
+      0.184,
+      0.355
     ],
     "pa_pg":[
       0.305,
@@ -190,18 +190,18 @@
     ]
   },
   "r_next_pa_diff_epa_noto_minus_to_rate":[
-    0.138,
-    0.047,
-    0.224
+    0.146,
+    0.05,
+    0.234
   ],
   "r_next_pa_diff_epa_noto_minus_pa":[
-    -0.04,
-    -0.098,
-    0.022
+    -0.032,
+    -0.089,
+    0.028
   ],
   "r_same_pa":{
     "to_rate":-0.453,
-    "epa_noto":0.788,
+    "epa_noto":0.795,
     "takeaways_pg":-0.408
   },
   "oos":{
@@ -214,20 +214,20 @@
       "r2":0.021
     },
     "EPA allowed, no-takeaway plays":{
-      "rmse":3.081,
-      "r2":0.068
+      "rmse":3.078,
+      "r2":0.071
     },
     "EPA + takeaway rate":{
       "rmse":3.091,
-      "r2":0.062
+      "r2":0.063
     },
     "points allowed this year":{
       "rmse":3.052,
       "r2":0.086
     },
     "points allowed + EPA no-takeaway":{
-      "rmse":3.047,
-      "r2":0.089
+      "rmse":3.046,
+      "r2":0.09
     }
   },
   "oos_train":"2006-2015",
@@ -237,127 +237,127 @@
     288
   ],
   "oos_rmse_to_minus_epa":[
-    0.078,
-    -0.016,
-    0.175
+    0.081,
+    -0.02,
+    0.181
   ],
   "oos_splits":{
     "reversed":{
       "takeaways per 100 plays":3.689,
-      "EPA allowed, no-takeaway plays":3.523,
-      "EPA + takeaway rate":3.568,
+      "EPA allowed, no-takeaway plays":3.512,
+      "EPA + takeaway rate":3.559,
       "points allowed this year":3.474
     },
     "leave one season out":{
       "takeaways per 100 plays":3.397,
-      "EPA allowed, no-takeaway plays":3.306,
-      "EPA + takeaway rate":3.305,
+      "EPA allowed, no-takeaway plays":3.298,
+      "EPA + takeaway rate":3.298,
       "points allowed this year":3.263
     },
     "base":{
       "takeaways per 100 plays":3.159,
-      "EPA allowed, no-takeaway plays":3.081,
+      "EPA allowed, no-takeaway plays":3.078,
       "EPA + takeaway rate":3.091,
       "points allowed this year":3.052
     }
   },
   "oos_epa_beats_to_in":3,
-  "oos_adding_to_helps_in":1,
+  "oos_adding_to_helps_in":0,
   "pa_per_sd_same_year":{
     "epa_noto_sd":[
-      2.437,
-      2.248,
-      2.627
+      2.477,
+      2.292,
+      2.662
     ],
     "to_rate_sd":[
-      -0.872,
-      -1.036,
-      -0.709
+      -0.847,
+      -1.004,
+      -0.689
     ]
   },
   "pa_per_sd_next_year":{
     "epa_noto_sd":[
-      0.853,
-      0.537,
-      1.168
+      0.882,
+      0.556,
+      1.208
     ],
     "to_rate_sd":[
-      -0.213,
-      -0.492,
-      0.065
+      -0.2,
+      -0.476,
+      0.077
     ]
   },
-  "sd_to_rate":0.545,
-  "sd_epa_noto":0.051,
+  "sd_to_rate":0.546,
+  "sd_epa_noto":0.0506,
   "sd_takeaways_pg":0.34,
-  "same_year_r2":0.679,
-  "next_year_r2":0.074,
+  "same_year_r2":0.693,
+  "next_year_r2":0.078,
   "carry_share_to_rate":[
-    0.244,
-    -0.065,
-    0.549
+    0.236,
+    -0.076,
+    0.551
   ],
   "carry_share_epa_noto":[
-    0.35,
-    0.222,
-    0.467
+    0.356,
+    0.227,
+    0.471
   ],
   "components_pa_per_sd":{
     "epa_noto":{
-      "same_year":2.498,
-      "next_year":0.874,
+      "same_year":2.537,
+      "next_year":0.902,
       "next_year_ci":[
-        0.551,
-        1.153
+        0.568,
+        1.185
       ],
       "carry":[
-        0.35,
-        0.225,
-        0.457
+        0.356,
+        0.227,
+        0.462
       ]
     },
     "int_rate":{
-      "same_year":-0.746,
-      "next_year":-0.227,
+      "same_year":-0.715,
+      "next_year":-0.213,
       "next_year_ci":[
-        -0.523,
-        0.074
+        -0.505,
+        0.083
       ],
       "carry":[
-        0.304,
-        -0.104,
-        0.671
+        0.298,
+        -0.119,
+        0.683
       ]
     },
     "ff_rate":{
-      "same_year":-0.208,
-      "next_year":0.082,
+      "same_year":-0.203,
+      "next_year":0.086,
       "next_year_ci":[
-        -0.203,
+        -0.202,
         0.357
       ],
       "carry":[
-        -0.397,
-        -3.351,
-        0.842
+        -0.425,
+        -3.264,
+        0.858
       ]
     },
     "fum_rec_share":{
-      "same_year":-0.159,
-      "next_year":0.071,
+      "same_year":-0.174,
+      "next_year":0.065,
       "next_year_ci":[
-        -0.181,
-        0.315
+        -0.186,
+        0.308
       ],
       "carry":[
-        -0.446,
-        -5.242,
-        2.589
+        -0.372,
+        -4.016,
+        1.601
       ]
     }
   },
   "components_n":608,
-  "pa_per_takeaway_per_100_same_year":-1.625,
+  "pa_per_takeaway_per_100_same_year":-1.64,
   "top5_n":95,
   "top5_takeaways_pg":[
     1.92,
@@ -389,12 +389,12 @@
   ],
   "top5_matched_n_used":82,
   "top5_seasons_with_tie_at_cut":14,
-  "top5_takeaway_points_saved":1.33,
-  "top5_gap_predicted_if_fooled":0.47,
+  "top5_takeaway_points_saved":1.29,
+  "top5_gap_predicted_if_fooled":0.46,
   "top5_epa_noto_change":[
-    0.0099,
-    -0.0003,
-    0.0202
+    0.01,
+    -0.0004,
+    0.0208
   ],
   "top5_still_top5_next":0.242,
   "top5_above_league_next":0.579,
@@ -428,8 +428,8 @@
       "excess_retained":0.112,
       "pa_change":1.34,
       "pa_change_vs_matched":[
-        -0.11,
-        -1.18,
+        -0.13,
+        -1.2,
         1.03
       ]
     },
@@ -458,12 +458,12 @@
     {
       "version":"Top 5 per 100 plays",
       "n":81,
-      "excess_retained":0.085,
-      "pa_change":1.68,
+      "excess_retained":0.059,
+      "pa_change":1.69,
       "pa_change_vs_matched":[
-        -0.16,
-        -1.43,
-        1.08
+        -0.04,
+        -1.3,
+        1.18
       ]
     },
     {
@@ -596,33 +596,33 @@
     0.313
   ],
   "pfr_seasons":"2018-2025",
-  "pfr_pairs":605,
+  "pfr_pairs":608,
   "pfr_yoy":{
     "int_rate":[
-      0.317,
-      0.21,
-      0.406
+      0.32,
+      0.218,
+      0.417
     ],
     "cmp_pct":[
-      0.242,
-      0.163,
-      0.321
+      0.244,
+      0.162,
+      0.324
     ],
     "ypt":[
-      0.134,
-      0.048,
-      0.213
+      0.137,
+      0.05,
+      0.215
     ],
     "int_per_snap":[
-      0.226,
-      0.115,
-      0.343
+      0.232,
+      0.123,
+      0.338
     ]
   },
   "team_vs_player_int":{
     "team_int_rate":[
       0.135,
-      0.031,
+      0.032,
       0.224
     ],
     "db_int_per_snap":[
@@ -631,112 +631,103 @@
       0.214
     ],
     "pfr_int_per_target":[
-      0.317,
-      0.21,
-      0.406
+      0.32,
+      0.218,
+      0.417
     ]
   },
   "inseason_n":640,
   "inseason_oos_rmse":{
     "points allowed so far":4.272,
     "takeaways per 100 plays":4.4,
-    "EPA allowed, no-takeaway plays":4.428,
-    "EPA + success, no-takeaway plays":4.514,
-    "points so far + EPA + success":4.342,
-    "points so far + EPA + success + takeaways":4.347
+    "EPA allowed, no-takeaway plays":4.429,
+    "EPA + success, no-takeaway plays":4.522,
+    "points so far + EPA + success":4.35,
+    "points so far + EPA + success + takeaways":4.351
   },
   "inseason_oos_rmse_pa_minus_combo":[
-    -0.07,
-    -0.16,
-    0.015
+    -0.078,
+    -0.158,
+    0.003
   ],
   "inseason_oos_rmse_combo_minus_with_to":[
-    -0.005,
-    -0.011,
-    0.001
+    -0.001,
+    -0.002,
+    0.0
   ],
-  "inseason_pa_per_takeaway_per_100":-1.363,
+  "inseason_pa_per_takeaway_per_100":-1.329,
   "inseason_carry_share_to":[
-    0.392,
-    0.037,
-    0.692
+    0.384,
+    0.023,
+    0.691
   ],
   "inseason_carry_share_epa":[
-    0.361,
-    0.226,
-    0.502
+    0.374,
+    0.243,
+    0.51
   ],
   "backtest":{
     "sell":{
-      "n":36,
-      "pa_change":1.77,
+      "n":34,
+      "pa_change":1.57,
       "vs_matched":[
-        -0.83,
-        -2.29,
-        0.79
+        -1.08,
+        -2.77,
+        0.65
       ]
     },
     "buy":{
-      "n":24,
-      "pa_change":-1.26,
+      "n":22,
+      "pa_change":-1.63,
       "vs_matched":[
-        0.93,
-        -1.24,
-        2.94
+        0.36,
+        -1.9,
+        2.41
       ]
     }
   },
   "sell":[
     {
       "team":"TB",
-      "games":9,
-      "pa_pg":19.8,
-      "pa_rank":6,
-      "to_pts":-2.3,
-      "to_pts_carry":-0.9,
-      "takeaways":19,
+      "games":13,
+      "pa_pg":22.4,
+      "pa_rank":15,
+      "to_pts":-1.8,
+      "to_pts_carry":-0.7,
+      "takeaways":24,
       "to_rank":1,
-      "ints":16,
-      "def_rec":3,
-      "opp_fum_known":4,
-      "epa_noto":0.02,
-      "epa_noto_rank":5
+      "ints":19,
+      "def_rec":5,
+      "opp_fum_known":8,
+      "epa_noto":0.08,
+      "epa_noto_rank":15
     }
   ],
   "buy":[
-    {
-      "team":"PHI",
-      "games":9,
-      "pa_pg":24.6,
-      "pa_rank":19,
-      "to_pts":1.8,
-      "to_pts_carry":0.7,
-      "takeaways":4,
-      "to_rank":32,
-      "ints":3,
-      "def_rec":1,
-      "opp_fum_known":7,
-      "epa_noto":0.099,
-      "epa_noto_rank":24
-    }
+
   ],
-  "current_r_to_vs_epa_noto":-0.334,
-  "current_league_to_rate":2.006,
-  "current_reliability_to_rate":0.199,
+  "current_r_to_vs_epa_noto":-0.3,
+  "current_league_to_rate":1.935,
+  "current_reliability_to_rate":0.256,
   "flag_rule":{
     "to_pts_ppg":1.5,
     "sell_n":1,
-    "buy_n":1
+    "buy_n":0
   },
   "current_games_range":[
-    9,
-    10
+    13,
+    13
   ],
   "current_int_leaders":[
     [
       "Xavier McKinney",
       "GB",
-      6
+      8
+    ],
+    [
+      "Alex Anzalone",
+      "TB",
+      5
     ],
     [
       "Amani Hooker",
@@ -744,29 +735,14 @@
       5
     ],
     [
-      "Zyon McCollum",
-      "TB",
-      4
+      "Byron Murphy",
+      "MIN",
+      5
     ],
     [
       "Jevon Holland",
       "NYG",
-      4
-    ],
-    [
-      "Byron Murphy",
-      "MIN",
-      4
-    ],
-    [
-      "Alex Anzalone",
-      "TB",
-      4
-    ],
-    [
-      "Renardo Green",
-      "SF",
-      4
+      5
     ]
   ],
   "fooled_verdict":"inconclusive"

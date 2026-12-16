@@ -1,4 +1,4 @@
-Win-probability test (2024-2025): Brier 0.1495 vs nflfastR 0.1488
+Win-probability test (2024-2025): Brier 0.1495 vs nflfastR 0.1481
 Longest field goal the bot considers: 56 yards
 Component models fit on 2016-2023, scored on 2024-2026: see holdout_scores.csv
 
@@ -14,7 +14,7 @@ Conversion extra-yards table:
 Kickoff start yardline_100 by season:
 season
 2016    75.0
-2017    75.1
+2017    75.0
 2018    74.6
 2019    74.8
 2020    74.4
@@ -23,5 +23,5 @@ season
 2023    74.6
 2024    70.3
 2025    69.5
-2026    69.5
+2026    69.6
 Name: yardline_100, dtype: float64

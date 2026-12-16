@@ -6,15 +6,15 @@
   "cap_2026_musd":301.2,
   "ngs_untracked_yards_mean":13.4,
   "ngs_team_filled_from_pbp":7,
-  "through_week":10,
+  "through_week":14,
   "pairs":232,
   "pair_players":88,
   "yoy_r":{
     "ypc":0.276,
     "xypc":0.456,
     "ryoe_pc":0.2,
-    "sr":0.148,
-    "epa":0.121,
+    "sr":0.193,
+    "epa":0.118,
     "box8":0.369,
     "efficiency":0.233
   },
@@ -32,12 +32,12 @@
       0.353
     ],
     "sr":[
-      0.027,
-      0.272
+      0.07,
+      0.314
     ],
     "epa":[
-      -0.01,
-      0.244
+      -0.015,
+      0.246
     ],
     "box8":[
       0.189,
@@ -152,53 +152,53 @@
   },
   "predict_epa_n":222,
   "r_next_epa":{
-    "epa":0.123,
-    "ypc":0.144,
-    "xypc":0.147,
-    "ryoe_pc":0.068,
-    "sr":0.043,
-    "box8":-0.026
+    "epa":0.117,
+    "ypc":0.141,
+    "xypc":0.146,
+    "ryoe_pc":0.065,
+    "sr":0.072,
+    "box8":-0.024
   },
   "r_next_epa_ci":{
     "epa":[
-      -0.013,
-      0.256
+      -0.014,
+      0.252
     ],
     "ypc":[
-      0.017,
-      0.263
+      0.018,
+      0.258
     ],
     "xypc":[
-      0.013,
-      0.274
+      0.017,
+      0.268
     ],
     "ryoe_pc":[
-      -0.074,
-      0.194
+      -0.071,
+      0.189
     ],
     "sr":[
-      -0.064,
-      0.158
+      -0.033,
+      0.187
     ],
     "box8":[
-      -0.165,
-      0.115
+      -0.166,
+      0.116
     ]
   },
-  "epa_model_r2":0.028,
+  "epa_model_r2":0.027,
   "epa_model_coef":{
-    "epa":0.0158,
-    "xypc":0.0346,
-    "ryoe_pc":0.0111,
-    "box8":0.0084
+    "epa":0.01,
+    "xypc":0.0293,
+    "ryoe_pc":0.0094,
+    "box8":0.0088
   },
   "epa_model_p":{
-    "epa":0.893,
-    "xypc":0.06,
-    "ryoe_pc":0.529,
-    "box8":0.912
+    "epa":0.928,
+    "xypc":0.038,
+    "ryoe_pc":0.493,
+    "box8":0.892
   },
-  "league_epa_per_carry_next":-0.055,
+  "league_epa_per_carry_next":-0.023,
   "predict_yards_n":354,
   "predict_yards_zero_next":21,
   "predict_next_yards_per":{
@@ -349,7 +349,7 @@
   "future_yard_cost_ratio_ryoe_vs_expected":1.98,
   "future_yard_cost_ratio_ci90":[
     0.94,
-    5.08
+    5.13
   ],
   "share_boot_ryoe_route_dearer":0.933,
   "robustness":[
@@ -495,45 +495,58 @@
       "not a 2027 free agent: his 2024 two-year extension runs through 2027; Over The Cap's end year misses the fifth-year option year on his rookie deal"
     ]
   ],
-  "fa_contracts_ending":56,
-  "fa_without_ngs":43,
+  "fa_contracts_ending":65,
+  "fa_without_ngs":50,
   "ryoe_shrink_k_carries":774,
   "fa_seasons":{
-    "Jordan Mason":"2025",
+    "Zach Charbonnet":"2025+2026",
+    "Jordan Mason":"2025+2026",
     "Tony Pollard":"2025+2026",
     "Kimani Vidal":"2025",
-    "Zach Charbonnet":"2025",
+    "J.K. Dobbins":"2025+2026",
     "Chase Brown":"2025+2026",
-    "Brian Robinson Jr.":"2025+2026",
+    "Emanuel Wilson":"2025+2026",
     "Rachaad White":"2025+2026",
     "Devin Singletary":"2025",
     "Aaron Jones":"2025+2026",
-    "Emanuel Wilson":"2025+2026",
+    "Isiah Pacheco":"2025",
     "Alvin Kamara":"2025"
   },
   "fa_class":2027,
-  "fa_n":11,
-  "fa_median_apy_musd":2.0,
+  "fa_n":12,
+  "fa_median_apy_musd":1.76,
   "fa_list":[
+    [
+      "Zach Charbonnet",
+      "SEA",
+      282.0,
+      4.11,
+      3.63,
+      0.48,
+      1.72,
+      26.6,
+      "value: beats expectation at a modest price",
+      "2025+2026"
+    ],
     [
       "Jordan Mason",
       "MIN",
-      159.0,
-      4.77,
-      3.85,
-      0.92,
+      268.0,
+      4.43,
+      3.97,
+      0.47,
       5.25,
       28.3,
       "beats expectation; age 28+ in 2027",
-      "2025"
+      "2025+2026"
     ],
     [
       "Tony Pollard",
       "TEN",
-      375.0,
-      4.47,
-      3.95,
-      0.53,
+      480.0,
+      4.3,
+      3.88,
+      0.42,
       7.25,
       30.3,
       "beats expectation; age 28+ in 2027",
@@ -552,48 +565,48 @@
       "2025"
     ],
     [
-      "Zach Charbonnet",
-      "SEA",
-      184.0,
-      3.97,
-      3.67,
-      0.3,
-      1.72,
-      26.6,
-      "value: beats expectation at a modest price",
-      "2025"
+      "J.K. Dobbins",
+      "JAX",
+      261.0,
+      4.38,
+      4.18,
+      0.2,
+      1.22,
+      28.7,
+      "age 28+ in 2027",
+      "2025+2026"
     ],
     [
       "Chase Brown",
       "CIN",
-      335.0,
-      4.23,
-      4.06,
-      0.16,
+      384.0,
+      4.16,
+      4.05,
+      0.11,
       1.03,
       27.4,
       "",
       "2025+2026"
     ],
     [
-      "Brian Robinson Jr.",
-      "ATL",
-      145.0,
-      4.21,
-      4.3,
-      -0.08,
-      2.5,
-      28.4,
+      "Emanuel Wilson",
+      "SEA",
+      260.0,
+      4.07,
+      4.2,
+      -0.13,
+      1.6,
+      28.3,
       "age 28+ in 2027",
       "2025+2026"
     ],
     [
       "Rachaad White",
       "WAS",
-      197.0,
-      4.3,
-      4.48,
-      -0.18,
+      206.0,
+      4.27,
+      4.46,
+      -0.19,
       2.0,
       28.6,
       "age 28+ in 2027",
@@ -614,26 +627,26 @@
     [
       "Aaron Jones",
       "MIN",
-      247.0,
-      4.14,
-      4.46,
-      -0.32,
+      296.0,
+      4.15,
+      4.44,
+      -0.29,
       5.56,
       32.7,
-      "below expectation; age 28+ in 2027",
+      "age 28+ in 2027",
       "2025+2026"
     ],
     [
-      "Emanuel Wilson",
-      "SEA",
-      236.0,
-      3.81,
-      4.18,
-      -0.38,
-      1.6,
-      28.3,
+      "Isiah Pacheco",
+      "DET",
+      118.0,
+      3.92,
+      4.34,
+      -0.43,
+      1.81,
+      28.5,
       "below expectation; age 28+ in 2027",
-      "2025+2026"
+      "2025"
     ],
     [
       "Alvin Kamara",
@@ -652,36 +665,52 @@
     [
       "Samaje Perine",
       "CIN",
-      130,
-      4.32,
+      169,
+      4.12,
       1.8
+    ],
+    [
+      "Brian Robinson Jr.",
+      "ATL",
+      145,
+      4.21,
+      2.5
     ],
     [
       "Zonovan Knight",
       "ARI",
-      110,
-      3.97,
+      130,
+      4.19,
       1.2
     ],
     [
       "Kendre Miller",
+      "DAL",
+      111,
+      3.33,
+      0.25
+    ],
+    [
+      "Audric Estime",
       "NO",
-      104,
-      3.38,
-      1.41
+      106,
+      4.06,
+      1.08
     ],
     [
       "Sean Tucker",
       "TB",
-      101,
-      3.96,
+      105,
+      4.04,
       2.5
     ]
   ],
   "fa_other_notes":{
     "Samaje Perine":"final year of a two-year Cincinnati deal, 2025-26",
+    "Brian Robinson Jr.":"one-year deal with Atlanta for 2026; placed on injured reserve (hamstring) on November 7, 2026",
     "Zonovan Knight":"one-year deal with Arizona for 2026",
-    "Kendre Miller":"released by New Orleans on November 7, 2026, a year after an October 2025 ACL tear; a free agent now unless claimed",
+    "Kendre Miller":"released by New Orleans on November 7, 2026, a year after an October 2025 ACL tear; Over The Cap now lists a one-year deal with Dallas",
+    "Audric Estime":"one-year deal with New Orleans for 2026 (Over The Cap)",
     "Sean Tucker":"signed a one-year deal with Tampa Bay in August 2026"
   }
 }

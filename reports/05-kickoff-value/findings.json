@@ -1,171 +1,171 @@
 {
   "by_season":{
     "2016":{
-      "kickoffs":2541,
-      "touchback_rate":0.588,
+      "kickoffs":2540,
+      "touchback_rate":0.589,
       "return_rate":0.391,
-      "avg_start_own":24.987,
-      "ep_first_snap":1.012
+      "avg_start_own":24.974,
+      "ep_first_snap":0.819
     },
     "2017":{
       "kickoffs":2474,
       "touchback_rate":0.577,
       "return_rate":0.406,
       "avg_start_own":24.93,
-      "ep_first_snap":1.0
+      "ep_first_snap":0.813
     },
     "2018":{
       "kickoffs":2554,
       "touchback_rate":0.623,
       "return_rate":0.365,
       "avg_start_own":25.357,
-      "ep_first_snap":1.074
+      "ep_first_snap":0.882
     },
     "2019":{
       "kickoffs":2497,
       "touchback_rate":0.625,
       "return_rate":0.355,
       "avg_start_own":25.167,
-      "ep_first_snap":1.073
+      "ep_first_snap":0.884
     },
     "2020":{
       "kickoffs":2686,
       "touchback_rate":0.622,
       "return_rate":0.357,
       "avg_start_own":25.608,
-      "ep_first_snap":1.132
+      "ep_first_snap":0.922
     },
     "2021":{
       "kickoffs":2683,
       "touchback_rate":0.586,
       "return_rate":0.395,
       "avg_start_own":25.115,
-      "ep_first_snap":1.082
+      "ep_first_snap":0.884
     },
     "2022":{
       "kickoffs":2621,
       "touchback_rate":0.609,
       "return_rate":0.373,
       "avg_start_own":25.512,
-      "ep_first_snap":1.118
+      "ep_first_snap":0.92
     },
     "2023":{
       "kickoffs":2631,
       "touchback_rate":0.742,
       "return_rate":0.212,
       "avg_start_own":25.335,
-      "ep_first_snap":1.115
+      "ep_first_snap":0.918
     },
     "2024":{
       "kickoffs":2713,
       "touchback_rate":0.654,
       "return_rate":0.327,
       "avg_start_own":29.758,
-      "ep_first_snap":1.372
+      "ep_first_snap":1.083
     },
     "2025":{
       "kickoffs":2717,
       "touchback_rate":0.208,
       "return_rate":0.749,
       "avg_start_own":30.538,
-      "ep_first_snap":1.384
+      "ep_first_snap":1.098
     },
     "2026":{
-      "kickoffs":1375,
-      "touchback_rate":0.163,
-      "return_rate":0.802,
-      "avg_start_own":30.457,
-      "ep_first_snap":1.378
+      "kickoffs":2104,
+      "touchback_rate":0.162,
+      "return_rate":0.8,
+      "avg_start_own":30.405,
+      "ep_first_snap":1.093
     }
   },
   "era":"2025-2026",
-  "era_kickoffs":4141,
-  "onside_squib_dropped":68,
-  "returns":3166,
-  "return_tds_kept":7,
-  "return_fumbles_lost_kept":22,
+  "era_kickoffs":4884,
+  "onside_squib_dropped":85,
+  "returns":3752,
+  "return_tds_kept":10,
+  "return_fumbles_lost_kept":28,
   "return_epa_by_landing_spot":{
-    "end zone":0.02,
-    "1-5":0.2,
-    "6-10":0.25,
-    "11-15":0.28,
-    "16-20":0.58
+    "end zone":-0.22,
+    "1-5":-0.1,
+    "6-10":-0.07,
+    "11-15":0.01,
+    "16-20":0.2
   },
-  "touchback_epa":0.34,
-  "returned_epa":0.19,
-  "returned_vs_tb_league":-5.62,
-  "returner_split_half_r":0.11,
-  "returner_split_half_n":58,
-  "returners_rated":58,
+  "touchback_epa":0.04,
+  "returned_epa":-0.1,
+  "returned_vs_tb_league":-5.63,
+  "returner_split_half_r":0.1,
+  "returner_split_half_n":72,
+  "returners_rated":72,
   "returners_clear":10,
-  "returners_clear_expected_by_chance":5.8,
+  "returners_clear_expected_by_chance":7.2,
   "returner_signal_sd":0.0,
   "best_returners":[
-    [
-      "R.Davis",
-      "BUF",
-      40,
-      0.44,
-      0.2
-    ],
     [
       "D.Banks",
       "NYG",
       20,
-      0.41,
-      0.28
+      0.34,
+      0.22
+    ],
+    [
+      "R.Davis",
+      "BUF",
+      52,
+      0.32,
+      0.14
     ],
     [
       "K.Nwangwu",
       "NYJ",
-      31,
-      0.39,
-      0.22
+      39,
+      0.27,
+      0.16
     ]
   ],
-  "kicker_split_half_r":0.26,
-  "kicker_split_half_n":40,
-  "kickers_rated":40,
+  "kicker_split_half_r":0.24,
+  "kicker_split_half_n":41,
+  "kickers_rated":41,
   "kickers_clear":0,
-  "kicker_signal_sd":0.035,
+  "kicker_signal_sd":0.018,
   "best_kickers":[
     [
       "R.Fitzgerald",
-      112,
-      -0.043,
-      0.051
+      142,
+      -0.014,
+      0.028
     ],
     [
       "J.Myers",
-      148,
-      -0.033,
-      0.049
+      168,
+      -0.013,
+      0.028
     ],
     [
-      "J.Karty",
-      45,
-      -0.024,
-      0.054
+      "C.Santos",
+      152,
+      -0.011,
+      0.028
     ]
   ],
   "worst_kickers":[
     [
-      "R.Patterson",
-      92,
-      0.017,
-      0.052
-    ],
-    [
-      "C.Ryland",
-      118,
-      0.025,
-      0.051
+      "E.Evans",
+      65,
+      0.007,
+      0.029
     ],
     [
       "Z.Gonzalez",
       43,
-      0.026,
-      0.054
+      0.01,
+      0.029
+    ],
+    [
+      "C.Ryland",
+      134,
+      0.012,
+      0.028
     ]
   ]
 }

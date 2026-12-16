@@ -4,8 +4,8 @@
 Dep. Variable:             yards_next   R-squared:                       0.287
 Model:                            OLS   Adj. R-squared:                  0.284
 Method:                 Least Squares   F-statistic:                     71.82
-Date:                Sat, 14 Nov 2026   Prob (F-statistic):           2.81e-40
-Time:                        22:11:53   Log-Likelihood:                -5342.4
+Date:                Wed, 16 Dec 2026   Prob (F-statistic):           2.81e-40
+Time:                        04:22:08   Log-Likelihood:                -5342.4
 No. Observations:                 760   AIC:                         1.069e+04
 Df Residuals:                     755   BIC:                         1.072e+04
 Df Model:                           4                                         
@@ -33,28 +33,28 @@ strong multicollinearity or other numerical problems.
 === APY % of cap ~ components (+targets), clustered by player
                             OLS Regression Results                            
 ==============================================================================
-Dep. Variable:                apy_pct   R-squared:                       0.702
-Model:                            OLS   Adj. R-squared:                  0.699
-Method:                 Least Squares   F-statistic:                     249.0
-Date:                Sat, 14 Nov 2026   Prob (F-statistic):           1.77e-79
-Time:                        22:11:53   Log-Likelihood:                -761.70
-No. Observations:                 371   AIC:                             1533.
-Df Residuals:                     366   BIC:                             1553.
+Dep. Variable:                apy_pct   R-squared:                       0.699
+Model:                            OLS   Adj. R-squared:                  0.695
+Method:                 Least Squares   F-statistic:                     246.9
+Date:                Wed, 16 Dec 2026   Prob (F-statistic):           2.39e-79
+Time:                        04:22:08   Log-Likelihood:                -767.80
+No. Observations:                 373   AIC:                             1546.
+Df Residuals:                     368   BIC:                             1565.
 Df Model:                           4                                         
 Covariance Type:              cluster                                         
 ==============================================================================
                  coef    std err          z      P>|z|      [0.025      0.975]
 ------------------------------------------------------------------------------
-const         -2.1372      0.271     -7.892      0.000      -2.668      -1.606
-air_yds        0.0083      0.001      8.245      0.000       0.006       0.010
-xyac_yds       0.0064      0.002      3.477      0.001       0.003       0.010
-yacoe_yds      0.0104      0.002      5.295      0.000       0.007       0.014
-targets        0.0128      0.010      1.271      0.204      -0.007       0.033
+const         -2.0974      0.273     -7.683      0.000      -2.632      -1.562
+air_yds        0.0083      0.001      8.285      0.000       0.006       0.010
+xyac_yds       0.0067      0.002      3.611      0.000       0.003       0.010
+yacoe_yds      0.0106      0.002      5.391      0.000       0.007       0.014
+targets        0.0113      0.010      1.116      0.264      -0.009       0.031
 ==============================================================================
-Omnibus:                       30.746   Durbin-Watson:                   1.286
-Prob(Omnibus):                  0.000   Jarque-Bera (JB):               36.898
-Skew:                           0.685   Prob(JB):                     9.72e-09
-Kurtosis:                       3.712   Cond. No.                     1.47e+03
+Omnibus:                       30.855   Durbin-Watson:                   1.272
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               36.760
+Skew:                           0.692   Prob(JB):                     1.04e-08
+Kurtosis:                       3.669   Cond. No.                     1.47e+03
 ==============================================================================
 
 Notes:

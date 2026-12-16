@@ -8,8 +8,8 @@
 **TL;DR**
 
 - The new kickoff brought returns back: 21% of kickoffs returned in 2023, 75% in 2025, and drives start 5.2 yards further up.
-- The average return lands 5.6 yards behind a touchback, but a returner cannot choose the touchback. Against a typical return from the same landing spot, returners cannot yet be told apart (split-half r = 0.11).
-- Kickers show a small repeatable spread (split-half r = 0.26, about 0.035 expected points per kick), and 0 of 40 is clear of average after shrinkage.
+- The average return lands 5.6 yards behind a touchback, but a returner cannot choose the touchback. Against a typical return from the same landing spot, returners cannot yet be told apart (split-half r = 0.10).
+- Kickers show a small repeatable spread (split-half r = 0.24, about 0.018 expected points per kick), and 0 of 41 is clear of average after shrinkage.
 
 <p align="center"><img src="kickoff_era.png" width="720" alt="Return rate and drive start by season, across the 2024 and 2025 rule changes."></p>
 <p align="center"><sub>Return rate and drive start by season, across the 2024 and 2025 rule changes.</sub></p>
@@ -21,9 +21,9 @@
 | Kickoffs returned, 2023 / 2025 | **21% / 75%** |
 | Average drive start, 2023 to 2025 | **own 25.3 to 30.5** |
 | Average return vs a touchback (2025 on) | **-5.6 yards** |
-| Returner value over expected, split-half r | **0.11 (58 returners)** |
-| Kicker EPA allowed, split-half r | **0.26 (40 kickers)** |
-| Kickers / returners clear of average | **0 of 40 / 10 of 58 (about 6 expected by chance)** |
+| Returner value over expected, split-half r | **0.10 (72 returners)** |
+| Kicker EPA allowed, split-half r | **0.24 (41 kickers)** |
+| Kickers / returners clear of average | **0 of 41 / 10 of 72 (about 7 expected by chance)** |
 
 ## Why it matters for a club
 
@@ -49,22 +49,22 @@ Return rate: 21% in 2023, 33% in 2024, 75% in 2025, 80% in 2026 so far.
 
 ### 2. Drives start about five yards further up.
 
-Average start: own 25.3 in 2023, 29.8 in 2024, 30.5 in 2025. Expected points at the first snap rose from 1.11 to 1.38.
+Average start: own 25.3 in 2023, 29.8 in 2024, 30.5 in 2025. Expected points at the first snap rose from 0.92 to 1.10.
 
 ### 3. Returns start behind the touchback, but that is the rule, not the returner.
 
-Since 2025 the average return starts 5.6 yards behind the touchback spot. A ball that lands in the landing zone has to be returned, so the returner cannot choose the 35. The fair baseline is a typical return from where the ball came down: worth +0.02 expected points from the end zone, +0.20 from the 1-5, +0.25 from the 6-10, +0.28 from the 11-15 and +0.58 from the 16-20 (touchback: +0.34).
+Since 2025 the average return starts 5.6 yards behind the touchback spot. A ball that lands in the landing zone has to be returned, so the returner cannot choose the 35. The fair baseline is a typical return from where the ball came down: worth -0.22 expected points from the end zone, -0.10 from the 1-5, -0.07 from the 6-10, +0.01 from the 11-15 and +0.20 from the 16-20 (touchback: +0.04).
 
 ### 4. Against that baseline the data cannot yet tell returners apart.
 
-3,166 returns in 2025-2026, with the 7 return touchdowns and 22 lost fumbles included. For returners with 20+ returns (58), value per return over expected has a split-half r of 0.11, and the estimated true spread between returners is 0.00 points per return. 10 of 58 have a 90% interval that excludes zero; about 6 would by chance. The top of the raw list (R.Davis (BUF, +0.44 ± 0.20 on 40 returns), D.Banks (NYG, +0.41 ± 0.28 on 20 returns), K.Nwangwu (NYJ, +0.39 ± 0.22 on 31 returns)) is a list of results, not of proven skill.
+3,752 returns in 2025-2026, with the 10 return touchdowns and 28 lost fumbles included. For returners with 20+ returns (72), value per return over expected has a split-half r of 0.10, and the estimated true spread between returners is 0.00 points per return. 10 of 72 have a 90% interval that excludes zero; about 7 would by chance. The top of the raw list (D.Banks (NYG, +0.34 ± 0.22 on 20 returns), R.Davis (BUF, +0.32 ± 0.14 on 52 returns), K.Nwangwu (NYJ, +0.27 ± 0.16 on 39 returns)) is a list of results, not of proven skill.
 
 <p align="center"><img src="returners.png" width="720" alt="Returners since 2025: expected points per return above a typical return from the same landing spot, with 90% intervals."></p>
 <p align="center"><sub>Returners since 2025: expected points per return above a typical return from the same landing spot, with 90% intervals.</sub></p>
 
 ### 5. Kickers show a small, real spread, and no one is clear of average yet.
 
-Expected points allowed per kickoff, all outcomes, onside kicks and squibs removed (68 dropped): split-half r = 0.26 across 40 kickers, and the estimated true spread is 0.035 points per kick, about 3.0 points over an 85-kick season for a kicker one standard deviation better. After shrinking toward average, the best estimates are R.Fitzgerald (-0.043 ± 0.051, 112 kicks), J.Myers (-0.033 ± 0.049, 148 kicks), J.Karty (-0.024 ± 0.054, 45 kicks); 0 of 40 intervals exclude zero.
+Expected points allowed per kickoff, all outcomes, onside kicks and squibs removed (85 dropped): split-half r = 0.24 across 41 kickers, and the estimated true spread is 0.018 points per kick, about 1.5 points over an 85-kick season for a kicker one standard deviation better. After shrinking toward average, the best estimates are R.Fitzgerald (-0.014 ± 0.028, 142 kicks), J.Myers (-0.013 ± 0.028, 168 kicks), C.Santos (-0.011 ± 0.028, 152 kicks); 0 of 41 intervals exclude zero.
 
 ## Method
 
@@ -81,8 +81,8 @@ Expected points allowed per kickoff, all outcomes, onside kicks and squibs remov
 
 ## Validation
 
-- Stability before value: split-half r = 0.11 for returners and 0.26 for kickers, so neither board is published as a ranking.
-- Return touchdowns (7) and lost fumbles (22) are in the player sample; 68 onside kicks, squibs and kicking-team recoveries are out.
+- Stability before value: split-half r = 0.10 for returners and 0.24 for kickers, so neither board is published as a ranking.
+- Return touchdowns (10) and lost fumbles (28) are in the player sample; 85 onside kicks, squibs and kicking-team recoveries are out.
 - The rule-year touchback spot is set for every season, and the code stops if a season has none.
 
 ## Limitations

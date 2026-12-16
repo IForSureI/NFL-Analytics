@@ -7,9 +7,9 @@
 
 **TL;DR**
 
-- Distance decides a sack's worth: 3rd-and-1-2 takes 2.46 expected points, 3rd-and-11+ only 1.53. At the same distance a third-down sack costs more than a second-down sack except at 11+ yards (-0.04, interval -0.15 to +0.07).
+- Distance decides a sack's worth: 3rd-and-1-2 takes 2.03 expected points, 3rd-and-11+ only 1.18. At the same distance a third-down sack costs more than a second-down sack except at 11+ yards (-0.17, interval -0.26 to -0.07).
 - 82% of 2nd-down sacks leave 3rd-and-11 or longer, and the series survives only 21% of the time.
-- EPA per sack does not repeat for a rusher (year-to-year r = 0.01, 95% interval -0.09 to 0.11), so the player board is a record of the season, not a skill rating.
+- EPA per sack does not repeat for a rusher (year-to-year r = 0.01, 95% interval -0.10 to 0.12), so the player board is a record of the season, not a skill rating.
 
 <p align="center"><img src="epa_per_sack.png" width="720" alt="Expected points taken away per sack, by down and distance, with 95% intervals."></p>
 <p align="center"><sub>Expected points taken away per sack, by down and distance, with 95% intervals.</sub></p>
@@ -18,12 +18,12 @@
 
 | Measure | Value |
 |---|---|
-| Average 3rd-down sack / 2nd-down sack, EPA taken | **1.99 / 1.70** |
-| 3rd minus 2nd down at 7-10 yards | **+0.29 (+0.21 to +0.36)** |
-| 3rd minus 2nd down at 11+ yards | **-0.04 (-0.15 to +0.07)** |
+| Average 3rd-down sack / 2nd-down sack, EPA taken | **1.58 / 1.42** |
+| 3rd minus 2nd down at 7-10 yards | **+0.14 (+0.08 to +0.20)** |
+| 3rd minus 2nd down at 11+ yards | **-0.17 (-0.26 to -0.07)** |
 | 2nd-down sacks that leave 3rd-and-11+ | **82%** |
 | Series still converted after a 2nd-down sack | **21%** |
-| EPA per sack, year-to-year r (rushers) | **0.01 (-0.09 to 0.11)** |
+| EPA per sack, year-to-year r (rushers) | **0.01 (-0.10 to 0.12)** |
 | 3rd-and-1-2 conversion rate (2022-2025) | **63.9%** |
 
 ## Why it matters for a club
@@ -50,7 +50,7 @@ nflverse play-by-play, regular seasons 2016 to now.
 
 ### 2. Distance decides a sack's worth, and at the same distance third down usually costs more.
 
-Expected points taken per sack (12,558 sacks): 3rd-and-1-2 2.46, 3rd-and-3-6 2.18, 3rd-and-7-10 1.98, 3rd-and-11+ 1.53; 2nd-and-1-2 1.79, 2nd-and-3-6 1.83, 2nd-and-7-10 1.7, 2nd-and-11+ 1.57. Third down minus second down at the same distance: +0.67 at 1-2 yards (95% interval +0.43 to +0.93), +0.36 at 3-6 (+0.25 to +0.46), +0.29 at 7-10 (+0.21 to +0.36), -0.04 at 11+ (-0.15 to +0.07). The average third-down sack takes 1.99 points and the average second-down sack 1.70. The one place a second-down sack matches a third-down sack is third-and-long, where the offense was unlikely to convert anyway.
+Expected points taken per sack (12,558 sacks): 3rd-and-1-2 2.03, 3rd-and-3-6 1.75, 3rd-and-7-10 1.54, 3rd-and-11+ 1.18; 2nd-and-1-2 1.53, 2nd-and-3-6 1.52, 2nd-and-7-10 1.4, 2nd-and-11+ 1.35. Third down minus second down at the same distance: +0.50 at 1-2 yards (95% interval +0.29 to +0.72), +0.23 at 3-6 (+0.15 to +0.32), +0.14 at 7-10 (+0.08 to +0.20), -0.17 at 11+ (-0.26 to -0.07). The average third-down sack takes 1.58 points and the average second-down sack 1.42. Third-and-long is the one place the order flips: there a second-down sack takes 0.17 more than a third-down sack, because the offense was unlikely to convert the third down anyway.
 
 ### 3. Why a 2nd-down sack still hurts: it usually ends the series.
 
@@ -58,11 +58,11 @@ Expected points taken per sack (12,558 sacks): 3rd-and-1-2 2.46, 3rd-and-3-6 2.1
 
 ### 4. EPA per sack is not a repeatable trait of the rusher.
 
-For rushers with 5+ sacks in back-to-back seasons (387 pairs), EPA per sack repeats at r = 0.01 (95% interval -0.09 to 0.11); odd weeks against even weeks inside a season, r = 0.12. Sack counts repeat at r = 0.33 for the same players. So the board below records what happened in 2025; it does not rate a rusher's skill at picking his spots, and it should not move a contract number.
+For rushers with 5+ sacks in back-to-back seasons (387 pairs), EPA per sack repeats at r = 0.01 (95% interval -0.10 to 0.12); odd weeks against even weeks inside a season, r = 0.11. Sack counts repeat at r = 0.33 for the same players. So the board below records what happened in 2025; it does not rate a rusher's skill at picking his spots, and it should not move a contract number.
 
 ### 5. 2025 sacks by value (descriptive).
 
-Top five by expected points taken: M.Garrett (23 sacks, 35.8 EPA), W.Anderson (12 sacks, 31.9 EPA), J.Sweat (12 sacks, 30.7 EPA), A.Hutchinson (14.5 sacks, 30.1 EPA), D.Hunter (15 sacks, 29.7 EPA). Largest gaps between sack rank and value rank: T.Watt (#35 in sacks, #15 in value), D.Turner (#25 in sacks, #12 in value), A.Van Ginkel (#35 in sacks, #23 in value).
+Top five by expected points taken: M.Garrett (23 sacks, 29.8 EPA), W.Anderson (12 sacks, 25.2 EPA), B.Burns (16.5 sacks, 25.0 EPA), J.Sweat (12 sacks, 23.8 EPA), A.Hutchinson (14.5 sacks, 23.2 EPA). Largest gaps between sack rank and value rank: T.Watt (#35 in sacks, #14 in value), D.Turner (#25 in sacks, #15 in value), N.Herbig (#29 in sacks, #20 in value).
 
 <p align="center"><img src="pass_rusher_board.png" width="720" alt="Expected points taken by each rusher's sacks, last full season."></p>
 <p align="center"><sub>Expected points taken by each rusher's sacks, last full season.</sub></p>
@@ -81,7 +81,7 @@ Top five by expected points taken: M.Garrett (23 sacks, 35.8 EPA), W.Anderson (1
 ## Validation
 
 - Checked against Brett Kollmann's third-down conversion table (PFF data): 63.9/45.9/32.1/15.9% here vs his 62.8/46.8/34.4/16.3.
-- Stability before value: EPA per sack year to year r = 0.01 (387 pairs), odd vs even weeks r = 0.12 (381 rusher-seasons).
+- Stability before value: EPA per sack year to year r = 0.01 (387 pairs), odd vs even weeks r = 0.11 (381 rusher-seasons).
 - Down-and-distance intervals resample games, so sacks in the same game are not treated as independent.
 
 ## Limitations

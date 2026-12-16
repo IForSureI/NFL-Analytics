@@ -44,7 +44,7 @@ Coaches call explosive plays the thing that decides games, and analysts often ca
 
 ## Data
 
-nflverse play-by-play, regular seasons 2018-2025 (263,857 runs and dropbacks, 24,362 of them explosive, 2,127 games, 256 team-seasons; nflfastR EPA), plus 2026 through Week 13 for the current-season table only (pulled 2026-12-08), via [nflverse](https://github.com/nflverse/nflverse-data). An explosive play is a designed run of 10+ yards or a dropback (pass, sack or scramble) of 20+ yards.
+nflverse play-by-play, regular seasons 2018-2025 (263,857 runs and dropbacks, 24,362 of them explosive, 2,127 games, 256 team-seasons; nflfastR EPA), plus 2026 through Week 14 for the current-season table only (pulled 2026-12-16), via [nflverse](https://github.com/nflverse/nflverse-data). An explosive play is a designed run of 10+ yards or a dropback (pass, sack or scramble) of 20+ yards.
 
 ## Results
 
@@ -95,9 +95,9 @@ Fit on season pairs inside 2018-2022 and tested on outcomes in 2023-2025 (96 tea
 <p align="center"><img src="out_of_sample.png" width="720" alt="Change in out-of-sample R² from adding explosive rate to EPA per play, next season and rest of season."></p>
 <p align="center"><sub>Change in out-of-sample R² from adding explosive rate to EPA per play, next season and rest of season.</sub></p>
 
-### 7. 2026 through Week 13: the explosive-rate leaders are DET, SF, BUF, and 55% of a typical offense's gap from average is signal so far.
+### 7. 2026 through Week 14: the explosive-rate leaders are DET, SF, BUF, and 57% of a typical offense's gap from average is signal so far.
 
-The league rate is 8.78% of plays. The top three offenses by regressed explosive rate: DET 11.6% (regressed 10.4%); SF 11.4% (regressed 10.2%); BUF 11.2% (regressed 10.1%). For the median team, 55% of its distance from average in offense explosive rate is signal so far (63% for EPA per play on the other plays), and 38% on defense. `teams_2026.csv` has every team, raw and regressed.
+The league rate is 8.73% of plays. The top three offenses by regressed explosive rate: DET 11.5% (regressed 10.3%); SF 11.3% (regressed 10.2%); BUF 10.9% (regressed 10.0%). For the median team, 57% of its distance from average in offense explosive rate is signal so far (64% for EPA per play on the other plays), and 40% on defense. `teams_2026.csv` has every team, raw and regressed.
 
 <p align="center"><img src="offenses_2026.png" width="720" alt="2026 offenses: explosive-play rate against EPA per play on the other plays."></p>
 <p align="center"><sub>2026 offenses: explosive-play rate against EPA per play on the other plays.</sub></p>

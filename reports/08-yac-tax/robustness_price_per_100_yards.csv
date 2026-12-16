@@ -1,7 +1,7 @@
 sample,contracts,air_yds_musd_per_100,xyac_yds_musd_per_100,yacoe_yds_musd_per_100
-all,371,2.49,1.94,3.12
+all,373,2.5,2.03,3.19
 WR only,280,2.92,1.76,3.04
-TE only,91,1.44,0.74,2.8
-deals >= 1% of cap,302,2.3,1.65,2.9
-multi-year deals,192,2.07,0.81,2.32
-signed 2023-2026,186,3.16,2.36,3.01
+TE only,93,1.49,1.16,3.35
+deals >= 1% of cap,303,2.31,1.74,2.92
+multi-year deals,193,2.09,0.93,2.34
+signed 2023-2026,188,3.19,2.51,3.15
