@@ -370,7 +370,9 @@ def build() -> dict:
     for row in c_press:
         T[row["team"]]["vs_fit"] = r3(row["y"] - np.polyval(fit, row["x"]))
     c_drp = [{"team": t, "x": v["def_run"], "y": v["def_pass"]} for t, v in T.items()]
-    best_run = sorted(T, key=lambda t: T[t]["def_run"])[:3]
+    rd = data.scrimmage(p)
+    rd = rd[(rd.two_point_attempt != 1) & (rd.play_type == "run") & (rd.qb_scramble != 1)]
+    best_run = rd.groupby("defteam").epa.mean().nsmallest(3).index  # exact values: teams can tie at three decimals
     check("best run defense", ",".join(best_run), ",".join(f["defense_run_pass"]["best_run_d"]))
 
     # 5: receiver roles (WOPR, top 40 with 40+ targets)
