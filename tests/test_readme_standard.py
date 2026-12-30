@@ -36,3 +36,11 @@ def test_figures_referenced_exist():
         figs = [m["hero"][0]] + [f for v in m["figs"].values() for f, _ in v]
         for f in figs:
             assert (ROOT / "reports" / slug / f).exists(), f"{slug}: {f} not found"
+
+
+def test_pass_rush_sentence_shares_the_lead_on_a_tie():
+    row = lambda name, n: {"name": name, "team": "AAA", "events": n}  # noqa: E731
+    say = build_readmes._rush_leaders
+    assert say([row("A", 35), row("B", 35), row("C", 29)]) == "A (AAA) and B (AAA) lead with a sack or QB hit on 35 plays each."
+    assert say([row("A", 34), row("B", 33), row("C", 28)]).endswith("on 34 plays, ahead of B (AAA) with 33.")
+    assert say([row("A", 34), row("B", 33), row("C", 33)]).endswith("ahead of B (AAA) and C (AAA) with 33 each.")

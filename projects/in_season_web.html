@@ -557,7 +557,7 @@ document.getElementById("tldr").innerHTML = [
   `${tt[0].team} has the best net EPA per play (${sg(tt[0].net, 3)}), then ${tt[1].team} (${sg(tt[1].net, 3)}) and ${tt[2].team} (${sg(tt[2].net, 3)}); defenses that hit the QB more allow less per dropback (r = ${sg(F.defense_pressure.corr_press_epa, 2)}).`,
   `${rb.rusher_player_name} (${rb.team}) leads backs at ${pc(rb.success)} success (RB average ${pc(F.rb_success.rb_average_success)}), and ${kk.kicker_player_name} (${kk.team}, ${kk.made}-${kk.att}) is ${PTS(kk.fgoe_pts)} field-goal points over expected.`
 ].map(t => `<li>${t}</li>`).join("");
-const yc = F.yac_over_expected.top5[0], rush = F.pass_rush_leaders.top5[0];
+const yc = F.yac_over_expected.top5[0], rush = F.pass_rush_leaders.top5.filter((r, i, all) => r.events === all[0].events);
 document.getElementById("keynums").innerHTML = [
   ["Plays, regular season weeks " + F.weeks[0] + "-" + F.weeks[1], F.plays.toLocaleString()],
   ["Best EPA per dropback (150+ dropbacks)", `${qa[0].name} ${sg(qa[0].epa, 3)}`],
@@ -565,7 +565,7 @@ document.getElementById("keynums").innerHTML = [
   ["Early-down pass rate over expected, high / low", `${passHappy[0][0]} ${PTS(100 * passHappy[0][1])} / ${runHeavy[runHeavy.length - 1][0]} ${PTS(100 * runHeavy[runHeavy.length - 1][1])}`],
   ["Pressure rate vs EPA per dropback allowed", `r = ${sg(F.defense_pressure.corr_press_epa, 2)}`],
   ["Best YAC over expected per catch (25+ catches)", `${yc.receiver_player_name} ${sg(yc.yacoe, 2)}`],
-  ["Most plays with a sack or QB hit", `${rush.name} ${rush.events}`]
+  ["Most plays with a sack or QB hit", `${rush.map(r => r.name).join(", ")} ${rush[0].events}`]
 ].map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("");
 document.getElementById("built").textContent = `Numbers as of the ${M.built} build. Rebuilt with every weekly refresh.`;
 if (matchMedia("(hover: none)").matches) document.getElementById("hint").textContent = "Tap any player or team for the breakdown. Tap again to close.";
