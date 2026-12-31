@@ -94,3 +94,13 @@ def test_readme_matches_findings():
     for png in FIGS:
         assert f"{png}.png" in text and (R / f"{png}.png").exists()
     assert pd.read_csv(R / "class_table.csv").Name.iloc[0] == ME
+
+
+def test_games_he_sat_out_count_for_the_team_only():
+    f = json.loads((R / "findings.json").read_text())
+    g = pd.read_csv(DATA / "gamelogs.csv")
+    g = g[(g.player == ME) & (g.season == SEASON)]
+    out = g[g.Att.astype(str) == "Did not play"]
+    assert len(f["sat_out"]) == len(out) and len(f["games"]) == f["line"]["G"] == len(g) - len(out)
+    t = f["team"]
+    assert t["wins"] + t["losses"] == len(g) and t["wins_with"] + t["losses_with"] == f["line"]["G"]
