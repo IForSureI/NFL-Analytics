@@ -2,7 +2,8 @@
 
 Question: which weekly numbers a staff looks at on Monday actually carry over to the next month, and who leads
 in the ones that do? The database holds the raw weekly rows so any of them can be queried; the page ranks
-the 2026 teams on four views and tests each view's repeatability on 2022-25 first.
+the 2026 teams on four views and tests each view's repeatability on 2022-25 first. Playoff odds (projects/playoff_odds.py)
+play out the rest of the season from the same rows.
 
 Charts (all from nflverse play-by-play, regular season, completed weeks only):
   1. explosive_plays.png     Explosive-play rate on offense vs explosive plays allowed on defense
@@ -10,10 +11,14 @@ Charts (all from nflverse play-by-play, regular season, completed weeks only):
   3. third_down_oe.png       Third-down conversions over expected per attempt, offense (ranked bar)
   4. recent_form.png         Net EPA per play: season to date vs the last four weeks
   5. what_repeats.png        Split-half repeatability of each weekly stat, team-seasons 2022-25
+  6. playoff_odds.png        Playoff, division, bye and Super Bowl odds, every team
+  7. odds_check.png          Playoff odds against what happened, every week of 2022-25
 
 Tables written (reports/2026-weekly-database/):
   team_week.csv    one row per team per game, regular seasons 2022 to the current week
   player_week.csv  one row per player per game, current season: passing, rushing and receiving
+  playoff_odds.csv one row per team per completed week (playoff rounds included), current season
+  playoff_odds_backtest.csv  one row per team per week, 2022-25: the odds I would have had, and what happened
 
 Data: nflverse play-by-play (CC-BY 4.0) and nflverse schedules.
 
@@ -38,6 +43,7 @@ import statsmodels.api as sm  # noqa: E402
 
 from nflan import data  # noqa: E402
 from projects import in_season_snippets as S  # noqa: E402
+from projects import playoff_odds as O  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "reports" / "2026-weekly-database"
@@ -363,6 +369,70 @@ def chart_repeat(sh):
     S.save(fig, "what_repeats.png")
 
 
+def odds_text(p):
+    """Odds in words a simulation can support: never 0% or 100%."""
+    return "<1%" if p < 0.01 else ">99%" if p > 0.99 else f"{100 * p:.0f}%"
+
+
+def odds_state(week, last):
+    return f"through Week {week}" if week <= last else "after the " + ["wild card round", "divisional round", "conference championships", "Super Bowl"][week - last - 1]
+
+
+def chart_odds(o, f, tc):
+    """Both conferences, every team: a bar for the live question (making the playoffs; the Super Bowl once the field is
+    set) and the other odds as text."""
+    set_ = f["week"] >= f["last_week"]
+    col, name = ("super_bowl", "win the Super Bowl") if set_ else ("playoff", "make the playoffs")
+    now = o[o.week == f["week"]]
+    fig = plt.figure(figsize=(12, 9.2), dpi=200, facecolor=S.PAPER)
+    S.canvas_style()
+    heads = [("division_title", "Division"), ("bye", "Bye"), ("super_bowl", "Super Bowl")]
+    for k, c in enumerate(["AFC", "NFC"]):
+        d = now[now.conference == c].sort_values([col, "super_bowl", "expected_wins"], ascending=False).reset_index(drop=True)
+        ax = fig.add_axes([0.14 + 0.45 * k, 0.09, 0.155, 0.685])
+        ax.set_facecolor(S.PAPER)
+        y = np.arange(len(d))[::-1]
+        for yi, r in zip(y, d.itertuples()):
+            v = getattr(r, col)
+            ax.barh(yi, 1, color=S.GRID, height=0.62, zorder=1)
+            ax.barh(yi, v, color=tc.loc[r.team, "team_color"], edgecolor=tc.loc[r.team, "team_color2"], lw=1.2 if v > 0.005 else 0, height=0.62, zorder=2)
+            rec = f"{r.wins}-{r.losses}" + (f"-{r.ties}" if r.ties else "")
+            ax.text(-0.36, yi, r.team, ha="right", va="center", fontsize=10.5, fontweight="bold")
+            ax.text(-0.05, yi, rec, ha="right", va="center", fontsize=9.5, color=S.MUTED)
+            ax.text(1.29, yi, odds_text(v), ha="right", va="center", fontsize=10, fontweight="bold")
+            for j, (h, _) in enumerate(x for x in heads if x[0] != col):
+                ax.text(1.62 + 0.33 * j, yi, odds_text(getattr(r, h)), ha="right", va="center", fontsize=9.5)
+        for j, (_, lab) in enumerate(x for x in heads if x[0] != col):
+            ax.text(1.62 + 0.33 * j, len(d) - 0.25, lab.replace(" ", "\n"), ha="right", va="bottom", fontsize=8.8, color=S.MUTED, linespacing=1.0)
+        ax.text(0, len(d) - 0.25, name[0].upper() + name[1:], ha="left", va="bottom", fontsize=8.8, color=S.MUTED)
+        ax.text(-0.52, len(d) + 0.55, c, ha="left", va="bottom", fontsize=13, fontweight="bold", family=S.DISPLAY)
+        ax.set_xlim(0, 1)
+        ax.set_ylim(-0.6, len(d) - 0.4)
+        ax.axis("off")
+    S.header_footer(fig, "Playoff Odds", f"{SEASON} season, {odds_state(f['week'], f['last_week'])}. {f['sims']:,} simulated finishes from my EPA ratings and the NFL's tiebreakers")
+    S.save(fig, "playoff_odds.png")
+
+
+def chart_odds_check(chk):
+    cal = pd.DataFrame(chk["calibration"])
+    fig, ax = S.canvas()
+    ax.set_position([0.10, 0.135, 0.84, 0.665])
+    ax.plot([0, 1], [0, 1], color=S.ACCENT, ls=(0, (2, 3)), lw=1.2, zorder=2)
+    ax.scatter(cal.forecast, cal.happened, s=60 + 1.1 * cal.n, color=S.LOT, edgecolor=S.PLATE, lw=1.2, zorder=4)
+    for r in cal.itertuples():
+        ax.annotate(f"{r.n}", (r.forecast, r.happened), xytext=(0, -9 - np.sqrt(60 + 1.1 * r.n) / 2), textcoords="offset points", ha="center", va="center", fontsize=9, color=S.MUTED)
+    for a in (ax.xaxis, ax.yaxis):
+        a.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=0))
+    ax.set_xlim(-0.06, 1.06)
+    ax.set_ylim(-0.1, 1.08)
+    S.corner(ax, "Happened more often than I said", "tl")
+    S.corner(ax, "Happened less often", "br")
+    ax.set_xlabel("Playoff odds I would have given", fontsize=12, fontweight="bold")
+    ax.set_ylabel("Share that made the playoffs", fontsize=12, fontweight="bold")
+    S.header_footer(fig, "Do the Odds Hold Up?", f"Regular seasons {chk['seasons'][0]}-{chk['seasons'][1]}, after Weeks {chk['weeks'][0]}-{chk['weeks'][1]}, grouped by tenths. Numbers = team-weeks; dashed line = perfect")
+    S.save(fig, "odds_check.png")
+
+
 # ---------------------------------------------------------------- build
 
 def load(refresh: bool = False):
@@ -395,6 +465,9 @@ def main(refresh: bool = False):
     last = season_view(tw, last_weeks)
     sh = split_half(tw_past, rng)
     ft = form_test(tw_past, rng)
+    odds, bt, od = O.build(tw_past, tw, O.schedule(), O.league())      # the schedule was re-downloaded by completed_weeks
+    odds.round(4).to_csv(OUT / "playoff_odds.csv", index=False)
+    bt.round(4).to_csv(OUT / "playoff_odds_backtest.csv", index=False)
     lg_rz = float(tw.rz_td.sum() / tw.rz_trips.sum())
     tc = S.team_colors()
     with _plates():
@@ -403,6 +476,8 @@ def main(refresh: bool = False):
         chart_third(v, weeks, tc)
         chart_form(v, last, weeks, tc)
         chart_repeat(sh)
+        chart_odds(odds, od, tc)
+        chart_odds_check(od["check"])
 
     form = pd.DataFrame({"season": v.net_epa, "last4": last.net_epa})
     form["change"] = form.last4 - form.season
@@ -415,7 +490,7 @@ def main(refresh: bool = False):
     coef = model.params
     f = {"season": SEASON, "weeks": [int(min(weeks)), int(max(weeks))], "last_weeks": [int(min(last_weeks)), int(max(last_weeks))],
          "built": date.today().isoformat(), "plays": int(tw.plays.sum()),
-         "rows": {"team_week": int(len(tw_past) + len(tw)), "team_week_current": int(len(tw)), "player_week": int(len(pw)),
+         "rows": {"team_week": int(len(tw_past) + len(tw)), "team_week_current": int(len(tw)), "player_week": int(len(pw)), "playoff_odds": int(len(odds)), "playoff_odds_backtest": int(len(bt)),
                   "seasons": [PAST[0], SEASON]},
          "explosive": {"cutoffs": [EXPLOSIVE_PASS, EXPLOSIVE_RUN], "league_off": round(float(tw.explosive.sum() / tw.plays.sum()), 4),
                        "top5_off": _recs(v.sort_values("off_explosive", ascending=False), ["off_explosive"]),
@@ -435,6 +510,7 @@ def main(refresh: bool = False):
                   "corr_season_last4": round(float(np.corrcoef(form.season, form.last4)[0, 1]), 3)},
          "form_test": ft,
          "repeatability": sh,
+         "playoff_odds": od,
          "explosive_players": pl.head(5)[["player", "team", "explosive", "explosive_catches", "explosive_runs"]].to_dict("records")}
     (OUT / "findings.json").write_text(json.dumps(f, indent=1, default=float))
     print(json.dumps(f, indent=1, default=float)[:4000])

@@ -14,3 +14,6 @@ touchdown rate, third downs over expected and turnover margin.
 ```bash
 python scripts/run_sql.py sql/05_weekly_form.sql
 ```
+
+`06_playoff_odds.sql` reads the weekly database's `playoff_odds.csv`: every team's current playoff, division, bye and
+Super Bowl odds, with the change in playoff odds from a week earlier.
