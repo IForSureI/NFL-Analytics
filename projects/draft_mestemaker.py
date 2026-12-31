@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "reports" / "draft-2027-drew-mestemaker"
 DATA = OUT / "data"
 SRC = "Data: cfbstats.com, nflverse draft picks. Chart: Dylan Fanelli"
-ME, SEASON, THROUGH, PULLED = "Drew Mestemaker", 2026, "Dec. 6, 2026", "Dec. 8, 2026"
+ME, SEASON, THROUGH, PULLED = "Drew Mestemaker", 2026, "Dec. 29, 2026", "Dec. 30, 2026"
 CLASS = [ME, "Darian Mensah", "CJ Carr", "Julian Sayin", "Arch Manning", "Sam Leavitt", "LaNorris Sellers"]
 TRAIL = ["Losing By 1-7 Pts", "Losing By 8-14 Pts", "Losing By 15+ Pts"]
 RZ = "Opp 20 To 1 Yd Ln (RZ)"
@@ -148,7 +148,9 @@ def analyze():
     f["ranks_2025"] = {m: rank(c25, m) for m in ["YPG", "YPA", "Rating", "x25", "INTp", "r3"]}
 
     # rushing and game log
-    g = G[(G.player == ME) & (G.season == SEASON)].reset_index(drop=True)
+    sched = G[(G.player == ME) & (G.season == SEASON)].reset_index(drop=True)
+    g = sched[sched.Att.notna()].reset_index(drop=True)          # a game he sat out counts for the team, not for him
+    f["sat_out"] = [dict(date=r.Date, opponent=r.Opponent, result=r.Result) for r in sched[sched.Att.isna()].itertuples()]
     f["rush"] = dict(att=int(g.RushAtt.sum()), yards=int(g.RushYards.sum()), td=int(g.RushTD.sum()))
     f["games_300"] = int((g.Yards >= 300).sum())
     f["games"] = [dict(date=r.Date, opponent=r.Opponent, result=r.Result, comp=int(r.Comp), att=int(r.Att), yards=int(r.Yards), td=int(r.TD),
@@ -162,7 +164,9 @@ def analyze():
     f["first2"] = dict(rating=float(ncaa_rating(first2.Comp.sum(), first2.Att.sum(), first2.Yards.sum(), first2.TD.sum(), first2.Int.sum())),
                        int=int(first2.Int.sum()), att=int(first2.Att.sum()))
     res = g.Result.str.extract(r"([WL]) (\d+)-(\d+)")
-    f["team"] = dict(wins=int((res[0] == "W").sum()), losses=int((res[0] == "L").sum()), ppg=float(res[1].astype(int).mean()))
+    team = sched.Result.str[0]
+    f["team"] = dict(wins=int((team == "W").sum()), losses=int((team == "L").sum()), wins_with=int((res[0] == "W").sum()),
+                     losses_with=int((res[0] == "L").sum()), ppg=float(res[1].astype(int).mean()))
     ore = g[g.Opponent.str.contains("Oregon")].iloc[0]
     f["oregon"] = dict(yards=int(ore.Yards), td=int(ore.TD), int=int(ore.Int), rush=int(ore.RushYards), rush_td=int(ore.RushTD), result=ore.Result)
     sp = SP[(SP.player == ME) & (SP.season == SEASON)].set_index("Split")
@@ -473,7 +477,7 @@ def figures(f, D, G, fr, mv, cls, mvf):
              OUT / "g5_to_p4.png", SRC)
 
     # 5 game log
-    g = G[(G.player == ME) & (G.season.isin([2025, 2026]))].copy()
+    g = G[(G.player == ME) & (G.season.isin([2025, 2026])) & G.Att.notna()].copy()
     g = g.assign(d=pd.to_datetime(g.Date, format="%m/%d/%y")).sort_values("d").reset_index(drop=True)
     fig, ax = plt.subplots(figsize=(9, 5))
     x = np.arange(len(g))
@@ -560,6 +564,10 @@ def readme(f):
     later_txt = "; ".join(f"{opp_name(x['opponent'])} on {game_day(x['date'])}, {x['comp']}-of-{x['att']}, {x['yards']} yards, "
                           f"{x['td']} TD, {x['int']} INT" for x in later)
     say_played, say_team, say_last = sayin_games()
+    tm, out = f["team"], f["sat_out"]
+    sat_txt = " and ".join(f"{opp_name(x['opponent'])} on {game_day(x['date'])} (a {x['result'].split()[1]} {'win' if x['result'].startswith('W') else 'loss'})" for x in out)
+    record = f"is {tm['wins']}-{tm['losses']} this year, {tm['wins_with']}-{tm['losses_with']} with him playing," if out else f"is {tm['wins']}-{tm['losses']} with him,"
+    td_txt = "he leads the country in touchdown passes" if r["TD"][0] == 1 else f"he is #{r['TD'][0]} in the country in touchdown passes"
     near = "close to" if abs(sg["rating"]["me"] - sg["rating"]["median"]) <= 5 else ("below" if sg["rating"]["me"] < sg["rating"]["median"] else "above")
     others = [c for c in o["cls"] if c["name"] not in (ME, "Darian Mensah", "Julian Sayin")]
     ahead_of_him = [c for c in others if c["over"] > me_o["over"]]
@@ -605,7 +613,7 @@ def readme(f):
 
 - **Grade: first-round candidate. The numbers alone do not make him QB1.** Through {L['G']} games he has {L['Yards']:,} yards ({rk('Yards')} FBS passers), {L['TD']} touchdown passes ({rk('TD')}) and a {L['Rating']:.1f} rating, {near} what the {N} first-round quarterbacks since 2021 had through the same {sg['games']} games (median {sg['rating']['median']:.1f}; he is ahead of {sg['rating']['beats']} of {N} on rating and {sg['ypg']['beats']} of {N} on yards per game).
 - **Against schedule he is #{o['class_rank']} of {o['class_n']} in this class.** His rating against FBS opponents is {me_o['over']:+.1f} above what those defenses allowed in their other games. Darian Mensah is {opp['Darian Mensah']['over']:+.1f} and Julian Sayin {opp['Julian Sayin']['over']:+.1f}; the first-round median is {o['fr_median']:+.1f}, and he is ahead of {o['fr_beats']} of {N}. His opponents have been the easiest pass defenses any of the seven has faced.
-- **Similar college lines have gone anywhere from pick 1 to undrafted.** Of the {his_band['n']} quarterbacks since 2020 whose last college season had a rating of {his_band['band']}, {his_band['round1']} went in round 1. The case for QB1 is outside the box score: 17 of 25 NFL scouts and executives named him the first quarterback off the board (ESPN, Oct. 31), he leads the country in touchdown passes, and he will be 21 on draft day.
+- **Similar college lines have gone anywhere from pick 1 to undrafted.** Of the {his_band['n']} quarterbacks since 2020 whose last college season had a rating of {his_band['band']}, {his_band['round1']} went in round 1. The case for QB1 is outside the box score: 17 of 25 NFL scouts and executives named him the first quarterback off the board (ESPN, Oct. 31), {td_txt}, and he will be 21 on draft day.
 
 {img('opponent_adjusted.png', 'Passer rating against FBS opponents minus the rating those opponents allowed in their other games: first-round quarterbacks in their final college season, the 2027 class, and Mestemaker.')}
 
@@ -637,11 +645,11 @@ def readme(f):
 
 The league is leaning that way. ESPN's midseason poll of 25 scouts and executives gave him 17 votes as the first quarterback taken, the most in the poll's three years; he had none in August. Dane Brugler's November board has him as the top quarterback and No. 2 overall. I started this page expecting the production data to agree. It agrees that he belongs in the first-round conversation. It does not show that he is better than Mensah or Sayin, and this page says so.
 
-The background is part of the evaluation. He did not start a varsity game at quarterback at Vandegrift High in Austin, walked on at North Texas in 2024, led FBS in passing yards as a redshirt freshman in 2025, and followed Eric Morris to Oklahoma State, which went 1-11 last year and is {f['team']['wins']}-{f['team']['losses']} with him, scoring {f['team']['ppg']:.1f} points a game.
+The background is part of the evaluation. He did not start a varsity game at quarterback at Vandegrift High in Austin, walked on at North Texas in 2024, led FBS in passing yards as a redshirt freshman in 2025, and followed Eric Morris to Oklahoma State, which went 1-11 last year and {record} scoring {f['team']['ppg']:.1f} points a game in his starts.
 
 ## Data
 
-- **Season tables:** the top 100 FBS passers by yards per game in each season, 2020-2026 ({f['n_seasons']} quarterback seasons), from [cfbstats.com](https://cfbstats.com). The 2026 season was pulled on {PULLED} and runs through {THROUGH}: {nw} games for Oklahoma State, through the {last_opp} game on {last_day}. {f"Julian Sayin has not played since {say_last}; at {say_played} of Ohio State's {say_team} games he is under the 75% of team games cfbstats requires for its national list, so his line comes from his own cfbstats pages and he is in the class comparison but not in the national ranks." if "Julian Sayin" in f["class_off_list"] else ""}
+- **Season tables:** the top 100 FBS passers by yards per game in each season, 2020-2026 ({f['n_seasons']} quarterback seasons), from [cfbstats.com](https://cfbstats.com). The 2026 season was pulled on {PULLED} and runs through {THROUGH}: {nw} games for Oklahoma State, through the {last_opp} game on {last_day}. {f"He sat out the bowl against {sat_txt}, so his line does not move. " if out else ""}{f"Julian Sayin has not played since {say_last}; at {say_played} of Ohio State's {say_team} games he is under the 75% of team games cfbstats requires for its national list, so his line comes from his own cfbstats pages and he is in the class comparison but not in the national ranks." if "Julian Sayin" in f["class_off_list"] else ""}
 - **Situational tables** for every quarterback in the 2024, 2025 and 2026 lists and for each first-round quarterback's final season.
 - **Game logs and splits** for Mestemaker (2024-2026), the 2027 class, every first-round quarterback's final season, and the 20 transfers in result 4.
 - **Team pass defense,** every FBS team, 2020-2026 (cfbstats national tables), for the opponent adjustment.
@@ -763,7 +771,7 @@ He ranks {rk('INTp')} in interception rate and {rk('r3')} in third-down rating (
 ### 7. Since Week 2 his form is strong, and the hardest games have been his worst.
 
 - Weeks 1 and 2 (Tulsa, Oregon): a {f['first2']['rating']:.1f} rating with {f['first2']['int']} interceptions on {f['first2']['att']} attempts. The {f['last7']['games']} games since: {f['last7']['comp']}-of-{f['last7']['att']}, {f['last7']['yards']:,} yards, {f['last7']['td']} touchdowns, {f['last7']['int']} interceptions, a {f['last7']['rating']:.1f} rating (one of the {WORDS[f['last7']['games']]} is the FCS game).
-- The latest game, {last_opp} on {last_day}: {last_g['comp']}-of-{last_g['att']}, {last_g['yards']} yards, {last_g['td']} touchdown{'s' if last_g['td'] != 1 else ''}, {last_g['int']} interception{'s' if last_g['int'] != 1 else ''}, a {last_g['rating']:.1f} rating in a {last_g['result'].split()[1]} {'win' if last_g['result'].startswith('W') else 'loss'}.
+- His last game, {last_opp} on {last_day}: {last_g['comp']}-of-{last_g['att']}, {last_g['yards']} yards, {last_g['td']} touchdown{'s' if last_g['td'] != 1 else ''}, {last_g['int']} interception{'s' if last_g['int'] != 1 else ''}, a {last_g['rating']:.1f} rating in a {last_g['result'].split()[1]} {'win' if last_g['result'].startswith('W') else 'loss'}.
 - 300 yards in {f['games_300']} of {L['G']} games. On the ground: {f['rush']['att']} carries, {f['rush']['yards']} yards, {f['rush']['td']} touchdowns.
 - Against AP-ranked teams: {sp['vs. Ranked (AP)']['att']} attempts, {sp['vs. Ranked (AP)']['rating']:.1f} rating, {sp['vs. Ranked (AP)']['td']} touchdowns, {sp['vs. Ranked (AP)']['int']} interceptions. Against FBS teams with winning records: {sp['vs. FBS Winning']['rating']:.1f}. In losses: {sp['in Losses']['rating']:.1f}.
 - On third and 10 or more he is {f['downs']['3rd Down, 10+ To Go']['comp']}-of-{f['downs']['3rd Down, 10+ To Go']['att']} for {f['downs']['3rd Down, 10+ To Go']['yards']} yards.
@@ -776,7 +784,7 @@ He ranks {rk('INTp')} in interception rate and {rk('r3')} in third-down rating (
 - **Tools, as cited.** ESPN's scouts point to size and arm ("arm talent, power and accuracy," one said). Brugler cites tools, passing instincts and toughness.
 - **Pressure.** PFF had him at a 48.8 passing grade under pressure against 90.3 from a clean pocket through Week 5 (Oct. 6, 2026), when its board had him behind Manning, Moore and Carr among quarterbacks. That is PFF's charting over his first four games.
 - **Experience.** ESPN projects 27 career starts by the end of 2026.
-- **He may not come out.** He is a redshirt sophomore; Brugler reports scouts believe there is a good chance he declares.
+- **He is in the draft.** A redshirt sophomore with two years of eligibility left, he announced on Dec. 12 that he is entering the 2027 draft and skipping the bowl ([Sports Illustrated](https://www.si.com/college/oklahomastate/football/oklahoma-state-pop-tarts-bowl-opt-out-tracker-confirmed-absences-replacement-options), read Dec. 30, 2026).
 - **Age.** Born {f['age']['born']}, he will be {f['age']['at_draft']} at the draft.
 
 ## Verdict
@@ -795,7 +803,7 @@ He ranks {rk('INTp')} in interception rate and {rk('r3')} in third-down rating (
 
 **My call, and it is an opinion:** I would still have him first, because the people who grade arms for a living do, because of his age, and because he was {f['line_2025']['Rating'] - sy['morris_other_mean']:.0f} points better than the two quarterbacks who ran the same offense before him. The numbers on this page do not prove that. If the draft were decided on college production against schedule, Mensah would be first.
 
-**What would move it:** up, if he plays to his season line against the better defenses left; down, if the interception rate stays above 2.5% or Mensah and Sayin hold their margins through the postseason. {'Since Texas Tech (Nov. 14), when he posted a 118.0 rating with 2 interceptions, he has played ' + ' and '.join(opp_name(x['opponent']) for x in gm[10:]) + '. ' if n > 10 else ''}His interception rate is now {L['INTp']:.2f}% ({L['Int']} of {L['Att']}), {'just above' if 2.5 < L['INTp'] < 2.6 else ('above' if L['INTp'] > 2.5 else 'at or below')} that line. I have not regraded him.
+**What would move it:** up, if he plays to his season line against the better defenses left; down, if the interception rate stays above 2.5% or Mensah and Sayin hold their margins through the postseason. {'Since Texas Tech (Nov. 14), when he posted a 118.0 rating with 2 interceptions, he has played ' + ' and '.join(opp_name(x['opponent']) for x in gm[10:]) + '. ' if n > 10 else ''}His interception rate is now {L['INTp']:.2f}% ({L['Int']} of {L['Att']}), {'just above' if 2.5 < L['INTp'] < 2.6 else ('above' if L['INTp'] > 2.5 else 'at or below')} that line. {'He did not play in the bowl, so his side of this is settled. ' if out else ''}I have not regraded him.
 
 ## Method
 
@@ -818,7 +826,7 @@ He ranks {rk('INTp')} in interception rate and {rk('r3')} in third-down rating (
 
 ## Limitations
 
-- **{nw.capitalize()} games.** Every 2026 number is a partial season, and the opponent ratings behind the adjustment are partial-season samples too.
+- **{nw.capitalize()} games.** One season is a small sample, and the opponent ratings behind the adjustment are one-season samples too.
 - **Box-score data.** No air yards, pressure, drops or time to throw. The explosive measures count completions by total gain, so they credit receivers and scheme as well as the passer.
 - **The opponent adjustment is simple.** One number per defense, no adjustment for the offenses that defense faced, none for receivers or line.
 - **Survivor samples.** The stability, transfer and base-rate samples only include quarterbacks who made a top-100 list. "Not drafted" includes players who lost jobs or were hurt.
@@ -828,7 +836,7 @@ He ranks {rk('INTp')} in interception rate and {rk('r3')} in third-down rating (
 
 ## Next steps
 
-- Refresh after each game left (at Arizona State on Nov. 21, Kansas on Nov. 28).
+- His college season is over, so his own line is final. The class lines are through {THROUGH}; playoff games still to come can move the others.
 - Play-by-play: expected points per dropback, air yards, pressure and blitz splits.
 - A fuller opponent model (offense and defense together) and the same page for Mensah, Sayin and Carr.
 - NFL outcomes for the comparison seasons, once the 2024-2026 classes have played enough.
