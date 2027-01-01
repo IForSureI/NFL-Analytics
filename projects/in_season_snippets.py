@@ -129,10 +129,14 @@ def _readable(*_):
     return INK
 
 
-def canvas(figsize=(10, 8.6)):
+def canvas_style():
     plt.rcParams.update({"font.family": TEXT, "axes.edgecolor": SOFT, "axes.linewidth": 0.9,
                          "xtick.color": MUTED, "ytick.color": MUTED, "axes.labelcolor": INK, "text.color": INK,
                          "axes.labelweight": "semibold"})
+
+
+def canvas(figsize=(10, 8.6)):
+    canvas_style()
     fig = plt.figure(figsize=figsize, dpi=200, facecolor=PAPER)
     ax = fig.add_axes([0.10, 0.12, 0.84, 0.68])
     ax.set_facecolor(PLATE)
