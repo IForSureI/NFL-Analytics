@@ -8,12 +8,14 @@
   13,
   16
  ],
- "built": "2026-12-30",
+ "built": "2026-12-31",
  "plays": 29359,
  "rows": {
   "team_week": 2654,
   "team_week_current": 480,
   "player_week": 4685,
+  "playoff_odds": 512,
+  "playoff_odds_backtest": 2176,
   "seasons": [
    2022,
    2026
@@ -317,6 +319,728 @@
    "turnover_margin_pg": "Turnover margin per game"
   },
   "n_boot": 2000
+ },
+ "playoff_odds": {
+  "week": 16,
+  "last_week": 18,
+  "sims": 10000,
+  "schedule_pulled": "2026-12-31",
+  "games_left": 32,
+  "teams": [
+   {
+    "team": "SF",
+    "conference": "NFC",
+    "division": "NFC West",
+    "wins": 13,
+    "losses": 2,
+    "ties": 0,
+    "rating_points": 8.3993,
+    "expected_wins": 14.7431001663208,
+    "playoff": 1.0,
+    "division_title": 1.0,
+    "bye": 0.8578,
+    "super_bowl": 0.2905
+   },
+   {
+    "team": "BUF",
+    "conference": "AFC",
+    "division": "AFC East",
+    "wins": 13,
+    "losses": 2,
+    "ties": 0,
+    "rating_points": 5.8051,
+    "expected_wins": 14.516200065612793,
+    "playoff": 1.0,
+    "division_title": 1.0,
+    "bye": 0.9647,
+    "super_bowl": 0.1964
+   },
+   {
+    "team": "JAX",
+    "conference": "AFC",
+    "division": "AFC South",
+    "wins": 11,
+    "losses": 4,
+    "ties": 0,
+    "rating_points": 5.1172,
+    "expected_wins": 12.455400466918945,
+    "playoff": 1.0,
+    "division_title": 1.0,
+    "bye": 0.0353,
+    "super_bowl": 0.0994
+   },
+   {
+    "team": "DET",
+    "conference": "NFC",
+    "division": "NFC North",
+    "wins": 12,
+    "losses": 3,
+    "ties": 0,
+    "rating_points": 4.8457,
+    "expected_wins": 13.015600204467773,
+    "playoff": 1.0,
+    "division_title": 0.4974,
+    "bye": 0.0664,
+    "super_bowl": 0.0749
+   },
+   {
+    "team": "KC",
+    "conference": "AFC",
+    "division": "AFC West",
+    "wins": 10,
+    "losses": 5,
+    "ties": 0,
+    "rating_points": 6.0365,
+    "expected_wins": 11.579299926757812,
+    "playoff": 0.9991,
+    "division_title": 0.1556,
+    "bye": 0.0,
+    "super_bowl": 0.0749
+   },
+   {
+    "team": "CAR",
+    "conference": "NFC",
+    "division": "NFC South",
+    "wins": 9,
+    "losses": 6,
+    "ties": 0,
+    "rating_points": 3.5648,
+    "expected_wins": 10.410400390625,
+    "playoff": 1.0,
+    "division_title": 1.0,
+    "bye": 0.0,
+    "super_bowl": 0.0638
+   },
+   {
+    "team": "CIN",
+    "conference": "AFC",
+    "division": "AFC North",
+    "wins": 10,
+    "losses": 5,
+    "ties": 0,
+    "rating_points": 4.3457,
+    "expected_wins": 11.46720027923584,
+    "playoff": 0.9964,
+    "division_title": 0.9404,
+    "bye": 0.0,
+    "super_bowl": 0.0624
+   },
+   {
+    "team": "CHI",
+    "conference": "NFC",
+    "division": "NFC North",
+    "wins": 12,
+    "losses": 3,
+    "ties": 0,
+    "rating_points": 2.6057,
+    "expected_wins": 13.087599754333496,
+    "playoff": 1.0,
+    "division_title": 0.5026,
+    "bye": 0.0758,
+    "super_bowl": 0.0518
+   },
+   {
+    "team": "DEN",
+    "conference": "AFC",
+    "division": "AFC West",
+    "wins": 11,
+    "losses": 4,
+    "ties": 0,
+    "rating_points": 0.0212,
+    "expected_wins": 12.203200340270996,
+    "playoff": 1.0,
+    "division_title": 0.8444,
+    "bye": 0.0,
+    "super_bowl": 0.0241
+   },
+   {
+    "team": "SEA",
+    "conference": "NFC",
+    "division": "NFC West",
+    "wins": 10,
+    "losses": 5,
+    "ties": 0,
+    "rating_points": 2.5353,
+    "expected_wins": 10.806500434875488,
+    "playoff": 0.892,
+    "division_title": 0.0,
+    "bye": 0.0,
+    "super_bowl": 0.0226
+   },
+   {
+    "team": "NYG",
+    "conference": "NFC",
+    "division": "NFC East",
+    "wins": 8,
+    "losses": 6,
+    "ties": 1,
+    "rating_points": -0.4532,
+    "expected_wins": 9.579999923706055,
+    "playoff": 0.8094,
+    "division_title": 0.8094,
+    "bye": 0.0,
+    "super_bowl": 0.012
+   },
+   {
+    "team": "NE",
+    "conference": "AFC",
+    "division": "AFC East",
+    "wins": 8,
+    "losses": 7,
+    "ties": 0,
+    "rating_points": -0.6635,
+    "expected_wins": 9.288599967956543,
+    "playoff": 0.8448,
+    "division_title": 0.0,
+    "bye": 0.0,
+    "super_bowl": 0.0073
+   },
+   {
+    "team": "MIN",
+    "conference": "NFC",
+    "division": "NFC North",
+    "wins": 10,
+    "losses": 5,
+    "ties": 0,
+    "rating_points": -2.4219,
+    "expected_wins": 10.76039981842041,
+    "playoff": 0.9508,
+    "division_title": 0.0,
+    "bye": 0.0,
+    "super_bowl": 0.0051
+   },
+   {
+    "team": "CLE",
+    "conference": "AFC",
+    "division": "AFC North",
+    "wins": 8,
+    "losses": 7,
+    "ties": 0,
+    "rating_points": -1.3077,
+    "expected_wins": 8.953300476074219,
+    "playoff": 0.4139,
+    "division_title": 0.0445,
+    "bye": 0.0,
+    "super_bowl": 0.0047
+   },
+   {
+    "team": "WAS",
+    "conference": "NFC",
+    "division": "NFC East",
+    "wins": 7,
+    "losses": 7,
+    "ties": 1,
+    "rating_points": -0.1892,
+    "expected_wins": 8.260899543762207,
+    "playoff": 0.1906,
+    "division_title": 0.1906,
+    "bye": 0.0,
+    "super_bowl": 0.0035
+   },
+   {
+    "team": "PIT",
+    "conference": "AFC",
+    "division": "AFC North",
+    "wins": 8,
+    "losses": 6,
+    "ties": 1,
+    "rating_points": -2.5259,
+    "expected_wins": 9.366999626159668,
+    "playoff": 0.7458,
+    "division_title": 0.0151,
+    "bye": 0.0,
+    "super_bowl": 0.003
+   },
+   {
+    "team": "GB",
+    "conference": "NFC",
+    "division": "NFC North",
+    "wins": 8,
+    "losses": 7,
+    "ties": 0,
+    "rating_points": 2.09,
+    "expected_wins": 9.099699974060059,
+    "playoff": 0.108,
+    "division_title": 0.0,
+    "bye": 0.0,
+    "super_bowl": 0.0023
+   },
+   {
+    "team": "LA",
+    "conference": "NFC",
+    "division": "NFC West",
+    "wins": 8,
+    "losses": 7,
+    "ties": 0,
+    "rating_points": 3.383,
+    "expected_wins": 9.145600318908691,
+    "playoff": 0.0492,
+    "division_title": 0.0,
+    "bye": 0.0,
+    "super_bowl": 0.0013
+   },
+   {
+    "team": "ARI",
+    "conference": "NFC",
+    "division": "NFC West",
+    "wins": 4,
+    "losses": 11,
+    "ties": 0,
+    "rating_points": -6.0664,
+    "expected_wins": 4.610599994659424,
+    "playoff": 0.0,
+    "division_title": 0.0,
+    "bye": 0.0,
+    "super_bowl": 0.0
+   },
+   {
+    "team": "ATL",
+    "conference": "NFC",
+    "division": "NFC South",
+    "wins": 4,
+    "losses": 11,
+    "ties": 0,
+    "rating_points": -5.3948,
+    "expected_wins": 4.635000228881836,
+    "playoff": 0.0,
+    "division_title": 0.0,
+    "bye": 0.0,
+    "super_bowl": 0.0
+   },
+   {
+    "team": "BAL",
+    "conference": "AFC",
+    "division": "AFC North",
+    "wins": 5,
+    "losses": 9,
+    "ties": 1,
+    "rating_points": -1.6178,
+    "expected_wins": 6.358799934387207,
+    "playoff": 0.0,
+    "division_title": 0.0,
+    "bye": 0.0,
+    "super_bowl": 0.0
+   },
+   {
+    "team": "DAL",
+    "conference": "NFC",
+    "division": "NFC East",
+    "wins": 5,
+    "losses": 10,
+    "ties": 0,
+    "rating_points": 2.6608,
+    "expected_wins": 6.180500030517578,
+    "playoff": 0.0,
+    "division_title": 0.0,
+    "bye": 0.0,
+    "super_bowl": 0.0
+   },
+   {
+    "team": "HOU",
+    "conference": "AFC",
+    "division": "AFC South",
+    "wins": 6,
+    "losses": 9,
+    "ties": 0,
+    "rating_points": 0.5903,
+    "expected_wins": 7.071000099182129,
+    "playoff": 0.0,
+    "division_title": 0.0,
+    "bye": 0.0,
+    "super_bowl": 0.0
+   },
+   {
+    "team": "IND",
+    "conference": "AFC",
+    "division": "AFC South",
+    "wins": 4,
+    "losses": 11,
+    "ties": 0,
+    "rating_points": -5.175,
+    "expected_wins": 4.583000183105469,
+    "playoff": 0.0,
+    "division_title": 0.0,
+    "bye": 0.0,
+    "super_bowl": 0.0
+   },
+   {
+    "team": "LAC",
+    "conference": "AFC",
+    "division": "AFC West",
+    "wins": 3,
+    "losses": 12,
+    "ties": 0,
+    "rating_points": -6.3495,
+    "expected_wins": 3.466200113296509,
+    "playoff": 0.0,
+    "division_title": 0.0,
+    "bye": 0.0,
+    "super_bowl": 0.0
+   },
+   {
+    "team": "LV",
+    "conference": "AFC",
+    "division": "AFC West",
+    "wins": 6,
+    "losses": 9,
+    "ties": 0,
+    "rating_points": -2.2607,
+    "expected_wins": 6.7631001472473145,
+    "playoff": 0.0,
+    "division_title": 0.0,
+    "bye": 0.0,
+    "super_bowl": 0.0
+   },
+   {
+    "team": "MIA",
+    "conference": "AFC",
+    "division": "AFC East",
+    "wins": 1,
+    "losses": 14,
+    "ties": 0,
+    "rating_points": -6.6419,
+    "expected_wins": 1.4701999425888062,
+    "playoff": 0.0,
+    "division_title": 0.0,
+    "bye": 0.0,
+    "super_bowl": 0.0
+   },
+   {
+    "team": "NO",
+    "conference": "NFC",
+    "division": "NFC South",
+    "wins": 5,
+    "losses": 10,
+    "ties": 0,
+    "rating_points": -1.4038,
+    "expected_wins": 6.107100009918213,
+    "playoff": 0.0,
+    "division_title": 0.0,
+    "bye": 0.0,
+    "super_bowl": 0.0
+   },
+   {
+    "team": "NYJ",
+    "conference": "AFC",
+    "division": "AFC East",
+    "wins": 6,
+    "losses": 9,
+    "ties": 0,
+    "rating_points": 0.3367,
+    "expected_wins": 6.925000190734863,
+    "playoff": 0.0,
+    "division_title": 0.0,
+    "bye": 0.0,
+    "super_bowl": 0.0
+   },
+   {
+    "team": "PHI",
+    "conference": "NFC",
+    "division": "NFC East",
+    "wins": 4,
+    "losses": 11,
+    "ties": 0,
+    "rating_points": -6.523,
+    "expected_wins": 4.346399784088135,
+    "playoff": 0.0,
+    "division_title": 0.0,
+    "bye": 0.0,
+    "super_bowl": 0.0
+   },
+   {
+    "team": "TB",
+    "conference": "NFC",
+    "division": "NFC South",
+    "wins": 6,
+    "losses": 9,
+    "ties": 0,
+    "rating_points": -0.7951,
+    "expected_wins": 6.895400047302246,
+    "playoff": 0.0,
+    "division_title": 0.0,
+    "bye": 0.0,
+    "super_bowl": 0.0
+   },
+   {
+    "team": "TEN",
+    "conference": "AFC",
+    "division": "AFC South",
+    "wins": 3,
+    "losses": 12,
+    "ties": 0,
+    "rating_points": -3.5156,
+    "expected_wins": 3.8478000164031982,
+    "playoff": 0.0,
+    "division_title": 0.0,
+    "bye": 0.0,
+    "super_bowl": 0.0
+   }
+  ],
+  "risers": [
+   {
+    "team": "SEA",
+    "before": 0.517,
+    "now": 0.892
+   },
+   {
+    "team": "WAS",
+    "before": 0.0777,
+    "now": 0.1906
+   },
+   {
+    "team": "CIN",
+    "before": 0.9517,
+    "now": 0.9964
+   }
+  ],
+  "fallers": [
+   {
+    "team": "LA",
+    "before": 0.3151,
+    "now": 0.0492
+   },
+   {
+    "team": "NYG",
+    "before": 0.9223,
+    "now": 0.8094
+   },
+   {
+    "team": "GB",
+    "before": 0.2134,
+    "now": 0.108
+   }
+  ],
+  "rating": {
+   "r": [
+    0.633,
+    0.191
+   ],
+   "k": [
+    4.9,
+    35.9
+   ],
+   "points_per_unit": 66.73,
+   "home_field": 2.23,
+   "margin_sd": 13.0,
+   "game_noise": 12.06,
+   "games": 1023
+  },
+  "tiebreakers": {
+   "seasons": [
+    2002,
+    2025
+   ],
+   "n": 24,
+   "matched": 24,
+   "missed": []
+  },
+  "check": {
+   "team_weeks": 2176,
+   "blocks": 8,
+   "seasons": [
+    2022,
+    2025
+   ],
+   "weeks": [
+    1,
+    17
+   ],
+   "sims": 4000,
+   "brier": {
+    "playoff": {
+     "model": 0.1216,
+     "record": 0.1271,
+     "even": 0.25,
+     "base": 0.2461,
+     "vs_record": [
+      -0.0056,
+      -0.0188,
+      0.0061
+     ],
+     "vs_even": [
+      -0.1284,
+      -0.1489,
+      -0.1125
+     ],
+     "vs_base": [
+      -0.1245,
+      -0.145,
+      -0.1086
+     ]
+    },
+    "division": {
+     "model": 0.1226,
+     "record": 0.1316,
+     "even": 0.25,
+     "base": 0.1875,
+     "vs_record": [
+      -0.009,
+      -0.0257,
+      0.0078
+     ],
+     "vs_even": [
+      -0.1274,
+      -0.1585,
+      -0.0982
+     ],
+     "vs_base": [
+      -0.0649,
+      -0.096,
+      -0.0357
+     ]
+    },
+    "bye": {
+     "model": 0.0373,
+     "record": 0.0386,
+     "even": 0.25,
+     "base": 0.0586,
+     "vs_record": [
+      -0.0013,
+      -0.0085,
+      0.0044
+     ],
+     "vs_even": [
+      -0.2127,
+      -0.224,
+      -0.2014
+     ],
+     "vs_base": [
+      -0.0213,
+      -0.0326,
+      -0.01
+     ]
+    },
+    "super_bowl": {
+     "model": 0.029,
+     "record": 0.0291,
+     "even": 0.25,
+     "base": 0.0303,
+     "vs_record": [
+      -0.0002,
+      -0.0025,
+      0.0016
+     ],
+     "vs_even": [
+      -0.221,
+      -0.2399,
+      -0.2038
+     ],
+     "vs_base": [
+      -0.0013,
+      -0.0061,
+      0.0019
+     ]
+    }
+   },
+   "by_week": [
+    {
+     "weeks": [
+      1,
+      4
+     ],
+     "n": 512,
+     "model": 0.1906,
+     "record": 0.1935
+    },
+    {
+     "weeks": [
+      5,
+      9
+     ],
+     "n": 640,
+     "model": 0.1349,
+     "record": 0.1408
+    },
+    {
+     "weeks": [
+      10,
+      13
+     ],
+     "n": 512,
+     "model": 0.1083,
+     "record": 0.116
+    },
+    {
+     "weeks": [
+      14,
+      17
+     ],
+     "n": 512,
+     "model": 0.0491,
+     "record": 0.0547
+    }
+   ],
+   "calibration": [
+    {
+     "decile": 0,
+     "n": 552,
+     "forecast": 0.0222,
+     "happened": 0.0036
+    },
+    {
+     "decile": 1,
+     "n": 183,
+     "forecast": 0.1494,
+     "happened": 0.1639
+    },
+    {
+     "decile": 2,
+     "n": 194,
+     "forecast": 0.2511,
+     "happened": 0.2474
+    },
+    {
+     "decile": 3,
+     "n": 159,
+     "forecast": 0.3498,
+     "happened": 0.3648
+    },
+    {
+     "decile": 4,
+     "n": 145,
+     "forecast": 0.4469,
+     "happened": 0.4345
+    },
+    {
+     "decile": 5,
+     "n": 188,
+     "forecast": 0.5483,
+     "happened": 0.5319
+    },
+    {
+     "decile": 6,
+     "n": 152,
+     "forecast": 0.644,
+     "happened": 0.7171
+    },
+    {
+     "decile": 7,
+     "n": 133,
+     "forecast": 0.7494,
+     "happened": 0.7594
+    },
+    {
+     "decile": 8,
+     "n": 120,
+     "forecast": 0.8496,
+     "happened": 0.85
+    },
+    {
+     "decile": 9,
+     "n": 350,
+     "forecast": 0.9733,
+     "happened": 0.9686
+    }
+   ],
+   "calibration_gap": 0.0161,
+   "next_game": {
+    "games": 1023,
+    "mae_model": 10.19,
+    "mae_record": 10.17,
+    "mae_spread": 9.54,
+    "mae_home_field": 10.76
+   }
+  }
  },
  "explosive_players": [
   {

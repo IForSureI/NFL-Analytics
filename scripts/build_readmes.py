@@ -1490,6 +1490,89 @@ def _strength(r):
     return "does not clearly repeat"
 
 
+def _odds(p):
+    """Simulated odds as text: a simulation never proves 0% or 100%."""
+    return "<1%" if p < 0.01 else ">99%" if p > 0.99 else f"{100 * p:.0f}%"
+
+
+def odds_stage(od):
+    w, last = od["week"], od["last_week"]
+    return f"through Week {w}" if w <= last else "after the " + ["wild card round", "divisional round", "conference championships", "Super Bowl"][w - last - 1]
+
+
+def _edge(x):
+    """What a Brier gap (negative = my odds closer) and its 95% interval support."""
+    v, lo, hi = x
+    word = "clearly better" if hi < 0 else "clearly worse" if lo > 0 else "not clearly different"
+    return f"{word} ({v:+.4f}, 95% interval {lo:+.4f} to {hi:+.4f})"
+
+
+def odds_finding(f):
+    """The playoff-odds sentences of the weekly database page, read from findings.json whatever the season's stage."""
+    od = f["playoff_odds"]
+    t, c = od["teams"], od["check"]
+    b = c["brier"]["playoff"]
+    name = lambda x: f"{x['team']} ({_odds(x['super_bowl'])})"  # noqa: E731
+    out = f"**Playoff odds, {odds_stage(od)}.** "
+    if od["week"] > od["last_week"] + 3:
+        out += f"{t[0]['team']} won the Super Bowl. "
+    else:
+        out += f"Super Bowl favorites: {', '.join(name(x) for x in t[:4])}. "
+    if od["week"] < od["last_week"]:
+        live = sorted((x for x in t if 0.05 <= x["playoff"] <= 0.95), key=lambda x: -x["playoff"])
+        inn = [x for x in t if x["playoff"] > 0.95]
+        out += f"{len(inn)} teams are above 95% to make the playoffs"
+        out += f"; still open: {', '.join(x['team'] + ' ' + _odds(x['playoff']) for x in live)}. " if live else ". "
+        mv = [f"{x['team']} {_odds(x['before'])} to {_odds(x['now'])}" for x in (od["risers"][:1] + od["fallers"][:1])]
+        if mv:
+            out += f"Biggest moves on the week: {' and '.join(mv)}. "
+    out += (f"The check on {c['seasons'][0]}-{c['seasons'][1]} ({c['team_weeks']:,} team-weeks, constants fit on the other seasons): a Brier score of {b['model']:.3f} for making the playoffs, "
+            f"against {b['even']:.3f} for calling everything 50/50 and {b['record']:.3f} for the same simulation run on win-loss records alone. Against records the EPA ratings are {_edge(b['vs_record'])}. "
+            f"([odds](playoff_odds.png), [check](odds_check.png))")
+    return out
+
+
+def odds_section(f):
+    od = f["playoff_odds"]
+    c, r, tb = od["check"], od["rating"], od["tiebreakers"]
+    lab = {"playoff": "Make the playoffs", "division": "Win the division", "bye": "Earn the bye", "super_bowl": "Win the Super Bowl"}
+    rows = "\n".join(f"| {lab[k]} | {b['model']:.4f} | {b['record']:.4f} | {b['base']:.4f} | {b['even']:.4f} | {b['vs_record'][0]:+.4f} ({b['vs_record'][1]:+.4f} to {b['vs_record'][2]:+.4f}) | {b['vs_base'][0]:+.4f} ({b['vs_base'][1]:+.4f} to {b['vs_base'][2]:+.4f}) |"
+                     for k, b in c["brier"].items())
+    wk = "\n".join(f"| {x['weeks'][0]}-{x['weeks'][1]} | {x['n']:,} | {x['model']:.3f} | {x['record']:.3f} |" for x in c["by_week"])
+    n = c["next_game"]
+    unclear = [lab[k].lower() for k, b in c["brier"].items() if b["vs_record"][1] < 0 < b["vs_record"][2]]
+    say = "none of the four gaps over records alone is clear of zero" if len(unclear) == 4 else ("every gap over records alone is clear of zero" if not unclear else f"the gap over records alone is not clear of zero for: {', '.join(unclear)}")
+    sb = c["brier"]["super_bowl"]["vs_base"]
+    sb_say = "" if sb[2] < 0 else " For the Super Bowl the odds are not clearly better than giving every team 1 in 32."
+    return f"""## Do the playoff odds hold up?
+
+I ran the same code after every week of {c['seasons'][0]}-{c['seasons'][1]}, each season with constants fit on the other three, and scored the odds against what happened. Brier score is the average squared miss, so lower is better.
+
+| Odds to | EPA ratings | Records only | Base rate | 50/50 | EPA minus records (95% interval) | EPA minus base rate (95% interval) |
+|---|---|---|---|---|---|---|
+{rows}
+
+| After weeks | Team-weeks | EPA ratings, playoffs | Records only, playoffs |
+|---|---|---|---|
+{wk}
+
+- **They mean what they say.** Grouped by tenths, the playoff odds miss the real rate by {100 * c['calibration_gap']:.1f} points on average ([chart](odds_check.png)).
+- **Most of the information is in the standings.** On this sample {say}. "Records only" is the same simulator with regressed win percentage as the rating, so it also knows the schedule and the tiebreakers.{sb_say}
+- **One game at a time,** the EPA rating misses next week's margin by {n['mae_model']:.2f} points on average over {n['games']:,} games, records by {n['mae_record']:.2f}, and the point spread by {n['mae_spread']:.2f}. The market knows about injuries and matchups; these ratings do not.
+- The intervals resample the {c['blocks']} conference-seasons, because the clubs in one race rise and fall together. Eight is few, so read them as rough.
+
+How the odds are built:
+
+- **Data.** The team rows on this page and the nflverse schedule and results, pulled {od['schedule_pulled']}.
+- **Rating.** Season-to-date EPA per play on offense and defense against the league, each shrunk by its own odd-even reliability (offense r = {r['r'][0]:.2f}, half signal after {r['k'][0]:.1f} games; defense r = {r['r'][1]:.2f}, {r['k'][1]:.1f} games). Regressing the next week's margin on the rating gap gives {r['points_per_unit']:.1f} points per 1.0 of EPA per play and {r['home_field']:.1f} points for home field ({r['games']:,} games, 2022-25).
+- **Simulation.** {od['sims']:,} finishes after each completed week. Each one draws every team's true strength around its rating, then plays the remaining games with {r['game_noise']:.1f} points of game-to-game noise.
+- **Tiebreakers.** The [NFL's procedures](https://www.nfl.com/standings/tie-breaking-procedures) (read Dec. 30, 2026) for divisions, wild cards and seeds, restarting when a step drops a club. The last two steps, net touchdowns and the coin toss, are drawn at random. Run on the real results of {tb['seasons'][0]}-{tb['seasons'][1]}, the code gives the wild-card games and byes that were played in {tb['matched']} of {tb['n']} seasons.
+- **Playoffs.** Reseeded after the wild card round, higher seed at home, Super Bowl on neutral ground. Once a round is final its results are fixed and the next refresh adds a row for it, so after Week 18 these become bracket odds.
+- ">99%" and "<1%" are simulation results, not clinching math.
+
+"""
+
+
 def weekly_db():
     """README for the weekly database folder; every number comes from its findings.json."""
     f = F(WDB)
@@ -1510,13 +1593,14 @@ def weekly_db():
              if ft["blend_weight_last4"] == 0 else f"the best mix puts {pct(ft['blend_weight_last4'])} of the weight on the last four weeks")
     return f"""# 2026 Weekly Database
 
-Every game of the season as rows: one per team per game and one per player per game, rebuilt on every weekly refresh, with five views a staff would pull on a Monday. Before ranking anyone I test which of these weekly numbers carry over, on {rp['team_seasons']} team-seasons from 2022-25. Through **{w} of {f['season']}** (regular season, completed weeks only; {f['plays']:,} plays).
+Every game of the season as rows: one per team per game and one per player per game, rebuilt on every weekly refresh, with five views a staff would pull on a Monday and playoff odds for every team. Before ranking anyone I test which of these weekly numbers carry over, on {rp['team_seasons']} team-seasons from 2022-25. Through **{w} of {f['season']}** (regular season, completed weeks only; {f['plays']:,} plays).
 
 | | |
 |---|---|
 | <img src="what_repeats.png" width="100%"> | <img src="recent_form.png" width="100%"> |
 | <img src="explosive_plays.png" width="100%"> | <img src="third_down_oe.png" width="100%"> |
-| <img src="red_zone_td.png" width="100%"> | |
+| <img src="red_zone_td.png" width="100%"> | <img src="playoff_odds.png" width="100%"> |
+| <img src="odds_check.png" width="100%"> | |
 
 ## What I found
 
@@ -1526,6 +1610,7 @@ Every game of the season as rows: one per team per game and one per player per g
 4. **Explosive plays.** {ex['top5_off'][0]['team']} leads with {pct(ex['top5_off'][0]['off_explosive'], 1)} of plays going for {EXPLOSIVE_PASS}+ yards through the air or {EXPLOSIVE_RUN}+ on the ground, then {ex['top5_off'][1]['team']} ({pct(ex['top5_off'][1]['off_explosive'], 1)}) and {ex['top5_off'][2]['team']} ({pct(ex['top5_off'][2]['off_explosive'], 1)}); the league rate is {pct(ex['league_off'], 1)}. {ex['top5_def'][0]['team']} allows the fewest ({pct(ex['top5_def'][0]['def_explosive'], 1)}). Explosive rate tracks offensive EPA closely this year (r = {ex['corr_with_off_epa']:.2f}). The most explosive players: {", ".join(f"{x['player']} ({x['team']}, {x['explosive']})" for x in xp[:3])}. ([chart](explosive_plays.png))
 5. **Third downs over expected.** Expected conversions come from yards to go alone ({pct(td['expected_by_ytg']['1'])} at 3rd-and-1, {pct(td['expected_by_ytg']['5'])} at 3rd-and-5, {pct(td['expected_by_ytg']['10'])} at 3rd-and-10, fit on {td['model_third_downs']:,} third downs from 2022-25). Best: {", ".join(t3(x) for x in td['top5'][:3])}. Worst: {", ".join(t3(x) for x in td['bottom3'])}. It repeats only weakly ({fmt_r('third_oe')}), so a team well above expected is more likely to drift back than to stay. ([chart](third_down_oe.png))
 6. **Red-zone touchdown rate.** The league turns {pct(rz['league'])} of {rz['trips']:,} trips into touchdowns. Best: {", ".join(rzt(x) for x in rz['top5'][:3])}. Worst: {", ".join(rzt(x) for x in rz['bottom3'])}. With almost no repeatability inside a season (finding 1), the ends of this list are where I would expect the most regression. ([chart](red_zone_td.png))
+7. {odds_finding(f)}
 
 ## The tables
 
@@ -1533,10 +1618,12 @@ Every game of the season as rows: one per team per game and one per player per g
 |---|---|---|---|
 | [`team_week.csv`](team_week.csv) | {f['rows']['team_week']:,} | team per game, regular seasons {f['rows']['seasons'][0]}-{f['rows']['seasons'][1]} | points for and against; plays, EPA and success; dropbacks; explosive plays (pass and run); turnovers; sacks taken; neutral early-down plays and pass over expected; third-down attempts, conversions and expected conversions; red-zone trips and touchdowns; the same columns for the defense with a `def_` prefix |
 | [`player_week.csv`](player_week.csv) | {f['rows']['player_week']:,} | player per game, {f['season']} | passing (dropbacks, attempts, completions, yards, TD, INT, sacks, EPA, CPOE), rushing (carries, yards, TD, EPA, successes, 10+ yard runs) and receiving (targets, catches, yards, TD, air yards, EPA, 20+ yard catches) |
+| [`playoff_odds.csv`](playoff_odds.csv) | {f['rows']['playoff_odds']:,} | team per completed week, {f['season']} | record, rating in points, expected wins, and the odds of the playoffs, the division, the bye and the Super Bowl; weeks after {f['playoff_odds']['last_week']} are playoff rounds |
+| [`playoff_odds_backtest.csv`](playoff_odds_backtest.csv) | {f['rows']['playoff_odds_backtest']:,} | team per week, {f['playoff_odds']['check']['seasons'][0]}-{f['playoff_odds']['check']['seasons'][1]} | the odds I would have given, the records-only odds (`record_`), and what happened (`y_`) |
 
-Every rate on this page is a sum of these columns divided by another, so any split (home and away, a date range, a division) is one query away. [`sql/05_weekly_form.sql`](../../sql/05_weekly_form.sql) builds the season and last-four-week table straight from `team_week.csv` with DuckDB.
+Every rate on this page is a sum of these columns divided by another, so any split (home and away, a date range, a division) is one query away. [`sql/05_weekly_form.sql`](../../sql/05_weekly_form.sql) builds the season and last-four-week table straight from `team_week.csv` with DuckDB, and [`sql/06_playoff_odds.sql`](../../sql/06_playoff_odds.sql) lists the current odds with the change from a week earlier.
 
-## Method
+{odds_section(f)}## Method
 
 - Data: [nflverse](https://github.com/nflverse/nflverse-data) play-by-play (EPA and expected pass rate from the nflfastR models) and nflverse schedules. A week counts once all of its games are in the file.
 - Plays: runs and dropbacks (sacks and scrambles included) with an EPA value; two-point tries and no-plays out.
@@ -1552,6 +1639,7 @@ Every rate on this page is a sum of these columns divided by another, so any spl
 - Nothing here is adjusted for opponent, weather or game script, and a team's last four weeks can include its bye.
 - Red-zone and third-down rates rest on 30 to 180 chances per team; most gaps in the middle of each list are within noise.
 - The third-down model knows only yards to go; it does not know field position, score or the play call.
+- The playoff odds use team EPA only: no injuries, no quarterback changes, no opponent adjustment, no preseason expectation, and no sense that a team with its seed locked may rest starters in Week 18.
 - Player rows are play-by-play credits: the passer on dropbacks, the rusher on runs, the targeted receiver on throws. Blocking and coverage are not in them.
 
 ## Reproduce
@@ -1560,7 +1648,7 @@ Every rate on this page is a sum of these columns divided by another, so any spl
 python -m projects.weekly_db --refresh   # re-downloads the season in progress
 ```
 
-Code: [`projects/weekly_db.py`](../../projects/weekly_db.py). Numbers: [`findings.json`](findings.json).
+Code: [`projects/weekly_db.py`](../../projects/weekly_db.py) and [`projects/playoff_odds.py`](../../projects/playoff_odds.py). Numbers: [`findings.json`](findings.json).
 """
 
 
@@ -1569,12 +1657,14 @@ def weekly_section():
         return ""
     f = F(WDB)
     ft, r = f["form_test"], f["repeatability"]["r"]
-    figs = ["what_repeats", "recent_form", "third_down_oe"]
+    od = f["playoff_odds"]
+    figs = ["playoff_odds", "what_repeats", "recent_form"]
     cells = "".join(f'<td width="33%"><a href="reports/{WDB}/"><img src="reports/{WDB}/{x}.png" width="100%"></a></td>' for x in figs)
     return (f"\n## 2026 weekly database\n\nEvery 2026 game as rows ({f['rows']['team_week']:,} team-games since 2022 and {f['rows']['player_week']:,} player-games this season), "
             f"rebuilt every week through Weeks {f['weeks'][0]}-{f['weeks'][1]}, with explosive plays, red-zone touchdown rate, third downs over expected and recent form. "
             f"First I test what repeats: offensive EPA per play splits at r = {r['off_epa'][0]:.2f} between halves of a season, red-zone touchdown rate at r = {r['rz_td_rate'][0]:.2f}, "
             f"and the season to date predicts the next four weeks better than the last four do (r = {ft['r_season_to_date']:.2f} vs {ft['r_last4']:.2f}). "
+            f"Playoff odds for every team come from {od['sims']:,} simulated finishes a week, checked on 2022-25. "
             f"[See the tables and leaderboards](reports/{WDB}/).\n\n<table><tr>{cells}</tr></table>\n")
 
 
