@@ -1,0 +1,15 @@
+call,version,edge,lo,hi,plays
+play_action,main,0.0474,0.025,0.0698,87012
+play_action,run-pass options and screens put back,0.0455,0.0251,0.0659,96990
+play_action,scrambles out,0.0511,0.0279,0.0743,83025
+play_action,2022 out,0.0371,0.0123,0.0619,70075
+play_action,"win probability 10-90%, last two minutes of halves out",0.045,0.0194,0.0706,56914
+play_action,1st and 2nd down only,0.0318,0.0091,0.0544,59790
+play_action,seasons with personnel data only,0.0582,0.0333,0.0831,71219
+play_action,personnel not held fixed,0.0519,0.0296,0.0741,87012
+play_action,quarterback alignment held fixed,0.0473,0.0198,0.0747,87012
+motion_pass,main,-0.0087,-0.0259,0.0084,96990
+motion_pass,screens and run-pass options out,-0.007,-0.0258,0.0118,87012
+motion_pass,2022 out,-0.0025,-0.0216,0.0165,77770
+motion_pass,"win probability 10-90%, last two minutes of halves out",-0.0073,-0.028,0.0135,64326
+motion_pass,play action held fixed,-0.0133,-0.0308,0.0041,96990

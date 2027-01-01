@@ -1,4 +1,4 @@
-<sub>[← Portfolio](../../README.md) &nbsp;|&nbsp; [← 17 Short Yardage](../17-short-yardage/)</sub>
+<sub>[← Portfolio](../../README.md) &nbsp;|&nbsp; [← 17 Short Yardage](../17-short-yardage/) &nbsp;|&nbsp; [19 Play Action and Motion →](../19-play-action-motion/)</sub>
 
 # 18 Separation and CPOE
 ### Separation belongs to the receiver and explains little of a quarterback's CPOE, and the tracking version of CPOE does not forecast a quarterback better
@@ -137,6 +137,6 @@ Code: [`projects/separation_cpoe.py`](../../projects/separation_cpoe.py); frame-
 | [`findings.json`](findings.json) | Every number quoted on this page, machine-readable |
 
 ---
-<sub>[← Portfolio](../../README.md) &nbsp;|&nbsp; [← 17 Short Yardage](../17-short-yardage/)</sub>
+<sub>[← Portfolio](../../README.md) &nbsp;|&nbsp; [← 17 Short Yardage](../17-short-yardage/) &nbsp;|&nbsp; [19 Play Action and Motion →](../19-play-action-motion/)</sub>
 
 <sub>© 2026 Dylan Fanelli. All rights reserved. To cite: Fanelli, D. (2026). *Separation and CPOE*. NFL Analytics. https://github.com/IForSureI/NFL-Analytics/tree/main/reports/18-separation-cpoe</sub>

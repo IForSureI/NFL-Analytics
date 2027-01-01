@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT))
 
 from nflan import data  # noqa: E402
 
-STUDIES = ["flag_audit", "fourth_down_bot", "sack_leverage", "luck_index", "kickoff_value", "pass_run", "box_score_tax", "yac_tax", "run_game_value", "draft_value", "turnovers_forced", "backup_qb_value", "metric_stability_atlas", "explosive_plays", "third_down_luck", "two_point_decisions", "short_yardage", "separation_cpoe", "in_season_snippets", "weekly_db"]
+STUDIES = ["flag_audit", "fourth_down_bot", "sack_leverage", "luck_index", "kickoff_value", "pass_run", "box_score_tax", "yac_tax", "run_game_value", "draft_value", "turnovers_forced", "backup_qb_value", "metric_stability_atlas", "explosive_plays", "third_down_luck", "two_point_decisions", "short_yardage", "separation_cpoe", "play_action_motion", "in_season_snippets", "weekly_db"]
 
 
 def current_season(today: dt.date | None = None) -> int:
@@ -52,6 +52,8 @@ def main():
         load_ngs_rushing(refresh=True)
         from projects.metric_stability_atlas import load_participation, load_pfr_week_def
         load_participation([season - 1, season], refresh=True)      # FTN pressure charting (a season not posted yet is skipped)
+        from projects.play_action_motion import FIRST as FTN_FIRST, load_ftn
+        load_ftn(range(FTN_FIRST, season + 1), refresh_current=season)      # play action and motion charting
         load_pfr_week_def(range(2018, season + 1), refresh_current=season)
     for name in STUDIES:
         print(f"== {name}")

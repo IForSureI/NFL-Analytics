@@ -1,0 +1,925 @@
+{
+ "seasons": "2022-2026",
+ "current_season": 2026,
+ "through_week": 16,
+ "plays": 162992,
+ "charted": 1.0,
+ "dropped": {
+  "scrambles_2022": 905,
+  "trick": 1196,
+  "rpo_dropbacks": 2469,
+  "screens": 7509
+ },
+ "scramble_pa_2022": 0.018,
+ "scramble_pa_later": 0.262,
+ "personnel_through": 2025,
+ "pulled": {
+  "pbp_2026.parquet": "2027-01-01",
+  "ftn_charting_2026.parquet": "2027-01-01",
+  "participation_2025.parquet": "2027-01-01"
+ },
+ "play_action": {
+  "n": 87012,
+  "pa": 18415,
+  "rate": 0.2116,
+  "raw": [
+   0.0913,
+   0.0715,
+   0.111
+  ],
+  "epa_with": 0.1004,
+  "epa_without": 0.0091,
+  "epa": [
+   0.0474,
+   0.025,
+   0.0698
+  ],
+  "outcomes": {
+   "success": [
+    -1.0222,
+    -1.9468,
+    -0.0976
+   ],
+   "yards": [
+    0.9842,
+    0.7906,
+    1.1778
+   ],
+   "explosive": [
+    4.3679,
+    3.8074,
+    4.9284
+   ],
+   "sack": [
+    1.4224,
+    0.9494,
+    1.8954
+   ],
+   "interception": [
+    0.1138,
+    -0.144,
+    0.3716
+   ],
+   "air_yards": [
+    1.5211,
+    1.3146,
+    1.7276
+   ]
+  },
+  "by_qb_location": [
+   {
+    "bin": "shotgun or pistol",
+    "edge": [
+     0.05,
+     0.0177,
+     0.0822
+    ],
+    "plays": 7215
+   },
+   {
+    "bin": "under center",
+    "edge": [
+     0.0364,
+     -0.0158,
+     0.0885
+    ],
+    "plays": 11151
+   }
+  ],
+  "with_alignment_control": [
+   0.0473,
+   0.0198,
+   0.0747
+  ],
+  "by_situation": [
+   {
+    "bin": "1st down",
+    "edge": [
+     0.0687,
+     0.0417,
+     0.0957
+    ],
+    "plays": 11154
+   },
+   {
+    "bin": "2nd and 1-6",
+    "edge": [
+     -0.0327,
+     -0.0842,
+     0.0187
+    ],
+    "plays": 2696
+   },
+   {
+    "bin": "2nd and 7+",
+    "edge": [
+     0.0074,
+     -0.0399,
+     0.0547
+    ],
+    "plays": 3380
+   },
+   {
+    "bin": "3rd/4th and 1-3",
+    "edge": [
+     0.15,
+     0.0117,
+     0.2884
+    ],
+    "plays": 907
+   },
+   {
+    "bin": "3rd/4th and 4+",
+    "edge": [
+     0.1969,
+     -0.0012,
+     0.3951
+    ],
+    "plays": 278
+   }
+  ],
+  "by_motion": [
+   {
+    "bin": "motion",
+    "edge": [
+     0.0569,
+     0.0286,
+     0.0851
+    ],
+    "plays": 11516
+   },
+   {
+    "bin": "no motion",
+    "edge": [
+     0.0389,
+     0.0052,
+     0.0727
+    ],
+    "plays": 6899
+   }
+  ]
+ },
+ "motion": {
+  "pass": {
+   "n": 96990,
+   "motion": 45249,
+   "rate": 0.4665,
+   "raw": [
+    0.0225,
+    0.0058,
+    0.0392
+   ],
+   "epa": [
+    -0.0087,
+    -0.0259,
+    0.0084
+   ],
+   "success": [
+    -0.3189,
+    -0.9735,
+    0.3357
+   ],
+   "no_play_action": [
+    -0.0194,
+    -0.0394,
+    0.0007
+   ],
+   "play_action_held_fixed": [
+    -0.0133,
+    -0.0308,
+    0.0041
+   ]
+  },
+  "run": {
+   "n": 63903,
+   "motion": 33243,
+   "rate": 0.5202,
+   "raw": [
+    -0.0057,
+    -0.0191,
+    0.0076
+   ],
+   "epa": [
+    -0.0054,
+    -0.0187,
+    0.008
+   ],
+   "success": [
+    -0.0974,
+    -0.8859,
+    0.691
+   ]
+  }
+ },
+ "robustness": {
+  "play_action": [
+   {
+    "version": "main",
+    "edge": [
+     0.0474,
+     0.025,
+     0.0698
+    ],
+    "n": 87012
+   },
+   {
+    "version": "run-pass options and screens put back",
+    "edge": [
+     0.0455,
+     0.0251,
+     0.0659
+    ],
+    "n": 96990
+   },
+   {
+    "version": "scrambles out",
+    "edge": [
+     0.0511,
+     0.0279,
+     0.0743
+    ],
+    "n": 83025
+   },
+   {
+    "version": "2022 out",
+    "edge": [
+     0.0371,
+     0.0123,
+     0.0619
+    ],
+    "n": 70075
+   },
+   {
+    "version": "win probability 10-90%, last two minutes of halves out",
+    "edge": [
+     0.045,
+     0.0194,
+     0.0706
+    ],
+    "n": 56914
+   },
+   {
+    "version": "1st and 2nd down only",
+    "edge": [
+     0.0318,
+     0.0091,
+     0.0544
+    ],
+    "n": 59790
+   },
+   {
+    "version": "seasons with personnel data only",
+    "edge": [
+     0.0582,
+     0.0333,
+     0.0831
+    ],
+    "n": 71219
+   },
+   {
+    "version": "personnel not held fixed",
+    "edge": [
+     0.0519,
+     0.0296,
+     0.0741
+    ],
+    "n": 87012
+   },
+   {
+    "version": "quarterback alignment held fixed",
+    "edge": [
+     0.0473,
+     0.0198,
+     0.0747
+    ],
+    "n": 87012
+   }
+  ],
+  "motion_pass": [
+   {
+    "version": "main",
+    "edge": [
+     -0.0087,
+     -0.0259,
+     0.0084
+    ],
+    "n": 96990
+   },
+   {
+    "version": "screens and run-pass options out",
+    "edge": [
+     -0.007,
+     -0.0258,
+     0.0118
+    ],
+    "n": 87012
+   },
+   {
+    "version": "2022 out",
+    "edge": [
+     -0.0025,
+     -0.0216,
+     0.0165
+    ],
+    "n": 77770
+   },
+   {
+    "version": "win probability 10-90%, last two minutes of halves out",
+    "edge": [
+     -0.0073,
+     -0.028,
+     0.0135
+    ],
+    "n": 64326
+   },
+   {
+    "version": "play action held fixed",
+    "edge": [
+     -0.0133,
+     -0.0308,
+     0.0041
+    ],
+    "n": 96990
+   }
+  ]
+ },
+ "diminishing": {
+  "usage": {
+   "slope": [
+    0.0036,
+    -0.0357,
+    0.0429
+   ],
+   "p": 0.853,
+   "per": 0.1,
+   "sd_moderator": 0.0486,
+   "clusters": 32,
+   "n": 87012
+  },
+  "by_usage": [
+   {
+    "bin": "0",
+    "edge": [
+     0.0492,
+     0.0057,
+     0.0928
+    ],
+    "plays": 3619,
+    "label": "10-18%",
+    "lo": 0.1026,
+    "hi": 0.1755
+   },
+   {
+    "bin": "1",
+    "edge": [
+     0.0143,
+     -0.0297,
+     0.0583
+    ],
+    "plays": 4260,
+    "label": "18-21%",
+    "lo": 0.1755,
+    "hi": 0.2087
+   },
+   {
+    "bin": "2",
+    "edge": [
+     0.0584,
+     0.0185,
+     0.0982
+    ],
+    "plays": 4898,
+    "label": "21-25%",
+    "lo": 0.2087,
+    "hi": 0.2489
+   },
+   {
+    "bin": "3",
+    "edge": [
+     0.0448,
+     0.006,
+     0.0836
+    ],
+    "plays": 5638,
+    "label": "25-40%",
+    "lo": 0.2489,
+    "hi": 0.3978
+   }
+  ],
+  "order": {
+   "slope": [
+    -0.0047,
+    -0.0117,
+    0.0023
+   ],
+   "p": 0.192,
+   "per": 1,
+   "sd_moderator": 2.9862,
+   "clusters": 1327,
+   "n": 87012
+  },
+  "by_order": [
+   {
+    "bin": "0",
+    "edge": [
+     0.0667,
+     0.034,
+     0.0994
+    ],
+    "plays": 7717,
+    "label": "1st-3rd"
+   },
+   {
+    "bin": "1",
+    "edge": [
+     0.0348,
+     -0.0023,
+     0.072
+    ],
+    "plays": 6071,
+    "label": "4th-6th"
+   },
+   {
+    "bin": "2",
+    "edge": [
+     0.0303,
+     -0.0113,
+     0.0718
+    ],
+    "plays": 4627,
+    "label": "7th on"
+   }
+  ],
+  "motion_usage": {
+   "slope": [
+    0.0087,
+    -0.0072,
+    0.0246
+   ],
+   "p": 0.274,
+   "per": 0.1,
+   "sd_moderator": 0.1206,
+   "clusters": 32,
+   "n": 96990
+  },
+  "by_motion_usage": [
+   {
+    "bin": "0",
+    "edge": [
+     -0.0284,
+     -0.067,
+     0.0101
+    ],
+    "plays": 7447,
+    "label": "19-39%",
+    "lo": 0.1886,
+    "hi": 0.3937
+   },
+   {
+    "bin": "1",
+    "edge": [
+     -0.0145,
+     -0.0474,
+     0.0183
+    ],
+    "plays": 10406,
+    "label": "39-49%",
+    "lo": 0.3937,
+    "hi": 0.4862
+   },
+   {
+    "bin": "2",
+    "edge": [
+     -0.0174,
+     -0.0493,
+     0.0145
+    ],
+    "plays": 12470,
+    "label": "49-57%",
+    "lo": 0.4862,
+    "hi": 0.568
+   },
+   {
+    "bin": "3",
+    "edge": [
+     0.019,
+     -0.015,
+     0.053
+    ],
+    "plays": 14926,
+    "label": "57-80%",
+    "lo": 0.568,
+    "hi": 0.8017
+   }
+  ],
+  "changes": {
+   "pa_rate_vs_dropback_epa": {
+    "slope_per_10pts": [
+     0.0658,
+     0.0183,
+     0.1132
+    ],
+    "r": [
+     0.29,
+     0.12,
+     0.48
+    ],
+    "pairs": 128
+   },
+   "motion_rate_vs_offense_epa": {
+    "slope_per_10pts": [
+     0.0093,
+     -0.0064,
+     0.0251
+    ],
+    "r": [
+     0.09,
+     -0.05,
+     0.24
+    ],
+    "pairs": 128
+   }
+  }
+ },
+ "repeat": {
+  "rate_yoy": [
+   0.36,
+   0.2,
+   0.49
+  ],
+  "edge_yoy": [
+   -0.01,
+   -0.17,
+   0.13
+  ],
+  "edge_split_half": [
+   0.09,
+   -0.0,
+   0.18
+  ],
+  "pairs": 128,
+  "team_seasons": 160,
+  "edge_sd": 0.162,
+  "typical_se": 0.16,
+  "true_sd": 0.02,
+  "motion_rate_yoy": [
+   0.75,
+   0.62,
+   0.82
+  ],
+  "motion_edge_split_half": [
+   0.11,
+   -0.04,
+   0.27
+  ],
+  "motion_true_sd": 0.027
+ },
+ "establish_run": {
+  "run_epa": {
+   "slope": [
+    0.0005,
+    -0.0146,
+    0.0157
+   ],
+   "p": 0.945,
+   "per": 0.05,
+   "sd_moderator": 0.0615,
+   "clusters": 32,
+   "n": 87012
+  },
+  "run_success": {
+   "slope": [
+    -0.0001,
+    -0.0218,
+    0.0217
+   ],
+   "p": 0.996,
+   "per": 0.05,
+   "sd_moderator": 0.0396,
+   "clusters": 32,
+   "n": 87012
+  },
+  "run_rate": {
+   "slope": [
+    0.0257,
+    0.0063,
+    0.0452
+   ],
+   "p": 0.011,
+   "per": 0.05,
+   "sd_moderator": 0.0431,
+   "clusters": 32,
+   "n": 87012
+  },
+  "success_so_far": {
+   "slope": [
+    0.0112,
+    -0.0031,
+    0.0255
+   ],
+   "p": 0.124,
+   "per": 0.1,
+   "sd_moderator": 0.152,
+   "clusters": 1327,
+   "n": 72066
+  },
+  "runs_so_far": {
+   "slope": [
+    -0.003,
+    -0.0171,
+    0.0111
+   ],
+   "p": 0.676,
+   "per": 5,
+   "sd_moderator": 7.5403,
+   "clusters": 1327,
+   "n": 87012
+  },
+  "by_run_epa": [
+   {
+    "bin": "0",
+    "edge": [
+     0.0468,
+     0.0005,
+     0.0931
+    ],
+    "plays": 3409,
+    "label": "Worst fifth of run games",
+    "lo": -0.2273,
+    "hi": -0.0829
+   },
+   {
+    "bin": "1",
+    "edge": [
+     0.0593,
+     0.0114,
+     0.1073
+    ],
+    "plays": 3511,
+    "label": "Second fifth",
+    "lo": -0.0829,
+    "hi": -0.0438
+   },
+   {
+    "bin": "2",
+    "edge": [
+     0.0649,
+     0.0214,
+     0.1085
+    ],
+    "plays": 3593,
+    "label": "Middle fifth",
+    "lo": -0.0438,
+    "hi": -0.0144
+   },
+   {
+    "bin": "3",
+    "edge": [
+     0.0056,
+     -0.042,
+     0.0532
+    ],
+    "plays": 3809,
+    "label": "Fourth fifth",
+    "lo": -0.0144,
+    "hi": 0.0205
+   },
+   {
+    "bin": "4",
+    "edge": [
+     0.0616,
+     0.0168,
+     0.1063
+    ],
+    "plays": 4093,
+    "label": "Best fifth of run games",
+    "lo": 0.0205,
+    "hi": 0.1255
+   }
+  ]
+ },
+ "by_season": [
+  {
+   "season": 2022,
+   "pa_rate": 0.2082,
+   "pa_edge": [
+    0.0937,
+    0.0412,
+    0.1462
+   ],
+   "motion_rate": 0.3748,
+   "motion_edge": [
+    -0.0371,
+    -0.0774,
+    0.0032
+   ],
+   "pass_motion_rate": 0.3308
+  },
+  {
+   "season": 2023,
+   "pa_rate": 0.1921,
+   "pa_edge": [
+    0.0501,
+    -0.0017,
+    0.1019
+   ],
+   "motion_rate": 0.45,
+   "motion_edge": [
+    -0.0038,
+    -0.0455,
+    0.0379
+   ],
+   "pass_motion_rate": 0.4195
+  },
+  {
+   "season": 2024,
+   "pa_rate": 0.2111,
+   "pa_edge": [
+    0.0549,
+    0.0059,
+    0.104
+   ],
+   "motion_rate": 0.4911,
+   "motion_edge": [
+    -0.0168,
+    -0.0535,
+    0.02
+   ],
+   "pass_motion_rate": 0.4948
+  },
+  {
+   "season": 2025,
+   "pa_rate": 0.2275,
+   "pa_edge": [
+    0.0383,
+    -0.0095,
+    0.0861
+   ],
+   "motion_rate": 0.5508,
+   "motion_edge": [
+    0.0351,
+    -0.0011,
+    0.0712
+   ],
+   "pass_motion_rate": 0.5373
+  },
+  {
+   "season": 2026,
+   "pa_rate": 0.2205,
+   "pa_edge": [
+    -0.003,
+    -0.055,
+    0.049
+   ],
+   "motion_rate": 0.5826,
+   "motion_edge": [
+    -0.0256,
+    -0.0633,
+    0.0121
+   ],
+   "pass_motion_rate": 0.5592
+  }
+ ],
+ "trend": {
+  "play_action": {
+   "slope": [
+    -0.0186,
+    -0.0331,
+    -0.0042
+   ],
+   "p": 0.012,
+   "per": 1,
+   "sd_moderator": 1.3854,
+   "clusters": 1327,
+   "n": 87012
+  },
+  "motion_pass": {
+   "slope": [
+    0.0056,
+    -0.0065,
+    0.0177
+   ],
+   "p": 0.367,
+   "per": 1,
+   "sd_moderator": 1.3878,
+   "clusters": 1327,
+   "n": 96990
+  },
+  "play_action_2022_out": {
+   "slope": [
+    -0.0166,
+    -0.037,
+    0.0037
+   ],
+   "p": 0.109,
+   "per": 1,
+   "sd_moderator": 1.1037,
+   "clusters": 1056,
+   "n": 70075
+  }
+ },
+ "held_out": {
+  "train": "2022-2023",
+  "test": "2024-2026",
+  "play_action": {
+   "train_edge": [
+    0.0711,
+    0.0344,
+    0.1078
+   ],
+   "test_edge": [
+    0.0336,
+    0.0052,
+    0.062
+   ],
+   "test_r2_x10000": [
+    -0.21,
+    -3.4,
+    2.79
+   ]
+  },
+  "motion_pass": {
+   "train_edge": [
+    -0.0194,
+    -0.0486,
+    0.0097
+   ],
+   "test_edge": [
+    -0.0018,
+    -0.023,
+    0.0194
+   ],
+   "test_r2_x10000": [
+    -0.44,
+    -1.57,
+    0.69
+   ]
+  }
+ },
+ "value": {
+  "dropbacks_per_game": 32.8,
+  "points_per_season_per_10pts": [
+   2.6,
+   1.4,
+   3.9
+  ]
+ },
+ "board": {
+  "pa_most": [
+   [
+    "CHI",
+    0.32
+   ],
+   [
+    "MIN",
+    0.3
+   ],
+   [
+    "DET",
+    0.299
+   ]
+  ],
+  "pa_least": [
+   [
+    "CIN",
+    0.142
+   ],
+   [
+    "ARI",
+    0.158
+   ],
+   [
+    "PIT",
+    0.16
+   ]
+  ],
+  "motion_most": [
+   [
+    "SF",
+    0.767
+   ],
+   [
+    "LA",
+    0.729
+   ],
+   [
+    "TB",
+    0.69
+   ]
+  ],
+  "motion_least": [
+   [
+    "PIT",
+    0.461
+   ],
+   [
+    "TEN",
+    0.478
+   ],
+   [
+    "DAL",
+    0.478
+   ]
+  ]
+ }
+}
