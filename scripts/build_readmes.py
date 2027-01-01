@@ -1343,6 +1343,75 @@ def separation_cpoe():
 """
 
 
+def _pam_verdict(f):
+    """The title follows the results: does each edge clear zero once the situation is held fixed?"""
+    pa, m, run = f["play_action"]["epa"], f["motion"]["pass"]["epa"], f["establish_run"]["run_epa"]["slope"]
+    a = "play action adds value" if pa[1] > 0 else "play action's edge is not clear of zero"
+    b = "motion by itself does not" if m[1] <= 0 <= m[2] else ("motion adds value too" if m[1] > 0 else "motion costs a little")
+    c = "a good run game is not needed" if run[1] <= 0 <= run[2] else ("it works better behind a good run game" if run[1] > 0 else "it works better behind a poor run game")
+    return f"{a}, {b}, and {c}"
+
+
+def _zero(v, up, down, none):
+    """The words for an interval: above zero, below zero, or spanning it."""
+    return up if v[1] > 0 else down if v[2] < 0 else none
+
+
+def play_action_motion():
+    f = F("19-play-action-motion")
+    a, m, d, e, rp, h, tr = f["play_action"], f["motion"], f["diminishing"], f["establish_run"], f["repeat"], f["held_out"], f["trend"]
+    cur = f["current_season"]; ss = f["by_season"]; o = a["outcomes"]; bd = f["board"]; ch = d["changes"]
+    iv = lambda v, n=3: f"{v[0]:+.{n}f} (95% interval {v[1]:+.{n}f} to {v[2]:+.{n}f})"
+    sh = lambda v, n=3: f"{v[0]:+.{n}f} ({v[1]:+.{n}f} to {v[2]:+.{n}f})"
+    P = lambda x, n=0: f"{100 * x:.{n}f}%"
+    row = lambda rows, b: next(r for r in rows if r["bin"] == b)
+    teams = lambda rows: ", ".join(f"{t} ({P(v)})" for t, v in rows)
+    rob = f["robustness"]["play_action"]; lo = min(rob, key=lambda r: r["edge"][0]); hi = max(rob, key=lambda r: r["edge"][0])
+    nclear = sum(r["edge"][1] > 0 for r in rob)
+    keep = a["epa"][0] / a["raw"][0]
+    sit = "; ".join(f"{r['bin']} {sh(r['edge'])}" for r in a["by_situation"])
+    five = [e[k]["p"] for k in ("run_epa", "run_success", "run_rate", "success_so_far", "runs_so_far")]
+    return f"""# 19 Play Action and Motion: {_pam_verdict(f)}
+
+**The question:** every offensive staff is told to fake more and move more, and that the fake only works once the run is established. Are play action and pre-snap motion worth it once the situation is held fixed, do they still pay when a team uses them more, and does play action need a good run game? My bets before running the controlled models: play action keeps most of its raw edge, the edge shrinks with use, it does not need the run, and motion is worth a little on passes and nothing on runs.
+**Inspired by:** the public work on whether running well helps the play fake, by Ben Baldwin (Football Outsiders) and Josh Hermsmeyer (FiveThirtyEight). What is new here is the FTN charting: motion as well as play action, every season since {ss[0]['season']}, and a direct test of what happens as use rises.
+**Data:** nflverse play-by-play, {f['seasons']} regular seasons ({f['plays']:,} runs and dropbacks; {cur} through Week {f['through_week']}), joined play by play to FTN Data via nflverse (play action, motion, run-pass option and screen flags; every play matched) and to nflverse participation for offensive personnel ({f['seasons'].split('-')[0]}-{f['personnel_through']}; {cur} is not posted). Pulled {f['pulled'][f'ftn_charting_{cur}.parquet']}. FTN's charting is licensed CC-BY-SA 4.0.
+**Code:** [`projects/play_action_motion.py`](../../projects/play_action_motion.py). Follows up the play-action next step in [study 06](../06-pass-run/).
+
+## What I found
+1. **Play action adds {a['epa'][0]:+.3f} EPA per dropback with the situation held fixed, {P(keep)} of its raw edge.** Dropbacks with a fake averaged {a['epa_with']:+.3f} EPA and those without {a['epa_without']:+.3f}, a raw gap of {sh(a['raw'])} on {a['pa']:,} fakes in {a['n']:,} dropbacks. Part of that is when teams fake and who is throwing; against the same down, distance, field position, score, clock, personnel, quarterback and defense the edge is {iv(a['epa'])}. My bet that it keeps most of the raw edge {'held' if keep > 0.6 else 'mostly failed: about half is the situation' if keep > 0.4 else 'failed'}. It is a bigger-play call, not a safer one: {o['explosive'][0]:+.1f} points of 20-yard plays ({o['explosive'][1]:+.1f} to {o['explosive'][2]:+.1f}), {o['yards'][0]:+.1f} yards a dropback and throws {o['air_yards'][0]:+.1f} yards deeper, but {o['sack'][0]:+.1f} points of sack rate ({o['sack'][1]:+.1f} to {o['sack'][2]:+.1f}) and {o['success'][0]:+.1f} points of success rate ({o['success'][1]:+.1f} to {o['success'][2]:+.1f}). Interceptions: {o['interception'][0]:+.2f} points ({o['interception'][1]:+.2f} to {o['interception'][2]:+.2f}).
+2. **The clearest edge is on first down.** By situation: {sit}. Third and fourth down rest on few fakes ({row(a['by_situation'], '3rd/4th and 1-3')['plays']:,} and {row(a['by_situation'], '3rd/4th and 4+')['plays']:,}), so I would not build a plan on those two. From shotgun or pistol the edge is {sh(row(a['by_qb_location'], 'shotgun or pistol')['edge'])} and from under center {sh(row(a['by_qb_location'], 'under center')['edge'])}, and those intervals overlap almost entirely.
+3. **Motion by itself {_zero(m['pass']['epa'], 'adds value on passes', 'costs a little on passes', 'adds nothing I can measure on passes')}, and {_zero(m['run']['epa'], 'adds value on runs', 'costs a little on runs', 'nothing on runs')}.** On {m['pass']['n']:,} dropbacks the raw gap is {sh(m['pass']['raw'])}; with the situation, quarterback and defense held fixed it is {iv(m['pass']['epa'])}. On {m['run']['n']:,} designed runs it is {iv(m['run']['epa'])}. The raw edge on passes comes from who uses motion and when. My bet on a small gain on passes {'held' if m['pass']['epa'][1] > 0 else 'failed'}. This is all motion before or at the snap together, because the flag does not separate a shift from a man running at the snap. Play action's edge with motion is {sh(row(a['by_motion'], 'motion')['edge'])} and without it {sh(row(a['by_motion'], 'no motion')['edge'])}.
+4. **Teams that fake more {_zero(d['usage']['slope'], 'get more from each fake', 'get less from each fake', 'do not measurably get less from each fake, but the test is loose')}.** Measured by a team's play-action rate in its other games that season, each 10 points of extra use moves the edge by {iv(d['usage']['slope'])}. {'That interval is nearly as wide as the edge itself, so it rules out neither a flat edge nor one that is mostly gone after 10 more points of use. ' if d['usage']['slope'][1] <= 0 <= d['usage']['slope'][2] else ''}The heaviest quarter of users ({d['by_usage'][-1]['label']} of dropbacks) still got {sh(d['by_usage'][-1]['edge'])}. Inside a game the first three fakes were worth {sh(d['by_order'][0]['edge'])}, the next three {sh(d['by_order'][1]['edge'])} and the rest {sh(d['by_order'][2]['edge'])}; the slope per fake already shown is {iv(d['order']['slope'])}, so {_zero(d['order']['slope'], 'the edge grows through the game', 'the edge wears off', 'the drop is suggestive, not established')}. Motion shows the same: {iv(d['motion_usage']['slope'])} per 10 points of use.
+5. **Play action {_zero(e['run_epa']['slope'], 'works better behind a good run game', 'works better behind a poor run game', 'does not need a good run game')}.** Each extra 0.05 EPA per designed run in a team's other games (about {0.05 / e['run_epa']['sd_moderator']:.1f} standard deviations) changes the edge by {iv(e['run_epa']['slope'])}; each 5 points of rushing success by {iv(e['run_success']['slope'], 4)}. The worst fifth of run games got {sh(e['by_run_epa'][0]['edge'])} from a fake and the best fifth {sh(e['by_run_epa'][-1]['edge'])}. Inside the game, neither how well the runs have gone so far ({sh(e['success_so_far']['slope'])} per 10 points of success) nor how many there have been ({sh(e['runs_so_far']['slope'])} per five runs) {'moves it measurably' if min(five[3:]) > 0.05 else 'is clearly flat: one of the two clears zero'}. The one hint the other way is run frequency: teams that run 5 points more often get {sh(e['run_rate']['slope'])} more per fake (p = {e['run_rate']['p']:.3f}). It is one of five run-game tests, and with that counted (Bonferroni p = {min(1, 5 * e['run_rate']['p']):.3f}) {'it still stands' if 5 * e['run_rate']['p'] < 0.05 else 'I read it as borderline'}.
+6. **Play action's edge {_zero(tr['play_action']['slope'], 'may be growing', 'may be fading', 'shows no clear trend')} since {ss[0]['season']}, and motion's has not followed its use.** By season the play-action edge is {"; ".join(f"{r['season']} {r['pa_edge'][0]:+.3f}" for r in ss)}, a change of {iv(tr['play_action']['slope'])} a season. {cur} alone is {sh(ss[-1]['pa_edge'])}. I looked at this after seeing the seasons, and with {ss[0]['season']} left out the slope is {sh(tr['play_action_2022_out']['slope'])}, so it is a warning, not a finding I would bet on. Motion went from {P(ss[0]['motion_rate'])} of plays to {P(ss[-1]['motion_rate'])} while its edge on passes moved by {sh(tr['motion_pass']['slope'])} a season.
+7. **How often a team fakes is a trait; how much it gains from a fake is mostly noise.** Play-action rate repeats from season to season at r = {rp['rate_yoy'][0]:.2f} ({rp['rate_yoy'][1]:.2f} to {rp['rate_yoy'][2]:.2f}) and motion rate at {rp['motion_rate_yoy'][0]:.2f}. A team's own play-action edge repeats at {rp['edge_yoy'][0]:.2f} ({rp['edge_yoy'][1]:.2f} to {rp['edge_yoy'][2]:.2f}), and {rp['edge_split_half'][0]:.2f} between odd and even weeks. The spread of team edges ({rp['edge_sd']:.2f}) is about what sampling noise alone gives ({rp['typical_se']:.2f}). In {cur} the heaviest users are {teams(bd['pa_most'])} and the lightest {teams(bd['pa_least'])}; motion is highest for {teams(bd['motion_most'])} and lowest for {teams(bd['motion_least'])}.
+
+![Edges](edges.png)
+![Usage](usage.png)
+![Run game](run_game.png)
+![Trend](trend.png)
+
+## Method
+- **Plays:** regular-season runs and dropbacks (throws, sacks, scrambles) with an EPA value, kneels, spikes and trick plays out. Play action is measured on dropbacks that are not run-pass options ({f['dropped']['rpo_dropbacks']:,}) or screens ({f['dropped']['screens']:,}); motion on all dropbacks and on designed runs separately.
+- **{ss[0]['season']} scrambles are out** ({f['dropped']['scrambles_2022']:,} plays). FTN marks {P(f['scramble_pa_2022'])} of them as play action against {P(f['scramble_pa_later'])} from {ss[0]['season'] + 1} on, so the flag was not recorded on scrambles that year.
+- **Controls:** down by distance, field position, score, quarter by two-minute window, win probability, home field and personnel grouping, plus an average for every quarterback-season (team-season on runs) and every defense-season. Both the outcome and the call are stripped of these, then compared.
+- **Use and run game:** a play's team numbers come from that team's other games in the season, so a play never helps set its own usage or run-game number.
+- **Intervals:** standard errors clustered by game for average edges and by franchise (32) for anything that depends on how a team plays.
+- **What it is worth:** if the average edge held for the added fakes, 10 more points of play action on {f['value']['dropbacks_per_game']:.0f} dropbacks a game would be {f['value']['points_per_season_per_10pts'][0]:.1f} points a season ({f['value']['points_per_season_per_10pts'][1]:.1f} to {f['value']['points_per_season_per_10pts'][2]:.1f}).
+
+## Limits
+- This is observational. Coordinators call the fake when they like the look, and the play-by-play does not show the look. The controls remove what the situation, quarterback and defense explain, not that.
+- Year-to-year changes cannot settle it: teams that raised their play-action rate by 10 points gained {sh(ch['pa_rate_vs_dropback_epa']['slope_per_10pts'])} EPA on every dropback, far more than the extra fakes could produce on their own ({0.1 * a['epa'][0]:+.3f}), so the likelier reading is that offenses playing well fake more. For motion rate and offensive EPA the same change is {sh(ch['motion_rate_vs_offense_epa']['slope_per_10pts'])}.
+- The motion flag is any motion before or at the snap. Motion at the snap may behave differently and is not separable here.
+- {cur} has no personnel data yet, so those plays share one "unknown" grouping; with personnel dropped from every season the edge is {sh(next(r for r in rob if r['version'] == 'personnel not held fixed')['edge'])}.
+- The benefit of motion to the quarterback's read of the coverage, or of a fake to later runs, is not credited to those plays.
+
+## Files
+`team_seasons.csv`, `robustness.csv`, `findings.json`
+"""
+
+
 REPORTS = [("01-flag-audit", flag_audit), ("02-fourth-down-bot", fourth), ("03-sack-leverage", sacks),
            ("04-luck-index", luck), ("05-kickoff-value", kickoff), ("06-pass-run", passrun), ("07-box-score-tax", box_score_tax), ("08-yac-tax", yac_tax),
            ("09-run-game-value", run_game_value), ("10-draft-value", draft_value), ("11-turnovers-forced", turnovers_forced),
@@ -1351,7 +1420,8 @@ REPORTS = [("01-flag-audit", flag_audit), ("02-fourth-down-bot", fourth), ("03-s
            ("15-third-down-luck", third_down_luck),
            ("16-two-point-decisions", two_point),
            ("17-short-yardage", short_yardage),
-           ("18-separation-cpoe", separation_cpoe)]
+           ("18-separation-cpoe", separation_cpoe),
+           ("19-play-action-motion", play_action_motion)]
 
 
 UPCOMING = [("09", "Run Game Value", "How much of a running back's production is his, and do contracts pay for that part?"),
@@ -1675,6 +1745,7 @@ I'm Dylan Fanelli, and this is the NFL analytics portfolio I am building toward 
 | Pro scouting, self-scout and front office | Is a team's third-down and red-zone success a trait or a streak, and how much of it will last? | [15 Third Downs and the Red Zone](reports/15-third-down-luck/) |
 | Head coach and offensive staff | Is a quarterback sneak worth calling on 3rd and 4th and short, and how does it move the fourth-down chart? | [17 Short Yardage](reports/17-short-yardage/) |
 | Quarterback evaluation, pro scouting and the draft room | How much of a quarterback's CPOE is his receivers getting open, and should we judge him on the box-score or the tracking version? | [18 Separation and CPOE](reports/18-separation-cpoe/) |
+| Offensive coordinator and self-scout | Should we fake and move more, and do we need to run well first? | [19 Play Action and Motion](reports/19-play-action-motion/) |
 
 <a id="how-i-work"></a>
 ## How I work

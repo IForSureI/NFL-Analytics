@@ -43,14 +43,20 @@ def style():
     })
 
 
-def finish(fig, ax, title: str, subtitle: str, path, source: str = "Data: nflverse play-by-play. Chart: Dylan Fanelli"):
-    """Title in the display face, subtitle in italic, the study number on the plate, a plain source line."""
-    ax.set_title(title, pad=26, fontfamily=DISPLAY, fontweight="bold", fontsize=12, color=INK)
-    ax.text(0, 1.02, subtitle, transform=ax.transAxes, color=MUTED, fontsize=10, va="bottom", style="italic")
+def finish(fig, ax, title: str, subtitle: str, path, source: str = "Data: nflverse play-by-play. Chart: Dylan Fanelli",
+           panels: bool = False):
+    """Title in the display face, subtitle in italic, the study number on the plate, a plain source line.
+    panels: the title runs across side-by-side axes, so it must not push them apart."""
+    head = ax.set_title(title, pad=26, fontfamily=DISPLAY, fontweight="bold", fontsize=12, color=INK)
+    sub = ax.text(0, 1.02, subtitle, transform=ax.transAxes, color=MUTED, fontsize=10, va="bottom", style="italic")
     fig.text(0.01, 0.005, source, color=MUTED, fontsize=8, ha="left", va="bottom")
     study = Path(path).parent.name.split("-")[0]
     if study.isdigit():  # the study number sits on the plate's bottom corner, clear of any title length
         fig.text(0.99, 0.005, study, color=ACCENT, fontsize=13, ha="right", va="bottom", fontfamily=DISPLAY, fontweight="bold")
-    fig.tight_layout(rect=(0, 0.02, 1, 1))
+    for t in (head, sub):
+        t.set_in_layout(not panels)
+    fig.tight_layout(rect=(0, 0.02, 1, 0.89 if panels else 1))
+    for t in (head, sub):
+        t.set_in_layout(True)
     fig.savefig(path, bbox_inches="tight")
     plt.close(fig)

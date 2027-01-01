@@ -47,3 +47,12 @@ All data is public and loaded by `nflan/data.py` from the [nflverse data release
 | `dr_av` | Approximate Value earned for the drafting team |
 | `seasons_started` | Seasons as his team's primary starter at his position |
 | `games`, `probowls`, `allpro` | Games played, Pro Bowls, first-team All-Pro selections |
+
+## FTN charting columns used in study 19
+
+| Column | Meaning |
+|---|---|
+| `is_play_action`, `is_motion` | A play fake on a dropback; motion before or at the snap |
+| `is_rpo`, `is_screen_pass`, `is_trick_play` | Run-pass option, screen pass, trick play |
+| `qb_location` | Quarterback at the snap: `U` under center, `S` shotgun, `P` pistol |
+| `offense_personnel` | Players by position on the field (nflverse participation, posted after the season) |

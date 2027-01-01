@@ -37,3 +37,5 @@ Terms used across the studies, in plain language first and the formal version se
 | **Separation** (NGS) | Distance in yards from the receiver to the nearest defender when the ball arrives (catch or incompletion) | NFL Next Gen Stats player tracking |
 | **aDOT** (average depth of target) | How far downfield the passes travel | Mean air yards per attempt (QB) or per target (receiver) |
 | **Pressure** (FTN) | A pass play where the quarterback was pressured, sacks included | FTN charting via nflverse participation, 2023 on |
+| **Play action** (FTN) | A dropback with a fake handoff. Run-pass options are charted apart | FTN Data via nflverse, 2022 on |
+| **Motion** (FTN) | An offensive player in motion before or at the snap; the flag does not separate the two | FTN Data via nflverse, 2022 on |
