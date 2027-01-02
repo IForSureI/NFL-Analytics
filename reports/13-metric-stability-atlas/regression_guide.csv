@@ -1,56 +1,56 @@
 metric,label,unit,k_trials,per_game,regress_after_4_games,regress_after_8_games,regress_after_17_games
-off_epa,Offense EPA/play,plays,323.3,62.38,0.564,0.393,0.234
-off_sr,Offense success rate,plays,324.7,62.38,0.566,0.394,0.234
-off_pass_epa,Offense EPA/dropback,dropbacks,250.8,37.62,0.625,0.454,0.282
-off_rush_epa,Offense EPA/designed run,runs,435.0,24.49,0.816,0.69,0.511
-off_early_epa,Offense early-down EPA/play,early-down plays,345.7,48.19,0.642,0.473,0.297
-off_explosive,Offense explosive play rate,plays,703.8,62.38,0.738,0.585,0.399
-off_sack_rate,Sack rate allowed,dropbacks,314.8,37.62,0.677,0.511,0.33
+off_epa,Offense EPA/play,plays,323.1,62.38,0.564,0.393,0.234
+off_sr,Offense success rate,plays,324.6,62.38,0.565,0.394,0.234
+off_pass_epa,Offense EPA/dropback,dropbacks,250.7,37.62,0.625,0.454,0.282
+off_rush_epa,Offense EPA/designed run,runs,434.9,24.49,0.816,0.689,0.511
+off_early_epa,Offense early-down EPA/play,early-down plays,345.1,48.19,0.642,0.472,0.296
+off_explosive,Offense explosive play rate,plays,703.7,62.38,0.738,0.585,0.399
+off_sack_rate,Sack rate allowed,dropbacks,314.7,37.62,0.676,0.511,0.33
 off_hit_rate,Sack-or-hit rate allowed,dropbacks,225.5,37.62,0.6,0.428,0.261
 off_pressure_rate,Pressure rate allowed (FTN),dropbacks,398.3,37.24,0.728,0.572,0.386
-off_int_rate,Interception rate thrown,dropbacks,1504.6,37.62,0.909,0.833,0.702
-off_fumble_lost_rate,Fumbles lost per play,plays,8456.6,62.38,0.971,0.944,0.889
+off_int_rate,Interception rate thrown,dropbacks,1504.9,37.62,0.909,0.833,0.702
+off_fumble_lost_rate,Fumbles lost per play,plays,8462.1,62.38,0.971,0.944,0.889
 off_rz_td,Red-zone TD rate,red-zone trips,139.1,3.19,0.916,0.845,0.72
-off_third_down,Third-down conversion rate,third downs,157.2,13.0,0.751,0.602,0.416
+off_third_down,Third-down conversion rate,third downs,157.3,13.0,0.751,0.602,0.416
 off_proe,Pass rate over expected (neutral),neutral plays,96.3,26.5,0.476,0.312,0.176
 off_penalty_rate,Offensive penalties per 100 snaps,snaps,1949.6,66.94,0.879,0.785,0.631
-def_epa,Defense EPA/play allowed,plays,883.2,62.21,0.78,0.64,0.455
-def_sr,Defense success rate allowed,plays,763.7,62.21,0.754,0.605,0.419
-def_pass_epa,Defense EPA/dropback allowed,dropbacks,763.5,37.62,0.835,0.717,0.544
-def_rush_epa,Defense EPA/designed run allowed,runs,625.5,24.58,0.864,0.761,0.6
-def_early_epa,Defense early-down EPA allowed,early-down plays,770.7,48.19,0.8,0.667,0.485
-def_explosive,Explosive plays allowed,plays,1052.4,62.21,0.809,0.679,0.499
-def_sack_rate,Defense sack rate,dropbacks,1745.1,37.62,0.921,0.853,0.732
-def_hit_rate,Defense sack-or-hit rate,dropbacks,639.7,37.62,0.81,0.68,0.5
+def_epa,Defense EPA/play allowed,plays,883.1,62.21,0.78,0.64,0.455
+def_sr,Defense success rate allowed,plays,763.9,62.21,0.754,0.605,0.419
+def_pass_epa,Defense EPA/dropback allowed,dropbacks,763.6,37.62,0.835,0.717,0.544
+def_rush_epa,Defense EPA/designed run allowed,runs,625.2,24.58,0.864,0.761,0.599
+def_early_epa,Defense early-down EPA allowed,early-down plays,769.5,48.19,0.8,0.666,0.484
+def_explosive,Explosive plays allowed,plays,1052.6,62.21,0.809,0.679,0.499
+def_sack_rate,Defense sack rate,dropbacks,1743.5,37.62,0.921,0.853,0.732
+def_hit_rate,Defense sack-or-hit rate,dropbacks,639.6,37.62,0.81,0.68,0.5
 def_pressure_rate,Defense pressure rate (FTN),dropbacks,518.3,37.29,0.777,0.635,0.45
-def_int_rate,Interceptions per dropback,dropbacks,1880.6,37.62,0.926,0.862,0.746
-def_fumble_lost_rate,Fumbles recovered per play,plays,16009.8,62.21,0.985,0.97,0.938
+def_int_rate,Interceptions per dropback,dropbacks,1881.8,37.62,0.926,0.862,0.746
+def_fumble_lost_rate,Fumbles recovered per play,plays,16020.9,62.21,0.985,0.97,0.938
 def_rz_td,Red-zone TD rate allowed,red-zone trips,381.0,3.22,0.967,0.937,0.874
-def_third_down,Third-down rate allowed,third downs,487.7,13.0,0.904,0.824,0.688
-def_penalty_rate,Defensive penalties per 100 snaps,snaps,1264.7,66.75,0.826,0.703,0.527
-st_epa,Special teams net EPA/kick play,kick plays,612.2,27.5,0.848,0.736,0.567
+def_third_down,Third-down rate allowed,third downs,487.3,13.0,0.904,0.824,0.688
+def_penalty_rate,Defensive penalties per 100 snaps,snaps,1264.3,66.75,0.826,0.703,0.527
+st_epa,Special teams net EPA/kick play,kick plays,612.0,27.5,0.848,0.736,0.567
 st_fg_pct,Field goal rate,attempts,262.5,2.17,0.968,0.938,0.877
 st_net_punt,Net punt yards,punts,82.7,4.47,0.822,0.698,0.521
-net_epa,Net EPA/play (offense minus defense),plays,395.8,62.38,0.613,0.442,0.272
-net_sr,Net success rate,plays,444.2,62.38,0.64,0.471,0.295
+net_epa,Net EPA/play (offense minus defense),plays,395.7,62.38,0.613,0.442,0.272
+net_sr,Net success rate,plays,444.6,62.38,0.641,0.471,0.295
 res_point_diff,Point differential per game,games,6.7,1.0,0.626,0.455,0.282
 res_win_pct,Win %,games,9.3,1.0,0.7,0.539,0.355
-qb_epa,QB EPA/dropback,dropbacks,246.5,35.56,0.634,0.464,0.29
-qb_sr,QB success rate,dropbacks,226.5,35.56,0.614,0.443,0.273
+qb_epa,QB EPA/dropback,dropbacks,246.4,35.56,0.634,0.464,0.29
+qb_sr,QB success rate,dropbacks,226.4,35.56,0.614,0.443,0.272
 qb_cpoe,QB CPOE,attempts,279.5,31.2,0.691,0.528,0.345
 qb_sack_rate,QB sack rate,dropbacks,289.6,35.56,0.671,0.504,0.324
-qb_int_rate,QB interception rate,attempts,1342.0,31.94,0.913,0.84,0.712
+qb_int_rate,QB interception rate,attempts,1342.2,31.94,0.913,0.84,0.712
 qb_adot,QB aDOT,attempts,226.5,31.92,0.639,0.47,0.294
 wr_tgt_share,Receiver target share,team targets,84.4,33.5,0.387,0.24,0.129
 wr_epa_tgt,Receiver EPA/target,targets,159.7,5.89,0.871,0.772,0.615
-wr_ypt,Receiver yards/target,targets,110.2,5.89,0.824,0.7,0.524
+wr_ypt,Receiver yards/target,targets,110.1,5.89,0.824,0.7,0.524
 wr_adot,Receiver aDOT,targets,16.6,5.89,0.413,0.26,0.142
 wr_croe,Receiver catch rate over expected,targets,153.5,5.88,0.867,0.766,0.606
 wr_yacoe,Receiver YAC over expected/catch,catches,82.5,3.93,0.84,0.724,0.553
-rb_sr,Rusher success rate,carries,325.2,13.09,0.861,0.756,0.594
+rb_sr,Rusher success rate,carries,324.6,13.09,0.861,0.756,0.593
 rb_epa,Rusher EPA/carry,carries,375.3,13.09,0.878,0.782,0.628
 rb_ypc,Rusher yards/carry,carries,294.1,13.09,0.849,0.737,0.569
-rb_explosive,Rusher 10+ yard run rate,carries,287.6,13.09,0.846,0.733,0.564
+rb_explosive,Rusher 10+ yard run rate,carries,287.7,13.09,0.846,0.733,0.564
 rb_ryoe,Rusher RYOE/carry (NGS),carries,474.1,15.83,0.882,0.789,0.638
 pr_pressure_rate,Pass rusher pressures per 100 snaps (PFR),defensive snaps,179.0,37.82,0.542,0.372,0.218
 pr_sack_rate,Pass rusher sacks per 100 snaps (PFR),defensive snaps,483.3,37.82,0.762,0.615,0.429

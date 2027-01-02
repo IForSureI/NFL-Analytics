@@ -1,10 +1,10 @@
 {
   "pulled":{
-    "pbp_2026.parquet":"2026-12-16"
+    "pbp_2026.parquet":"2027-01-02"
   },
   "seasons":"2018-2025",
   "current_season":2026,
-  "through_week":14,
+  "through_week":16,
   "early_games":8,
   "n_splits":200,
   "train":"2018-2022",
@@ -665,7 +665,7 @@
   "robust_off_gain_ci_above_zero":0,
   "study13":{
     "off_explosive":{
-      "split_half_r":0.418,
+      "split_half_r":0.419,
       "yoy_r":0.232,
       "seasons":"2006-2025"
     },
@@ -675,7 +675,7 @@
       "seasons":"2006-2025"
     },
     "off_epa":{
-      "split_half_r":0.61,
+      "split_half_r":0.611,
       "yoy_r":0.438,
       "seasons":"2006-2025"
     },
@@ -687,29 +687,29 @@
   },
   "current_teams":32,
   "current_share_signal_expl":{
-    "off":0.567,
-    "def":0.399
+    "off":0.603,
+    "def":0.436
   },
   "current_share_signal_non":{
-    "off":0.645,
-    "def":0.453
+    "off":0.679,
+    "def":0.489
   },
   "current_top_off_expl":[
     [
       "DET",
-      11.5,
-      10.3
-    ],
-    [
-      "SF",
-      11.3,
-      10.2
+      11.0,
+      10.1
     ],
     [
       "BUF",
       10.9,
       10.0
+    ],
+    [
+      "SF",
+      10.9,
+      10.0
     ]
   ],
-  "current_league_expl_rate":8.73
+  "current_league_expl_rate":8.67
 }

@@ -27,10 +27,10 @@
     4.07
   ],
   "predict_ratio_ci90":[
-    1.29,
-    2.76
+    1.27,
+    2.69
   ],
-  "share_boot_market_above_predict":0.769,
+  "share_boot_market_above_predict":0.793,
   "future_sacks_per_extra_sack":0.329,
   "future_sacks_per_extra_nonsack_pressure":0.171,
   "musd_per_future_sack_buying_sacks":2.62,
@@ -177,7 +177,7 @@
   ],
   "current_season":2026,
   "fa_class":2027,
-  "fa_rushers_n":73,
+  "fa_rushers_n":74,
   "fa_buy_targets":[
     [
       "Dante Fowler Jr.",
@@ -243,13 +243,13 @@
   "yoy_r_cmp_pct":0.244,
   "r_next_int_rate_from_int_rate":0.32,
   "r_next_ypt_from_ypt":0.137,
-  "cov_market_contracts":599,
-  "musd_per_int_2026":0.91,
+  "cov_market_contracts":600,
+  "musd_per_int_2026":0.9,
   "musd_per_int_ci":[
     0.47,
-    1.34
+    1.33
   ],
-  "musd_per_ypt_2026":-0.86,
+  "musd_per_ypt_2026":-0.87,
   "musd_per_ypt_ci":[
     -1.18,
     -0.55

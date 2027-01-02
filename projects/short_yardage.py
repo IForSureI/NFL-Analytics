@@ -118,6 +118,12 @@ def deepest_go(yardline_100, p_star, p):
     return int(y[ok].max()) if ok.any() else None
 
 
+def go_spots(p_star, p):
+    """How many yard lines a conversion chance p clears the break-even at. The win-probability line is jagged, so its deepest
+    clear spot can have no-go spots in front of it; the count does not hide them."""
+    return int((np.asarray(p, float) >= np.asarray(p_star, float)).sum())
+
+
 def ep_breakeven(ep1, yardline_100, extra, opp_start_after_punt, p_make, kickoff_start):
     """Break-even conversion chance on expected points. ep1: EP of a 1st-and-10 (or goal to go) by yardline_100 (1-99).
     Convert: EP of a first down past the sticks (a touchdown, 7 minus the opponent's EP after the kickoff, when it
@@ -572,6 +578,7 @@ def main():
                        "wp_own_30": [round(float(gi.wp_convert[70]), 4), round(float(gi.wp_best_kick[70]), 4)],
                        "own_half_spots_wp_never_go": int((grid[grid.yardline_100 > 50].p_breakeven >= 1).sum()), "own_half_spots": int((grid.yardline_100 > 50).sum()),
                        "deepest_go_wp": {k: deepest_go(grid.yardline_100, grid.p_breakeven, p_) for k, p_ in (("model", grid.p_model), ("run", run1), ("league_sneak", oth1), ("phi_sneak", phi1))},
+                       "go_spots_wp": {k: go_spots(grid.p_breakeven, p_) for k, p_ in (("model", grid.p_model), ("run", run1), ("league_sneak", oth1), ("phi_sneak", phi1))}, "spots": int(len(grid)),
                        "deepest_go_ep": {k: deepest_go(grid.yardline_100, grid.p_breakeven_ep, p_) for k, p_ in (("model", grid.p_model), ("run", run1), ("league_sneak", oth1), ("phi_sneak", phi1))}}
     gl_ = find["go_line"]
     fig, ax = plt.subplots()

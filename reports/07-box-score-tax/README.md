@@ -83,7 +83,7 @@ Contracts ending after 2026 (Over The Cap via nflverse), still active in 2026, r
 
 ### 8. Coverage: the same idea failed, and that matters.
 
-I expected interceptions to be the coverage version of sacks. In PFR's charting, interception rate repeats best (r = 0.32), above completion % allowed (r = 0.24) and yards per target allowed (r = 0.14). The market pays about \$0.91M per platform-year interception. Public coverage stats are too noisy to call that a mistake, so I don't.
+I expected interceptions to be the coverage version of sacks. In PFR's charting, interception rate repeats best (r = 0.32), above completion % allowed (r = 0.24) and yards per target allowed (r = 0.14). The market pays about \$0.90M per platform-year interception. Public coverage stats are too noisy to call that a mistake, so I don't.
 
 <p align="center"><img src="coverage_stability.png" width="720" alt="Coverage stats: how much each one repeats."></p>
 <p align="center"><sub>Coverage stats: how much each one repeats.</sub></p>

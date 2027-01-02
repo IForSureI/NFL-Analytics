@@ -1,16 +1,16 @@
 {
  "pulled": {
-  "pbp_2026.parquet": "2026-12-16",
-  "ngs_receiving.parquet": "2026-12-16",
-  "ngs_passing.parquet": "2026-12-16"
+  "pbp_2026.parquet": "2027-01-02",
+  "ngs_receiving.parquet": "2027-01-02",
+  "ngs_passing.parquet": "2027-01-02"
  },
  "seasons": "2016-2025",
  "current_season": 2026,
- "through_week": 14,
+ "through_week": 16,
  "boot": 1000,
  "train": "2016-2020",
  "test": "2021-2024",
- "attempts": 173256,
+ "attempts": 173255,
  "attempts_with_sep": 98902,
  "sep_coverage": 0.5708,
  "receiver_games": 12853,
@@ -116,7 +116,7 @@
   "slope_sep": [
    2.118,
    0.467,
-   3.753
+   3.752
   ],
   "oos_r2_sep": -0.0372,
   "oos_r2_sep_aggr": -0.0237,
@@ -243,7 +243,7 @@
    "next_epa": [
     0.163,
     0.003,
-    0.313
+    0.314
    ]
   },
   "sep": {
@@ -298,11 +298,11 @@
    "epa_ngs_minus_epa_cpoe": [
     -0.0034,
     -0.053,
-    0.0376
+    0.0375
    ],
    "epa_cpoe_minus_epa": [
     0.002,
-    -0.0552,
+    -0.0551,
     0.0247
    ],
    "sep_added": [
@@ -374,58 +374,58 @@
    "n": 38,
    "most_helped": [
     [
-     "T.Huntley",
-     "BAL",
-     6.66,
-     0.95,
-     -3.77,
-     0.06
-    ],
-    [
      "D.Watson",
      "CLE",
-     5.39,
+     5.8,
      -1.04,
-     -5.07,
-     0.51
+     -5.4,
+     0.48
+    ],
+    [
+     "J.Winston",
+     "NYG",
+     2.53,
+     -6.12,
+     -7.72,
+     0.02
     ],
     [
      "J.Burrow",
      "CIN",
-     3.13,
-     7.6,
-     4.74,
-     -0.16
+     2.46,
+     7.01,
+     3.99,
+     -0.21
     ]
    ],
    "least_helped": [
     [
-     "D.Jones",
-     "IND",
-     -3.37,
-     -6.11,
-     -3.89,
-     -0.03
-    ],
-    [
-     "J.Brissett",
-     "ARI",
-     -3.33,
-     -0.45,
-     2.17,
-     -0.35
-    ],
-    [
      "C.Stroud",
      "HOU",
-     -3.31,
-     1.08,
-     3.29,
-     -0.09
+     -3.68,
+     0.39,
+     2.57,
+     -0.07
+    ],
+    [
+     "K.McCord",
+     "MIA",
+     -2.98,
+     -8.33,
+     -5.33,
+     -0.68
+    ],
+    [
+     "M.Willis",
+     "MIA",
+     -2.7,
+     -5.02,
+     -2.06,
+     -0.13
     ]
    ],
-   "max_abs_sep_part": 2.29,
-   "rank_r": 0.798
+   "max_abs_sep_part": 3.18,
+   "rank_r": 0.838
   }
  }
 }

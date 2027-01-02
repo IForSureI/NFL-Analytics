@@ -3,9 +3,9 @@
 ==============================================================================
 Dep. Variable:                  pa_pg   R-squared:                       0.693
 Model:                            OLS   Adj. R-squared:                  0.692
-Method:                 Least Squares   F-statistic:                     677.4
-Date:                Wed, 16 Dec 2026   Prob (F-statistic):           2.63e-26
-Time:                        04:25:49   Log-Likelihood:                -1245.8
+Method:                 Least Squares   F-statistic:                     676.5
+Date:                Sat, 02 Jan 2027   Prob (F-statistic):           2.68e-26
+Time:                        03:13:00   Log-Likelihood:                -1246.1
 No. Observations:                 608   AIC:                             2498.
 Df Residuals:                     605   BIC:                             2511.
 Df Model:                           2                                         
@@ -14,13 +14,13 @@ Covariance Type:              cluster
                   coef    std err          z      P>|z|      [0.025      0.975]
 -------------------------------------------------------------------------------
 const        6.939e-16      0.133    5.2e-15      1.000      -0.261       0.261
-epa_noto_sd     2.4770      0.095     26.197      0.000       2.292       2.662
-to_rate_sd     -0.8466      0.080    -10.556      0.000      -1.004      -0.689
+epa_noto_sd     2.4768      0.095     26.178      0.000       2.291       2.662
+to_rate_sd     -0.8448      0.080    -10.498      0.000      -1.003      -0.687
 ==============================================================================
-Omnibus:                        5.783   Durbin-Watson:                   2.218
-Prob(Omnibus):                  0.055   Jarque-Bera (JB):                5.720
-Skew:                           0.197   Prob(JB):                       0.0573
-Kurtosis:                       3.266   Cond. No.                         1.31
+Omnibus:                        5.745   Durbin-Watson:                   2.216
+Prob(Omnibus):                  0.057   Jarque-Bera (JB):                5.669
+Skew:                           0.198   Prob(JB):                       0.0587
+Kurtosis:                       3.260   Cond. No.                         1.31
 ==============================================================================
 
 Notes:
@@ -31,9 +31,9 @@ Notes:
 ==============================================================================
 Dep. Variable:             pa_pg_next   R-squared:                       0.078
 Model:                            OLS   Adj. R-squared:                  0.075
-Method:                 Least Squares   F-statistic:                     16.93
-Date:                Wed, 16 Dec 2026   Prob (F-statistic):           1.07e-05
-Time:                        04:25:49   Log-Likelihood:                -1585.6
+Method:                 Least Squares   F-statistic:                     16.98
+Date:                Sat, 02 Jan 2027   Prob (F-statistic):           1.05e-05
+Time:                        03:13:00   Log-Likelihood:                -1585.5
 No. Observations:                 608   AIC:                             3177.
 Df Residuals:                     605   BIC:                             3190.
 Df Model:                           2                                         
@@ -41,13 +41,13 @@ Covariance Type:              cluster
 ===============================================================================
                   coef    std err          z      P>|z|      [0.025      0.975]
 -------------------------------------------------------------------------------
-const        7.355e-16      0.202   3.64e-15      1.000      -0.397       0.397
-epa_noto_sd     0.8819      0.166      5.301      0.000       0.556       1.208
-to_rate_sd     -0.1998      0.141     -1.416      0.157      -0.476       0.077
+const        7.355e-16      0.202   3.64e-15      1.000      -0.396       0.396
+epa_noto_sd     0.8848      0.166      5.322      0.000       0.559       1.211
+to_rate_sd     -0.1980      0.141     -1.408      0.159      -0.474       0.078
 ==============================================================================
-Omnibus:                        8.116   Durbin-Watson:                   2.115
-Prob(Omnibus):                  0.017   Jarque-Bera (JB):                5.896
-Skew:                           0.117   Prob(JB):                       0.0524
+Omnibus:                        8.105   Durbin-Watson:                   2.114
+Prob(Omnibus):                  0.017   Jarque-Bera (JB):                5.885
+Skew:                           0.117   Prob(JB):                       0.0527
 Kurtosis:                       2.578   Cond. No.                         1.31
 ==============================================================================
 

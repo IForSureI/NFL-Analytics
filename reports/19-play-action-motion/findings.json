@@ -14,9 +14,9 @@
  "scramble_pa_later": 0.262,
  "personnel_through": 2025,
  "pulled": {
-  "pbp_2026.parquet": "2027-01-01",
-  "ftn_charting_2026.parquet": "2027-01-01",
-  "participation_2025.parquet": "2027-01-01"
+  "pbp_2026.parquet": "2027-01-02",
+  "ftn_charting_2026.parquet": "2027-01-02",
+  "participation_2025.parquet": "2027-01-02"
  },
  "play_action": {
   "n": 87012,

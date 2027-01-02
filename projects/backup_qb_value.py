@@ -44,26 +44,36 @@ N_BOOT = 1000
 # missed start; this note says whether the absences were injuries, and what is happening now.
 # Rechecked on 2026-12-14 for the teams on the chart against the NFL injury reports (nflverse injuries_2026, through
 # Week 14) and the play-by-play through Dec. 13: LAC and DET added; SF, SEA and NO updated.
-NEWS_CHECKED = "2026-12-14"
+# Rechecked on 2027-01-01 against the NFL injury reports (nflverse injuries_2026, through the Week 17 reports), NFL.com's
+# Jan. 1 roundup and club-beat reports: NE, KC, DEN, LA, NYG, PHI and ATL added; JAX, LAC, SF, NO, PIT, MIA, CLE and NYJ updated.
+# "listed starter out": the depth chart still lists a quarterback first who cannot play, so the team is already on its backup.
+NEWS_CHECKED = "2027-01-01"
 NEWS = {
-    "CLE": ("injury", "Watson tore his Achilles in 2024 and missed all of 2025; Sanders started in Week 9 of 2026 while Watson was in the concussion protocol"),
+    "CLE": ("injury", "Watson tore his Achilles in 2024 and missed all of 2025; Sanders has started every game since Week 13"),
     "HOU": ("injury", "Stroud missed games with a concussion in 2025"),
     "DAL": ("injury", "Prescott missed the second half of 2024 with a hamstring injury"),
     "TB": ("injury", "Mayfield missed three 2026 games with a thumb injury and is back"),
     "CHI": ("injury", "Williams missed three 2026 games with a hamstring injury and is back"),
-    "JAX": ("injury", "Lawrence missed most of the second half of 2024 (shoulder, concussion)"),
-    "SF": ("injury", "Purdy missed 2025 games with a toe injury and Week 12 of 2026 with an ankle injury; he started Weeks 13 and 14"),
-    "NYJ": ("none", "Smith left the Week 10 game with an ankle injury and started Week 11; no full games missed"),
+    "JAX": ("injury", "Lawrence missed most of the second half of 2024 (shoulder, concussion) and Week 15 of 2026 with a concussion; he started Week 16"),
+    "SF": ("injury", "Purdy missed 2025 games with a toe injury and Week 12 of 2026 with an ankle injury; he has started every game since"),
+    "NYJ": ("starter questionable", "Smith missed Week 16 and is questionable for Week 17 with a knee injury; Klubnik starts if he cannot play"),
     "SEA": ("injury", "Darnold missed four 2026 starts (listed out with glute, quadriceps and rib injuries) and has started every game since Week 12"),
     "CIN": ("injury", "Burrow missed much of 2025 with a turf toe injury; Flacco returned as his backup"),
     "CAR": ("benching", "Young's 2024 absences were a benching, not an injury"),
-    "NO": ("starter out now", "Shough was ruled out of Weeks 13 and 14 with a shoulder injury; Rattler is starting"),
-    "LAC": ("injury", "Herbert was ruled out of Week 12 with a concussion and started Weeks 13 and 14"),
+    "NO": ("starter out now", "Shough is on season-ending injured reserve with a shoulder injury; Rattler is starting"),
+    "LAC": ("injury", "Herbert was ruled out of Week 12 with a concussion and has started every game since"),
     "DET": ("none", "Goff has started every 2026 game"),
     "BAL": ("starter out now", "Lamar Jackson is on injured reserve with a fractured thumb; Brissett is starting"),
-    "PIT": ("starter changed", "Aaron Rodgers was benched and released on Nov. 25; Rudolph is the starter"),
+    "PIT": ("starter changed", "Aaron Rodgers was benched and released on Nov. 25; Rudolph, his replacement, is out with a hamstring injury"),
     "IND": ("starter changed", "Daniel Jones was released on Nov. 20; Richardson is the starter"),
-    "MIA": ("starter out now", "Malik Willis is on injured reserve with a groin injury; McCord is starting"),
+    "MIA": ("starter out now", "Malik Willis was shut down for core muscle surgery after starting Weeks 15 and 16; McCord is starting"),
+    "NE": ("listed starter out", "Maye broke his right fibula in Week 10 and is out; DeVito has started every game since"),
+    "NYG": ("listed starter out", "McCarthy went on injured reserve on Jan. 1 with a thumb injury"),
+    "PHI": ("starter out now", "Milton is on injured reserve with an ankle injury; McKee is starting"),
+    "ATL": ("starter out now", "Penix is on injured reserve with a shoulder injury; Daniel Jones started Week 16"),
+    "KC": ("injury", "Mahomes missed the last three games of 2025 with a knee injury and has started every 2026 game"),
+    "DEN": ("none", "Nix has started every 2026 game"),
+    "LA": ("none", "Stafford has started every 2026 game"),
 }
 COLS = ["game_id", "season", "season_type", "week", "game_date", "posteam", "defteam", "home_team", "away_team",
         "home_score", "away_score", "spread_line", "qb_dropback", "passer_id", "passer", "epa", "down", "play_type"]
@@ -248,6 +258,7 @@ def main():
     plot.style(); OUT.mkdir(parents=True, exist_ok=True)
     current = data.latest_season_available()
     data.pbp_path(current, refresh=True)
+    data.drop_open_week(current)
     last_full = current - 1
     tg_all, drop, st = load_games(last_full, current)
     pulled = dt.date.today().isoformat()
@@ -690,7 +701,7 @@ def exposure(tg_all, drop, k, mu_b, mu_s, hist_by, find, qm, wpp, current, ms, r
             flag = False                    # the news check says the missed starts were a benching, not an injury
         counts = tc.qb.value_counts()
         season_starter = counts.index[0] if len(counts) else s.gsis_id
-        on_backup = bool(season_starter != s.gsis_id)
+        on_backup = bool(season_starter != s.gsis_id) or NEWS.get(t, ("",))[0] in ("listed starter out", "starter out now")
         rate = rates[flag]["rate"][0]
         left = GAMES - played_n
         bpri, bn = prior_for(qs_cur, [b.gsis_id], [current + 1], mu_b, k)
@@ -818,7 +829,9 @@ def fig_exposure(e, find):
     ax.set_xlabel("Expected wins lost to backup starts, rest of the regular season (95% interval)")
     ax.grid(axis="y", visible=False)
     ax.set_xlim(0, (-top.exp_wins_lost_rest_lo).max() * 1.5)
-    ax.scatter([], [], color=plot.ACCENT2, label="starter has a record of missed games (higher rate)"); ax.scatter([], [], color=plot.ACCENT, label="no record (lower rate)")
+    hi, lo = (find["rest_of_season"][k_]["rate"][0] for k_ in ("history", "no_history"))
+    tag = ("higher rate", "lower rate") if hi - lo > 0.005 else ("lower rate", "higher rate") if lo - hi > 0.005 else ("same rate", "same rate")
+    ax.scatter([], [], color=plot.ACCENT2, label=f"starter has a record of missed games ({tag[0]})"); ax.scatter([], [], color=plot.ACCENT, label=f"no record ({tag[1]})")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2, fontsize=8.5)
     worst = (-top.exp_wins_lost_rest).max()
     plot.finish(fig, ax, f"The most exposed team stands to lose about {worst:.2f} wins the rest of {find['current_season']}",

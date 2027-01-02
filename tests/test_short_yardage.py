@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from projects.short_yardage import (adjusted_rates, breakeven, classify, converted, deepest_go, ep_breakeven, fp_bucket,
+from projects.short_yardage import (adjusted_rates, breakeven, classify, converted, deepest_go, ep_breakeven, go_spots, fp_bucket,
                                     perm_test, short_yardage, team_adjusted)
 
 R = Path(__file__).resolve().parents[1] / "reports" / "17-short-yardage"
@@ -62,6 +62,7 @@ def test_breakeven_and_deepest_go():
     assert deepest_go(y, ps, 0.6) == 30
     assert deepest_go(y, ps, 0.75) == 60
     assert deepest_go(y, ps, 0.3) is None
+    assert go_spots([0.5, 0.9, 0.6], 0.7) == 2                  # the no-go spot in the middle is not hidden
 
 
 def test_ep_breakeven_by_hand():

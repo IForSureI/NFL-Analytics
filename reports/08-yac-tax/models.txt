@@ -4,8 +4,8 @@
 Dep. Variable:             yards_next   R-squared:                       0.287
 Model:                            OLS   Adj. R-squared:                  0.284
 Method:                 Least Squares   F-statistic:                     71.82
-Date:                Wed, 16 Dec 2026   Prob (F-statistic):           2.81e-40
-Time:                        04:22:08   Log-Likelihood:                -5342.4
+Date:                Sat, 02 Jan 2027   Prob (F-statistic):           2.81e-40
+Time:                        03:14:39   Log-Likelihood:                -5342.4
 No. Observations:                 760   AIC:                         1.069e+04
 Df Residuals:                     755   BIC:                         1.072e+04
 Df Model:                           4                                         
@@ -36,8 +36,8 @@ strong multicollinearity or other numerical problems.
 Dep. Variable:                apy_pct   R-squared:                       0.699
 Model:                            OLS   Adj. R-squared:                  0.695
 Method:                 Least Squares   F-statistic:                     246.9
-Date:                Wed, 16 Dec 2026   Prob (F-statistic):           2.39e-79
-Time:                        04:22:08   Log-Likelihood:                -767.80
+Date:                Sat, 02 Jan 2027   Prob (F-statistic):           2.39e-79
+Time:                        03:14:39   Log-Likelihood:                -767.80
 No. Observations:                 373   AIC:                             1546.
 Df Residuals:                     368   BIC:                             1565.
 Df Model:                           4                                         
@@ -51,7 +51,7 @@ xyac_yds       0.0067      0.002      3.611      0.000       0.003       0.010
 yacoe_yds      0.0106      0.002      5.391      0.000       0.007       0.014
 targets        0.0113      0.010      1.116      0.264      -0.009       0.031
 ==============================================================================
-Omnibus:                       30.855   Durbin-Watson:                   1.272
+Omnibus:                       30.855   Durbin-Watson:                   1.297
 Prob(Omnibus):                  0.000   Jarque-Bera (JB):               36.760
 Skew:                           0.692   Prob(JB):                     1.04e-08
 Kurtosis:                       3.669   Cond. No.                     1.47e+03
