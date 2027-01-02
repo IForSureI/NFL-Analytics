@@ -4,7 +4,7 @@
   1,
   16
  ],
- "built": "2026-12-30",
+ "built": "2027-01-02",
  "plays": 41761,
  "qb_epa_cpoe": {
   "n_qbs": 38,
@@ -25,7 +25,7 @@
     "name": "J.Burrow",
     "team": "CIN",
     "epa": 0.18,
-    "cpoe": 7.049
+    "cpoe": 7.006
    }
   ],
   "bottom3_epa": [
@@ -33,13 +33,13 @@
     "name": "T.McKee",
     "team": "PHI",
     "epa": -0.168,
-    "cpoe": -2.407
+    "cpoe": -2.142
    },
    {
     "name": "D.Jones",
     "team": "IND",
-    "epa": -0.199,
-    "cpoe": -5.808
+    "epa": -0.194,
+    "cpoe": -5.867
    },
    {
     "name": "K.McCord",
@@ -50,7 +50,7 @@
   ],
   "corr_epa_cpoe": 0.76,
   "corr_ci": [
-   0.62,
+   0.61,
    0.86
   ]
  },
@@ -202,23 +202,23 @@
    {
     "receiver_player_name": "D.Smith",
     "team": "PHI",
-    "tgt_share": 0.335,
-    "air_share": 0.474,
+    "tgt_share": 0.333,
+    "air_share": 0.477,
     "wopr": 0.834
    },
    {
     "receiver_player_name": "P.Nacua",
     "team": "LA",
     "tgt_share": 0.36,
-    "air_share": 0.413,
-    "wopr": 0.83
+    "air_share": 0.414,
+    "wopr": 0.831
    },
    {
     "receiver_player_name": "J.Jefferson",
     "team": "MIN",
     "tgt_share": 0.321,
-    "air_share": 0.39,
-    "wopr": 0.754
+    "air_share": 0.391,
+    "wopr": 0.756
    },
    {
     "receiver_player_name": "C.Olave",
@@ -233,22 +233,22 @@
   "corr_press_epa": -0.34,
   "corr_ci": [
    -0.6,
-   -0.01
+   -0.02
   ],
   "best_vs_fit": {
-   "KC": -0.136,
+   "KC": -0.135,
    "TB": -0.127,
-   "JAX": -0.122
+   "LA": -0.122
   },
   "worst_vs_fit": {
-   "LV": 0.115,
+   "DAL": 0.114,
    "MIA": 0.12,
-   "ARI": 0.179
+   "ARI": 0.178
   }
  },
  "qb_adot_yac": {
   "n_qbs": 38,
-  "corr_adot_yac_share": -0.69,
+  "corr_adot_yac_share": -0.68,
   "corr_ci": [
    -0.82,
    -0.51
@@ -257,19 +257,19 @@
    {
     "name": "P.Mahomes",
     "team": "KC",
-    "adot": 6.408,
+    "adot": 6.4,
     "yac_share": 0.616
    },
    {
     "name": "A.Rodgers",
     "team": "PIT",
-    "adot": 7.327,
+    "adot": 7.31,
     "yac_share": 0.609
    },
    {
     "name": "F.Mendoza",
     "team": "LV",
-    "adot": 6.442,
+    "adot": 6.475,
     "yac_share": 0.594
    }
   ],
@@ -277,8 +277,8 @@
    {
     "name": "D.Prescott",
     "team": "DAL",
-    "adot": 8.933,
-    "yac_share": 0.382
+    "adot": 8.922,
+    "yac_share": 0.383
    },
    {
     "name": "J.Hurts",
@@ -289,7 +289,7 @@
    {
     "name": "J.Milton",
     "team": "PHI",
-    "adot": 9.859,
+    "adot": 9.827,
     "yac_share": 0.318
    }
   ]
@@ -321,9 +321,9 @@
    {
     "receiver_player_name": "B.Bowers",
     "team": "LV",
-    "tgt": 97,
-    "adot": 8.732,
-    "epa": 0.499
+    "tgt": 98,
+    "adot": 8.755,
+    "epa": 0.489
    },
    {
     "receiver_player_name": "K.Shakir",
@@ -397,9 +397,9 @@
    "MIN": -0.08,
    "JAX": -0.074
   },
-  "corr_run_pass": 0.53,
+  "corr_run_pass": 0.52,
   "corr_ci": [
-   0.27,
+   0.26,
    0.72
   ]
  },
@@ -424,16 +424,16 @@
     "sacks": 9.5
    },
    {
+    "name": "Z.Allen",
+    "team": "DEN",
+    "events": 29,
+    "sacks": 7.5
+   },
+   {
     "name": "W.Anderson",
     "team": "HOU",
     "events": 28,
     "sacks": 12.5
-   },
-   {
-    "name": "Z.Allen",
-    "team": "DEN",
-    "events": 27,
-    "sacks": 7.5
    }
   ]
  },

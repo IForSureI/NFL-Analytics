@@ -2,45 +2,45 @@
   "current_season":2026,
   "seasons":"2018-2026",
   "rate_seasons":"2015-2026",
-  "through_week":14,
+  "through_week":16,
   "n_boot":30,
   "charge_line":1.0,
   "pat_distance":33,
   "wp":{
     "test_plays":80613,
-    "brier_ours":0.1495,
+    "brier_ours":0.1494,
     "brier_nflfastR":0.1481,
     "train":"2006-2023",
     "test":"2024-2025"
   },
   "two_rate":[
-    0.4789,
-    0.4536,
-    0.5043
+    0.4784,
+    0.4532,
+    0.5037
   ],
-  "two_n":1491,
-  "kick_n":15042,
+  "two_n":1503,
+  "kick_n":15178,
   "pat_rate":[
-    0.9443,
-    0.9405,
-    0.9478
+    0.9445,
+    0.9407,
+    0.948
   ],
   "pat_pred_33":{
-    "outdoor":0.9413,
-    "indoor":0.9565
+    "outdoor":0.9415,
+    "indoor":0.9564
   },
   "pat_by_roof":{
     "indoor":[
-      0.9553,
-      4451
+      0.9552,
+      4508
     ],
     "outdoor":[
-      0.9397,
-      10591
+      0.9399,
+      10670
     ]
   },
   "pat_missing_distance":0,
-  "two_breakeven_vs_pat":0.4721,
+  "two_breakeven_vs_pat":0.4722,
   "two_by_era":{
     "2015-2017":[
       0.4673,
@@ -55,15 +55,15 @@
       560
     ],
     "2022-2026":[
-      0.4784,
-      0.4395,
-      0.5176,
-      625
+      0.4772,
+      0.4387,
+      0.516,
+      637
     ]
   },
-  "two_era_chi2_p":0.874,
-  "two_season_chi2_p":0.5607,
-  "pat_season_chi2_p":0.0121,
+  "two_era_chi2_p":0.8719,
+  "two_season_chi2_p":0.5744,
+  "pat_season_chi2_p":0.0098,
   "two_by_team":{
     "seasons":"2018-2025",
     "teams":32,
@@ -102,23 +102,23 @@
     "two":{
       "train_rate":0.4885,
       "test_rate":[
-        0.4493,
-        0.3991,
-        0.5006
+        0.4483,
+        0.3988,
+        0.4987
       ],
-      "n_test":365,
-      "games":260,
+      "n_test":377,
+      "games":270,
       "spread_coef_per_point":0.0334,
       "brier":{
         "league_rate":[
-          0.24896,
-          0.24786,
-          0.2501
+          0.24894,
+          0.24787,
+          0.25007
         ],
         "with_spread":[
-          0.251,
-          0.2459,
-          0.25646
+          0.25097,
+          0.24595,
+          0.25652
         ],
         "coin_flip":[
           0.25,
@@ -127,90 +127,90 @@
         ],
         "league_rate_minus_with_spread":[
           -0.00203,
-          -0.00729,
-          0.00286
+          -0.00716,
+          0.00289
         ],
         "league_rate_minus_coin_flip":[
-          -0.00104,
-          -0.00214,
-          0.0001
+          -0.00106,
+          -0.00213,
+          0.00007
         ]
       }
     },
     "pat":{
-      "n_test":3595,
-      "games":774,
-      "predicted":0.9363,
-      "actual":0.9552,
+      "n_test":3731,
+      "games":806,
+      "predicted":0.9364,
+      "actual":0.9555,
       "brier":{
         "model":[
-          0.0436,
-          0.03771,
-          0.0499
+          0.04344,
+          0.03786,
+          0.04958
         ],
         "league_avg":[
-          0.04298,
-          0.03719,
-          0.04927
+          0.04273,
+          0.03692,
+          0.049
         ],
         "distance_table":[
-          0.04282,
-          0.037,
-          0.04901
+          0.04262,
+          0.03701,
+          0.04878
         ],
         "model_minus_league_avg":[
-          0.00062,
-          -0.00114,
+          0.00071,
+          -0.00099,
           0.00235
         ],
         "model_minus_distance_table":[
-          0.00079,
-          0.00022,
-          0.00142
+          0.00082,
+          0.00024,
+          0.00141
         ]
       },
       "log_loss":{
         "model":[
-          0.18353,
-          0.16516,
-          0.20307
+          0.18305,
+          0.16549,
+          0.20241
         ],
         "league_avg":[
-          0.18487,
-          0.16669,
-          0.20461
+          0.18407,
+          0.16583,
+          0.20375
         ],
         "distance_table":[
-          0.18263,
-          0.16443,
-          0.20239
+          0.18203,
+          0.16433,
+          0.20143
         ],
         "model_minus_league_avg":[
-          -0.00135,
-          -0.00667,
-          0.00364
+          -0.00102,
+          -0.00605,
+          0.00358
         ],
         "model_minus_distance_table":[
-          0.0009,
-          -0.00045,
-          0.00236
+          0.00102,
+          -0.00034,
+          0.0024
         ]
       },
       "calibration":{
         "<33":[
           0.9665,
           1.0,
-          21
+          22
         ],
         "33 outdoor":[
           0.9385,
-          0.9521,
-          2339
+          0.9528,
+          2416
         ],
         "33 indoor":[
           0.9515,
-          0.9692,
-          1170
+          0.9682,
+          1227
         ],
         "34-42":[
           0.8842,
@@ -218,97 +218,97 @@
           25
         ],
         "43+":[
-          0.3761,
-          0.725,
-          40
+          0.3754,
+          0.7317,
+          41
         ]
       }
     },
     "flips":{
-      "n":3946,
-      "games":774,
+      "n":4094,
+      "games":806,
       "rates":[
-        0.0112,
-        0.008,
-        0.0143
+        0.0115,
+        0.0084,
+        0.0147
       ],
       "rates_and_wp":[
-        0.1315,
-        0.1208,
-        0.1417
+        0.1295,
+        0.1191,
+        0.1395
       ],
-      "n_flips":44,
-      "median_margin_flipped":0.018,
-      "median_margin_all":0.79,
-      "counted":1125,
+      "n_flips":47,
+      "median_margin_flipped":0.035,
+      "median_margin_all":0.759,
+      "counted":1224,
       "counted_flipped":0,
-      "charged_prod":865,
-      "charged_held":895,
-      "charged_both":861,
-      "lost_prod":2457.7,
-      "lost_held":2551.0
+      "charged_prod":922,
+      "charged_held":945,
+      "charged_both":919,
+      "lost_prod":2606.5,
+      "lost_held":2701.8
     }
   },
-  "n_tries":12518,
-  "n_two":1180,
+  "n_tries":12666,
+  "n_two":1192,
   "point_value":{
     "production":{
       "kick":{
         "made":{
           "n":13235,
-          "model":0.6552,
+          "model":0.6554,
           "actual":0.6556,
           "resid":[
-            0.0004,
-            -0.0059,
-            0.0067
+            0.0002,
+            -0.0061,
+            0.0065
           ]
         },
         "missed":{
           "n":787,
-          "model":0.6095,
+          "model":0.6098,
           "actual":0.5921,
           "resid":[
-            -0.0174,
-            -0.0438,
-            0.009
+            -0.0176,
+            -0.044,
+            0.0088
           ]
         },
         "value_model":0.0457,
         "value_actual":0.0635,
         "overstatement":[
           -0.0178,
-          -0.0449,
+          -0.045,
           0.0093
         ]
       },
       "two":{
         "made":{
           "n":667,
-          "model":0.4602,
+          "model":0.4596,
           "actual":0.4468,
           "resid":[
-            -0.0134,
-            -0.0413,
-            0.0145
+            -0.0129,
+            -0.0408,
+            0.0151
           ]
         },
         "missed":{
           "n":732,
-          "model":0.3752,
+          "model":0.3784,
           "actual":0.3538,
           "resid":[
-            -0.0214,
-            -0.0454,
-            0.0027
+            -0.0246,
+            -0.0488,
+            -0.0004
           ]
         },
-        "value_model":0.085,
+        "value_model":0.0812,
         "value_actual":0.093,
         "overstatement":[
-          -0.008,
-          -0.0448,
-          0.0289
+          -0.0118,
+          -0.0487,
+          0.0252
         ]
       },
       "seasons":"2015-2025"
@@ -317,59 +317,59 @@
       "kick":{
         "made":{
           "n":2500,
-          "model":0.6577,
+          "model":0.659,
           "actual":0.6588,
           "resid":[
-            0.0011,
-            -0.0135,
-            0.0157
+            -0.0002,
+            -0.0148,
+            0.0144
           ]
         },
         "missed":{
           "n":112,
-          "model":0.6263,
+          "model":0.6283,
           "actual":0.5446,
           "resid":[
-            -0.0817,
-            -0.1567,
-            -0.0067
+            -0.0836,
+            -0.1589,
+            -0.0083
           ]
         },
-        "value_model":0.0314,
+        "value_model":0.0307,
         "value_actual":0.1142,
         "overstatement":[
-          -0.0828,
-          -0.1592,
-          -0.0064
+          -0.0834,
+          -0.1601,
+          -0.0067
         ]
       },
       "two":{
         "made":{
           "n":119,
-          "model":0.4208,
+          "model":0.4223,
           "actual":0.4454,
           "resid":[
-            0.0246,
-            -0.0455,
-            0.0947
+            0.0231,
+            -0.0476,
+            0.0937
           ]
         },
         "missed":{
           "n":156,
-          "model":0.3934,
+          "model":0.3955,
           "actual":0.3782,
           "resid":[
-            -0.0152,
-            -0.0741,
-            0.0438
+            -0.0173,
+            -0.0765,
+            0.0418
           ]
         },
-        "value_model":0.0274,
+        "value_model":0.0267,
         "value_actual":0.0672,
         "overstatement":[
-          -0.0398,
-          -0.1314,
-          0.0518
+          -0.0404,
+          -0.1326,
+          0.0517
         ]
       },
       "seasons":"2024-2025"
@@ -379,266 +379,271 @@
     "sd":13.45,
     "by_quarter":{
       "1":{
-        "tree_1pt":0.734,
+        "tree_1pt":0.7,
         "bench_1pt":0.0,
-        "same_side":0.123,
-        "tree_median_abs":1.647,
-        "bench_median_abs":0.02,
-        "bench_max_abs":0.114
+        "same_side":0.118,
+        "tree_median_abs":1.655,
+        "bench_median_abs":0.023,
+        "bench_max_abs":0.111
       },
       "2":{
-        "tree_1pt":0.452,
+        "tree_1pt":0.454,
         "bench_1pt":0.0,
-        "same_side":0.347,
-        "tree_median_abs":0.858,
+        "same_side":0.33,
+        "tree_median_abs":0.845,
         "bench_median_abs":0.06,
-        "bench_max_abs":0.169
+        "bench_max_abs":0.166
       },
       "3":{
-        "tree_1pt":0.35,
+        "tree_1pt":0.338,
         "bench_1pt":0.0,
-        "same_side":0.461,
-        "tree_median_abs":0.585,
-        "bench_median_abs":0.093,
-        "bench_max_abs":0.309
+        "same_side":0.445,
+        "tree_median_abs":0.557,
+        "bench_median_abs":0.095,
+        "bench_max_abs":0.304
       },
       "4":{
-        "tree_1pt":0.302,
-        "bench_1pt":0.08,
-        "same_side":0.5,
-        "tree_median_abs":0.379,
-        "bench_median_abs":0.135,
-        "bench_max_abs":23.339
+        "tree_1pt":0.293,
+        "bench_1pt":0.081,
+        "same_side":0.482,
+        "tree_median_abs":0.391,
+        "bench_median_abs":0.136,
+        "bench_max_abs":23.314
       }
     },
-    "confirmed_share":0.003,
-    "charged_bench_under_quarter_point":0.985,
-    "agreed_calls":5,
-    "agreed_lost":21.3,
-    "agreed_kicked":0,
-    "agreed_went":5,
-    "agreed_share_from_kicking":0.0,
+    "confirmed_share":0.006,
+    "charged_bench_under_quarter_point":0.983,
+    "agreed_calls":15,
+    "agreed_lost":48.9,
+    "agreed_kicked":3,
+    "agreed_went":12,
+    "agreed_share_from_kicking":0.337,
     "agreed_by_quarter":{
-      "4":5
+      "4":15
     },
     "agreed_top_states":[
       [
         1,
         "two",
-        5
+        12
+      ],
+      [
+        -4,
+        "kick",
+        3
       ]
     ]
   },
   "hypothesis_testable":false,
-  "refit_two_rate_sd":0.0121,
-  "refit_pat_sd":0.0028,
-  "median_two_boost_se":0.762,
-  "share_1pt_gaps_that_hold_up":0.718,
-  "clear_two_spots":2662,
-  "clear_kick_spots":836,
-  "close_calls":6966,
-  "rec_two_share":0.5451,
-  "charged_calls":2778,
-  "charged_kicked":2713,
-  "charged_went":65,
-  "wp_lost_total":7976.1,
-  "share_lost_from_kicking":0.981,
+  "refit_two_rate_sd":0.013,
+  "refit_pat_sd":0.0022,
+  "median_two_boost_se":0.774,
+  "share_1pt_gaps_that_hold_up":0.784,
+  "clear_two_spots":2728,
+  "clear_kick_spots":937,
+  "close_calls":7193,
+  "rec_two_share":0.5527,
+  "charged_calls":2904,
+  "charged_kicked":2825,
+  "charged_went":79,
+  "wp_lost_total":8316.1,
+  "share_lost_from_kicking":0.978,
   "hypothesis_kicking_costs_more":true,
   "charged_by_line":{
-    "0.5":3116,
-    "1.0":2778,
-    "2.0":1241
+    "0.5":3230,
+    "1.0":2904,
+    "2.0":1387
   },
   "bagged":{
-    "charged":2737,
-    "share_lost_from_kicking":0.982,
-    "wp_lost_total":7327.7,
-    "recs_changed":0.1054
+    "charged":2820,
+    "share_lost_from_kicking":0.974,
+    "wp_lost_total":7430.1,
+    "recs_changed":0.1061
   },
   "rate_sensitivity":{
     "two_low":{
-      "recs_changed":0.0233,
+      "recs_changed":0.0238,
       "charged_flipped":0
     },
     "two_high":{
-      "recs_changed":0.0221,
+      "recs_changed":0.0231,
       "charged_flipped":0
     },
     "pat_recent":{
-      "recs_changed":0.0034,
+      "recs_changed":0.0048,
       "charged_flipped":0
     },
-    "pat_recent_rate":0.9552
+    "pat_recent_rate":0.9555
   },
   "by_quarter":{
     "1":[
-      2506,
-      1432,
-      4580.9
+      2533,
+      1483,
+      4740.2
     ],
     "2":[
-      3732,
-      764,
-      2042.0
+      3775,
+      804,
+      2167.2
     ],
     "3":[
-      2667,
-      324,
-      736.7
+      2701,
+      336,
+      767.8
     ],
     "4":[
-      3613,
-      258,
-      616.6
+      3657,
+      281,
+      641.0
     ]
   },
   "compliance":{
     "2018":{
-      "clear_two":323,
+      "clear_two":317,
       "went":[
-        0.04,
-        0.024,
-        0.068
-      ],
-      "clear_kick":90,
-      "went_anyway":[
         0.044,
-        0.017,
-        0.109
+        0.026,
+        0.073
+      ],
+      "clear_kick":98,
+      "went_anyway":[
+        0.041,
+        0.016,
+        0.1
       ],
       "two_share_all":0.097
     },
     "2019":{
-      "clear_two":287,
+      "clear_two":288,
       "went":[
-        0.031,
-        0.017,
-        0.059
+        0.042,
+        0.024,
+        0.071
       ],
-      "clear_kick":87,
+      "clear_kick":92,
       "went_anyway":[
-        0.08,
-        0.04,
-        0.157
+        0.065,
+        0.03,
+        0.135
       ],
       "two_share_all":0.086
     },
     "2020":{
-      "clear_two":309,
+      "clear_two":316,
       "went":[
-        0.036,
-        0.02,
-        0.063
+        0.041,
+        0.024,
+        0.069
       ],
-      "clear_kick":109,
+      "clear_kick":115,
       "went_anyway":[
-        0.037,
+        0.035,
         0.014,
-        0.091
+        0.086
       ],
       "two_share_all":0.093
     },
     "2021":{
-      "clear_two":328,
+      "clear_two":344,
       "went":[
-        0.043,
-        0.026,
-        0.07
+        0.049,
+        0.031,
+        0.078
       ],
-      "clear_kick":98,
+      "clear_kick":108,
       "went_anyway":[
-        0.082,
-        0.042,
-        0.153
+        0.093,
+        0.051,
+        0.162
       ],
       "two_share_all":0.108
     },
     "2022":{
-      "clear_two":303,
+      "clear_two":315,
       "went":[
-        0.046,
-        0.028,
-        0.076
+        0.054,
+        0.034,
+        0.085
       ],
-      "clear_kick":88,
+      "clear_kick":103,
       "went_anyway":[
-        0.057,
-        0.025,
-        0.126
+        0.058,
+        0.027,
+        0.121
       ],
       "two_share_all":0.093
     },
     "2023":{
-      "clear_two":293,
+      "clear_two":297,
       "went":[
-        0.034,
-        0.019,
-        0.062
+        0.044,
+        0.026,
+        0.073
       ],
-      "clear_kick":101,
+      "clear_kick":116,
       "went_anyway":[
-        0.05,
-        0.021,
-        0.111
+        0.078,
+        0.041,
+        0.141
       ],
       "two_share_all":0.096
     },
     "2024":{
-      "clear_two":304,
+      "clear_two":298,
       "went":[
-        0.013,
-        0.005,
-        0.033
+        0.01,
+        0.003,
+        0.029
       ],
-      "clear_kick":96,
+      "clear_kick":114,
       "went_anyway":[
-        0.073,
-        0.036,
-        0.143
+        0.105,
+        0.061,
+        0.175
       ],
       "two_share_all":0.102
     },
     "2025":{
-      "clear_two":309,
+      "clear_two":308,
       "went":[
-        0.023,
-        0.011,
-        0.046
+        0.026,
+        0.013,
+        0.05
       ],
-      "clear_kick":82,
+      "clear_kick":92,
       "went_anyway":[
-        0.073,
-        0.034,
-        0.151
+        0.076,
+        0.037,
+        0.149
       ],
       "two_share_all":0.088
     },
     "2026":{
-      "clear_two":206,
+      "clear_two":245,
       "went":[
-        0.029,
-        0.013,
-        0.062
+        0.049,
+        0.028,
+        0.084
       ],
-      "clear_kick":85,
+      "clear_kick":99,
       "went_anyway":[
-        0.082,
-        0.04,
-        0.16
+        0.071,
+        0.035,
+        0.139
       ],
       "two_share_all":0.081
     }
   },
   "sheet":{
-    "down2_2min":6.97,
-    "down8_10min":-1.2,
-    "up5_10min":-2.51,
-    "up1_15min":-1.58,
-    "down1_1min":-5.41,
-    "up6_15min":2.58
+    "down2_2min":6.36,
+    "down8_10min":-0.97,
+    "up5_10min":-2.04,
+    "up1_15min":-1.09,
+    "down1_1min":-1.11,
+    "up6_15min":2.37
   },
-  "sheet_sure_two_cells":17,
-  "sheet_sure_kick_cells":20,
+  "sheet_sure_two_cells":16,
+  "sheet_sure_kick_cells":16,
   "sheet_cells":330,
   "late_steps":{
     "-3":[
@@ -646,73 +651,73 @@
       0.3143,
       0.2802,
       0.3506,
-      0.3034
+      0.3095
     ],
     "-2":[
       156,
       0.4038,
       0.3301,
       0.4823,
-      0.365
+      0.3721
     ],
     "-1":[
       279,
       0.4588,
       0.4013,
       0.5174,
-      0.4839
+      0.4862
     ],
     "0":[
       590,
       0.5831,
       0.5429,
       0.6222,
-      0.5843
+      0.5878
     ],
     "1":[
       85,
       0.7294,
       0.6266,
       0.8124,
-      0.7178
+      0.7198
     ],
     "2":[
       134,
       0.6866,
       0.6038,
       0.759,
-      0.7631
+      0.7716
     ],
     "3":[
       319,
       0.8307,
       0.7857,
       0.8679,
-      0.8028
+      0.8093
     ]
   },
   "late_decisions":{
     "up1":[
-      -2.55,
-      1.74,
-      -6.05,
-      9.68
+      -2.29,
+      1.73,
+      -6.06,
+      9.67
     ],
     "tied":[
-      1.05,
-      -3.11,
-      -9.84,
-      3.88
+      0.75,
+      -3.13,
+      -9.86,
+      3.86
     ],
     "down1":[
-      -1.37,
-      -0.81,
-      -7.49,
-      5.6
+      -1.25,
+      -0.83,
+      -7.51,
+      5.59
     ],
     "down2":[
-      4.3,
-      8.99,
+      3.92,
+      8.98,
       -0.83,
       18.72
     ]
@@ -721,98 +726,80 @@
     "tied",
     "up1"
   ],
-  "sanity_first_quarter_tied_boost":3.344,
+  "sanity_first_quarter_tied_boost":2.559,
   "card_split_half_r":[
-    0.009,
-    -0.103,
-    0.117
+    0.01,
+    -0.09,
+    0.102
   ],
   "card_team_seasons":256,
   "card_yoy_r":[
-    0.127,
-    -0.035,
-    0.289
+    0.126,
+    -0.026,
+    0.274
   ],
   "card_yoy_pairs":224,
   "card_season":2026,
   "most_costly":[
     [
       "NE",
-      2.839,
-      1.129,
-      4.707,
-      13
+      2.763,
+      1.326,
+      4.404,
+      15
+    ],
+    [
+      "CAR",
+      2.662,
+      1.338,
+      4.146,
+      15
     ],
     [
       "TEN",
-      2.533,
-      1.177,
-      3.988,
-      13
-    ],
-    [
-      "GB",
-      2.456,
-      1.445,
-      3.568,
-      13
+      2.345,
+      1.097,
+      3.64,
+      15
     ]
   ],
   "least_costly":[
     [
-      "TB",
-      0.44,
-      0.0,
-      1.321,
-      13
+      "MIN",
+      0.593,
+      0.184,
+      1.086,
+      15
     ],
     [
       "SEA",
-      0.252,
+      0.202,
       0.0,
-      0.756,
-      13
+      0.607,
+      15
     ],
     [
       "NO",
-      0.148,
+      0.121,
       0.0,
-      0.444,
-      13
+      0.363,
+      15
     ]
   ],
   "card_teams_with_no_charge":0,
-  "card_teams_clear_of_median":6,
+  "card_teams_clear_of_median":7,
   "wp_lost_per_team_game":{
-    "2018":1.856,
-    "2019":1.663,
-    "2020":1.822,
-    "2021":1.709,
-    "2022":1.519,
-    "2023":1.488,
-    "2024":1.658,
-    "2025":1.6
+    "2018":1.893,
+    "2019":1.678,
+    "2020":1.857,
+    "2021":1.799,
+    "2022":1.617,
+    "2023":1.549,
+    "2024":1.688,
+    "2025":1.637
   },
-  "wp_lost_per_team_game_current":1.499,
+  "wp_lost_per_team_game_current":1.529,
   "costliest":[
-    {
-      "week":10,
-      "game":"CAR at NO",
-      "team":"CAR",
-      "qtr":2,
-      "clock":"6:43",
-      "score":"6-0",
-      "margin":6,
-      "choice":"kick",
-      "rec":"two",
-      "wp_lost":6.35,
-      "refit_range":[
-        4.08,
-        7.29
-      ],
-      "bench_gap":0.0,
-      "made":1
-    },
     {
       "week":3,
       "game":"LA at DEN",
@@ -823,28 +810,10 @@
       "margin":6,
       "choice":"kick",
       "rec":"two",
-      "wp_lost":6.21,
+      "wp_lost":6.54,
       "refit_range":[
-        3.85,
-        7.5
-      ],
-      "bench_gap":0.0,
-      "made":1
-    },
-    {
-      "week":4,
-      "game":"ATL at NO",
-      "team":"ATL",
-      "qtr":1,
-      "clock":"13:34",
-      "score":"6-0",
-      "margin":6,
-      "choice":"kick",
-      "rec":"two",
-      "wp_lost":5.95,
-      "refit_range":[
-        3.43,
-        6.75
+        3.56,
+        7.4
       ],
       "bench_gap":0.0,
       "made":1
@@ -859,10 +828,118 @@
       "margin":6,
       "choice":"kick",
       "rec":"two",
+      "wp_lost":6.31,
+      "refit_range":[
+        3.58,
+        6.63
+      ],
+      "bench_gap":0.0,
+      "made":1
+    },
+    {
+      "week":3,
+      "game":"CIN at PIT",
+      "team":"PIT",
+      "qtr":1,
+      "clock":"0:52",
+      "score":"13-7",
+      "margin":6,
+      "choice":"kick",
+      "rec":"two",
+      "wp_lost":6.19,
+      "refit_range":[
+        3.95,
+        7.12
+      ],
+      "bench_gap":0.0,
+      "made":1
+    },
+    {
+      "week":10,
+      "game":"CAR at NO",
+      "team":"CAR",
+      "qtr":2,
+      "clock":"6:43",
+      "score":"6-0",
+      "margin":6,
+      "choice":"kick",
+      "rec":"two",
+      "wp_lost":6.0,
+      "refit_range":[
+        3.74,
+        7.25
+      ],
+      "bench_gap":0.0,
+      "made":1
+    },
+    {
+      "week":2,
+      "game":"PHI at TEN",
+      "team":"TEN",
+      "qtr":1,
+      "clock":"4:22",
+      "score":"6-0",
+      "margin":6,
+      "choice":"kick",
+      "rec":"two",
+      "wp_lost":5.95,
+      "refit_range":[
+        3.44,
+        6.85
+      ],
+      "bench_gap":0.0,
+      "made":1
+    },
+    {
+      "week":12,
+      "game":"DEN at PIT",
+      "team":"PIT",
+      "qtr":1,
+      "clock":"6:03",
+      "score":"6-0",
+      "margin":6,
+      "choice":"kick",
+      "rec":"two",
       "wp_lost":5.91,
       "refit_range":[
-        3.67,
-        6.78
+        3.46,
+        6.81
+      ],
+      "bench_gap":0.0,
+      "made":1
+    },
+    {
+      "week":13,
+      "game":"PHI at ARI",
+      "team":"ARI",
+      "qtr":1,
+      "clock":"0:59",
+      "score":"13-7",
+      "margin":6,
+      "choice":"kick",
+      "rec":"two",
+      "wp_lost":5.84,
+      "refit_range":[
+        3.4,
+        6.62
+      ],
+      "bench_gap":0.0,
+      "made":1
+    },
+    {
+      "week":5,
+      "game":"DET at ARI",
+      "team":"ARI",
+      "qtr":1,
+      "clock":"5:06",
+      "score":"6-0",
+      "margin":6,
+      "choice":"kick",
+      "rec":"two",
+      "wp_lost":5.81,
+      "refit_range":[
+        3.62,
+        6.98
       ],
       "bench_gap":0.0,
       "made":1
@@ -877,103 +954,31 @@
       "margin":6,
       "choice":"kick",
       "rec":"two",
-      "wp_lost":5.86,
+      "wp_lost":5.77,
       "refit_range":[
-        3.74,
-        6.63
+        3.54,
+        6.89
       ],
       "bench_gap":0.0,
       "made":1
     },
     {
-      "week":13,
-      "game":"JAX at CHI",
-      "team":"JAX",
-      "qtr":1,
-      "clock":"3:42",
+      "week":15,
+      "game":"DAL at LA",
+      "team":"DAL",
+      "qtr":2,
+      "clock":"10:36",
       "score":"6-0",
       "margin":6,
       "choice":"kick",
       "rec":"two",
-      "wp_lost":5.86,
+      "wp_lost":5.76,
       "refit_range":[
-        3.63,
-        6.67
+        3.49,
+        7.14
       ],
       "bench_gap":0.0,
       "made":0
-    },
-    {
-      "week":12,
-      "game":"NE at LAC",
-      "team":"LAC",
-      "qtr":1,
-      "clock":"3:23",
-      "score":"6-0",
-      "margin":6,
-      "choice":"kick",
-      "rec":"two",
-      "wp_lost":5.86,
-      "refit_range":[
-        3.55,
-        6.56
-      ],
-      "bench_gap":0.0,
-      "made":1
-    },
-    {
-      "week":2,
-      "game":"CIN at HOU",
-      "team":"CIN",
-      "qtr":2,
-      "clock":"3:29",
-      "score":"6-0",
-      "margin":6,
-      "choice":"kick",
-      "rec":"two",
-      "wp_lost":5.83,
-      "refit_range":[
-        2.73,
-        6.4
-      ],
-      "bench_gap":0.0,
-      "made":1
-    },
-    {
-      "week":7,
-      "game":"CLE at TEN",
-      "team":"TEN",
-      "qtr":1,
-      "clock":"12:57",
-      "score":"6-0",
-      "margin":6,
-      "choice":"kick",
-      "rec":"two",
-      "wp_lost":5.82,
-      "refit_range":[
-        3.67,
-        6.96
-      ],
-      "bench_gap":0.0,
-      "made":1
-    },
-    {
-      "week":13,
-      "game":"CIN at CLE",
-      "team":"CLE",
-      "qtr":1,
-      "clock":"13:10",
-      "score":"6-0",
-      "margin":6,
-      "choice":"kick",
-      "rec":"two",
-      "wp_lost":5.74,
-      "refit_range":[
-        3.97,
-        6.49
-      ],
-      "bench_gap":0.0,
-      "made":1
     }
   ],
   "costliest_agreed":[

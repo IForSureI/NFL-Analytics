@@ -1,10 +1,10 @@
 version,n,n_sneak,edge,lo,hi
-all plays (main),8917,1645,0.1567,0.1377,0.1796
-Eagles left out,8594,1491,0.1516,0.1302,0.1745
-2022-2026 only,5234,1090,0.1453,0.1108,0.1733
+all plays (main),9053,1666,0.1543,0.1339,0.1747
+Eagles left out,8726,1511,0.1494,0.126,0.1695
+2022-2026 only,5370,1111,0.1419,0.1166,0.168
 2018-2021 only,3683,555,0.1781,0.1516,0.2083
-strict: charted up the middle only,8591,1319,0.1576,0.1388,0.1788
-goal line left out,8093,1505,0.16,0.1361,0.1768
-penalty plays left out,8836,1638,0.1595,0.1425,0.1806
-regular season only,8527,1561,0.1571,0.1343,0.1796
-botched under-center QB plays counted as sneaks,8968,1696,0.133,0.115,0.1556
+strict: charted up the middle only,8723,1336,0.1551,0.1311,0.1782
+goal line left out,8222,1525,0.1573,0.1346,0.178
+penalty plays left out,8970,1659,0.1571,0.1353,0.1761
+regular season only,8663,1582,0.1546,0.1327,0.1776
+botched under-center QB plays counted as sneaks,9105,1718,0.1304,0.1083,0.1523

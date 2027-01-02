@@ -41,6 +41,7 @@ B = 1000      # bootstrap draws (players resampled)
 
 # News check of the free-agent list (report standard rule 6), checked 2026-11-12. Over The Cap via nflverse can
 # lag; these notes override it. "drop" removes a player who is not a 2027 free agent.
+# 2027-01-01: Bigsby and Hill added as their 2026 carries neared the floor (Over The Cap, club and beat reports).
 # 2026-12-14: Dobbins, Pacheco and Estime joined the list as their 2026 carries passed the floor, and Miller has a new
 # team. Their notes come from the Over The Cap contract table itself (via nflverse, pulled 2026-12-14) and say so.
 NEWS = {
@@ -62,6 +63,8 @@ NEWS = {
     "Isiah Pacheco": ("note", "one-year deal with Detroit for 2026 after his Kansas City rookie deal ended (Over The Cap)"),
     "Audric Estime": ("note", "one-year deal with New Orleans for 2026 (Over The Cap)"),
     "Sean Tucker": ("note", "signed a one-year deal with Tampa Bay in August 2026"),
+    "Tank Bigsby": ("note", "final year of his rookie deal, with Philadelphia since the September 2025 trade"),
+    "Justice Hill": ("note", "final year of a two-year Baltimore extension, 2025-26"),
     "Samaje Perine": ("note", "final year of a two-year Cincinnati deal, 2025-26"),
     "Zonovan Knight": ("note", "one-year deal with Arizona for 2026"),
 }

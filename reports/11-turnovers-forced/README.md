@@ -23,9 +23,9 @@
 | Next-year points, base out-of-sample RMSE: takeaways / EPA / points allowed | **3.16 / 3.08 / 3.05** |
 | Top-5 takeaway edge kept next year (95% interval) | **10% (-6% to 24%)** |
 | Top-5 extra points allowed next year vs same-points defenses / predicted if fooled | **-0.05 (-1.27 to +1.11) / +0.46** |
-| Carry share of points: takeaways / EPA without takeaways | **24% (-8% to 55%) / 36%** |
+| Carry share of points: takeaways / EPA without takeaways | **23% (-8% to 55%) / 36%** |
 | DB year-to-year r: INTs per snap / breakups per snap / INTs per target (PFR) | **0.16 / 0.48 / 0.32** |
-| 2026 sell / buy flags (through Week 14; no tested forecast edge) | **TB / none** |
+| 2026 sell / buy flags (through Week 16; no tested forecast edge) | **TB / none** |
 
 ## Why it matters for a club
 
@@ -42,7 +42,7 @@ Do defenses that force a lot of turnovers keep doing it, and does a takeaway-hea
 
 ## Data
 
-nflverse play-by-play, regular seasons 2006-2025 (640 team-seasons, 608 back-to-back pairs) plus 2026 through Week 14 (pulled 2026-12-16, last game 2026-12-14); nflverse snap counts 2013-2025 for 3,817 defensive back and linebacker seasons with 400+ snaps; Pro Football Reference advanced defense via [nflverse](https://github.com/nflverse/nflverse-data) (2018-2025) for the comparison with study 07.
+nflverse play-by-play, regular seasons 2006-2025 (640 team-seasons, 608 back-to-back pairs) plus 2026 through Week 16 (pulled 2027-01-02, last game 2026-12-28); nflverse snap counts 2013-2025 for 3,817 defensive back and linebacker seasons with 400+ snaps; Pro Football Reference advanced defense via [nflverse](https://github.com/nflverse/nflverse-data) (2018-2025) for the comparison with study 07.
 
 ## Results
 
@@ -59,7 +59,7 @@ This year's EPA allowed without takeaways correlates r = 0.27 with next year's p
 
 ### 3. How much of the points takeaways save carries into next year is too imprecise to pin down.
 
-In the same season, a one-standard-deviation higher takeaway rate goes with 0.85 fewer points allowed per game, holding EPA without takeaways fixed; next season, 0.20 fewer, a carry share of 24% (95% interval -8% to 55%). For EPA without takeaways the share is 36% (23% to 47%). Split into parts, interceptions keep 0.21 of 0.71 points per SD (next-year interval -0.51 to +0.08); forced fumbles (+0.09, -0.20 to +0.36) and recovery share (+0.07, -0.19 to +0.31) keep nothing I can detect, and were worth little to begin with (0.20 and 0.17 points per SD).
+In the same season, a one-standard-deviation higher takeaway rate goes with 0.84 fewer points allowed per game, holding EPA without takeaways fixed; next season, 0.20 fewer, a carry share of 23% (95% interval -8% to 55%). For EPA without takeaways the share is 36% (23% to 47%). Split into parts, interceptions keep 0.21 of 0.71 points per SD (next-year interval -0.50 to +0.08); forced fumbles (+0.09, -0.20 to +0.36) and recovery share (+0.06, -0.19 to +0.31) keep nothing I can detect, and were worth little to begin with (0.20 and 0.17 points per SD).
 
 ### 4. Top-5 takeaway defenses lose most of the takeaways; whether their points allowed fall back further than other good defenses', the test cannot tell.
 
@@ -82,9 +82,9 @@ For defensive backs with 400+ snaps in back-to-back seasons (1,507 pairs, 2013-2
 
 Study 07 found interception rate repeats best of the public coverage stats in PFR's charting, and it still does here: per target (40+ targets, 608 pairs, 2018-2025) r = 0.32, above completion % allowed (0.24) and yards per target (0.14). Both findings hold. Per target is the friendlier denominator: the same players' interceptions per snap repeat at r = 0.23, and all defensive backs with 400+ snaps at 0.16. Being the stickiest of a noisy set is not the same as being sticky: even at r = 0.32, about 68% of a big interception year should be expected to go away.
 
-### 7. The 2026 list, through Week 14: a description, not a forecast.
+### 7. The 2026 list, through Week 16: a description, not a forecast.
 
-The rule, set before I ran it: flag a defense when its takeaway rate is worth 1.5+ points per game against a league-average rate (points per takeaway from a weeks 1-10 model on 640 team-seasons). Sell, points allowed lean on takeaways (1): **TB** (13 games: 24 defensive takeaways, 19 interceptions, 5 of 8 loose balls recovered; takeaway rate #1; 22.4 points allowed per game, #15; EPA allowed without takeaways #15). Takeaways took about 1.8 points a game off the board against a league-average rate; history says about 0.7 of that carries into weeks 15+. Buy, takeaways have cost points (0): none this week. The same rule run at Week 10 in 2006-2025 flagged 34 sells and 22 buys; against same-season defenses that had allowed about the same points, the sells' points allowed moved by -1.08 per game over the rest of the season (-2.77 to +0.65) and the buys' by +0.36 (-1.90 to +2.41). Neither interval excludes zero and the sell and buy estimates point the wrong way, so the flags show where points lean on takeaways and carry no tested forecast edge. Individual interception leaders so far (team where the interceptions came): Xavier McKinney (GB, 8), Alex Anzalone (TB, 5), Amani Hooker (TEN, now BUF, 5), Byron Murphy (MIN, 5), Jevon Holland (NYG, 5). Over full seasons, a defensive back keeps about 20% of a big interception year's edge into the next.
+The rule, set before I ran it: flag a defense when its takeaway rate is worth 1.5+ points per game against a league-average rate (points per takeaway from a weeks 1-10 model on 640 team-seasons). Sell, points allowed lean on takeaways (1): **TB** (15 games: 26 defensive takeaways, 21 interceptions, 5 of 8 loose balls recovered; takeaway rate #1; 22.1 points allowed per game, #15; EPA allowed without takeaways #13). Takeaways took about 1.5 points a game off the board against a league-average rate; history says about 0.6 of that carries into weeks 17+. Buy, takeaways have cost points (0): none this week. The same rule run at Week 10 in 2006-2025 flagged 34 sells and 22 buys; against same-season defenses that had allowed about the same points, the sells' points allowed moved by -1.08 per game over the rest of the season (-2.77 to +0.65) and the buys' by +0.36 (-1.90 to +2.41). Neither interval excludes zero and the sell and buy estimates point the wrong way, so the flags show where points lean on takeaways and carry no tested forecast edge. Individual interception leaders so far (team where the interceptions came): Xavier McKinney (GB, 8), Jordan Battle (CIN, 6), Amani Hooker (TEN, now BUF, 5), Julian Blackmon (NO, 5), Byron Murphy (MIN, 5), Alex Anzalone (TB, 5), Travis Hunter (JAX, 5), Dillon Thieneman (CHI, 5), Jevon Holland (NYG, 5). Over full seasons, a defensive back keeps about 20% of a big interception year's edge into the next.
 
 <p align="center"><img src="buy_sell_2026.png" width="720" alt="2026 through the latest completed week: points per game from takeaways against a league-average rate."></p>
 <p align="center"><sub>2026 through the latest completed week: points per game from takeaways against a league-average rate.</sub></p>
@@ -123,7 +123,7 @@ The rule, set before I ran it: flag a defense when its takeaway rate is worth 1.
 - No opponent adjustment: a defense that faced interception-prone quarterbacks gets credit for them.
 - Points allowed include points the defense did not give up (pick-sixes and return touchdowns), which adds noise to every prediction here.
 - The top-5 test has low power: its intervals are about 2.4 points per game wide, against a predicted effect of +0.46.
-- The in-season test splits at Week 10; with a 13-game sample, a team's takeaway rate is about 26% signal by the split-half test (0.18 between odd and even weeks over a season).
+- The in-season test splits at Week 10; with a 15-game sample, a team's takeaway rate is about 28% signal by the split-half test (0.18 between odd and even weeks over a season).
 - Player rates are per snap, not per target or per coverage snap: public data has no coverage assignments. The per-target check covers only 2018-2025.
 - Interceptions include tipped balls and quarterback errors the defender did little to cause, and play-by-play cannot tell them apart.
 

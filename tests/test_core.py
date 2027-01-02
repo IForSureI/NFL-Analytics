@@ -64,3 +64,15 @@ def test_spread_fades_with_time():
 def test_labels_from_result():
     df = pd.DataFrame({"posteam": ["H", "A"], "home_team": ["H", "H"], "result": [7, 7]})
     assert list(labels(df)) == [1, 0]
+
+
+def test_rebuild_leaves_out_a_week_still_being_played(tmp_path, monkeypatch):
+    from nflan import data
+    f = tmp_path / "pbp_2026.parquet"
+    pd.DataFrame({"season_type": ["REG", "REG", "REG", "REG", "POST"], "week": [1, 1, 2, 3, 19], "game_id": list("abcde")}).to_parquet(f)
+    sched = pd.DataFrame({"season": 2026, "game_type": ["REG"] * 5 + ["WC"] * 2, "week": [1, 1, 2, 3, 3, 19, 19], "game_id": list("abcdxef")})
+    monkeypatch.setattr(data, "pbp_path", lambda season: f)
+    monkeypatch.setattr(data, "_release", lambda *a, **k: sched)
+    assert data.drop_open_week(2026) == [3]
+    assert list(pd.read_parquet(f).week) == [1, 1, 2, 19]      # the playoffs stay, the half-played week goes
+    assert data.drop_open_week(2026) == []

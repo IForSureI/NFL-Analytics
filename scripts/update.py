@@ -39,6 +39,9 @@ def main():
     if not a.no_download:
         for s in range(data.FIRST_SEASON, season + 1):
             data.pbp_path(s, refresh=(s == season))
+        open_weeks = data.drop_open_week(season)
+        if open_weeks:
+            print(f"left out Week {', '.join(map(str, open_weeks))} of {season}: still being played")
         data.load_officials(refresh=True)
         # the side tables the contract and kickoff studies read; without this they would stay at their first download
         data.load_contracts(refresh=True)

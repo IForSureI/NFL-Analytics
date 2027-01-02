@@ -31,7 +31,7 @@
     ]
   },
   "yoy_r_yacoe_yards":0.428,
-  "contracts_before_dedupe":2057,
+  "contracts_before_dedupe":2061,
   "market_contracts":373,
   "market_players":217,
   "musd_per_100_yards":{
@@ -134,7 +134,7 @@
     ],
     [
       "Puka Nacua",
-      "LAR",
+      "LA",
       1715.0,
       170.0
     ],
@@ -178,7 +178,7 @@
     ],
     [
       "Davante Adams",
-      "LAR",
+      "LA",
       789.0,
       -33.0
     ],
@@ -190,7 +190,7 @@
     ]
   ],
   "fa_class":2027,
-  "fa_n":32,
+  "fa_n":31,
   "fa_leaned":[
     [
       "Puka Nacua",

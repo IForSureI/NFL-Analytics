@@ -1,13 +1,13 @@
 {
   "pulled":{
-    "pbp_2026.parquet":"2026-12-16",
-    "ngs_rushing.parquet":"2026-12-16",
-    "participation_2025.parquet":"2026-12-16",
-    "advstats_week_def_2025.parquet":"2026-12-16"
+    "pbp_2026.parquet":"2027-01-02",
+    "ngs_rushing.parquet":"2027-01-02",
+    "participation_2025.parquet":"2027-01-02",
+    "advstats_week_def_2025.parquet":"2027-01-02"
   },
   "seasons":"2006-2025",
   "current_season":2026,
-  "through_week":14,
+  "through_week":16,
   "pressure_seasons":[
     2023,
     2024,
@@ -23,7 +23,7 @@
     "Team pressure rate before 2023":"the 2016-2022 participation pressure field comes from a different source and leaves sacks out",
     "Pass-rusher pressure per pass-rush snap":"there are no public pass-rush snap counts, so pressures per defensive snap are used instead"
   },
-  "team_plays":648286,
+  "team_plays":648274,
   "team_seasons":640,
   "atlas":{
     "off_epa":{
@@ -35,17 +35,17 @@
       "min_half":50,
       "seasons":"2006-2025",
       "unit_seasons":640,
-      "split_half_r":0.61,
+      "split_half_r":0.611,
       "split_half_ci":[
         0.559,
         0.648
       ],
-      "odd_even_r":0.611,
+      "odd_even_r":0.61,
       "half_sample":506.5,
-      "k":323.3,
+      "k":323.1,
       "k_ci":[
         275.6,
-        399.8
+        400.0
       ],
       "per_game":62.38,
       "k_games":5.2,
@@ -59,18 +59,18 @@
       "regress_17":0.234,
       "yoy_r":0.438,
       "yoy_ci":[
-        0.339,
+        0.34,
         0.512
       ],
       "yoy_pairs":608,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":299.3,
+      "k_train":299.1,
       "oos_mse_shrunk":0.004417,
       "oos_mse_raw":0.006143,
       "oos_mse_mean":0.006489,
-      "oos_pred_reliability":0.636613,
-      "oos_obs_slope":0.521537,
+      "oos_pred_reliability":0.636807,
+      "oos_obs_slope":0.521538,
       "oos_units":320,
       "scale":1.0
     },
@@ -86,14 +86,14 @@
       "split_half_r":0.609,
       "split_half_ci":[
         0.553,
-        0.652
+        0.653
       ],
       "odd_even_r":0.617,
       "half_sample":506.5,
-      "k":324.7,
+      "k":324.6,
       "k_ci":[
-        269.8,
-        409.5
+        269.7,
+        409.2
       ],
       "per_game":62.38,
       "k_games":5.2,
@@ -102,7 +102,7 @@
         6.6
       ],
       "rel_full_season":0.766,
-      "regress_4":0.566,
+      "regress_4":0.565,
       "regress_8":0.394,
       "regress_17":0.234,
       "yoy_r":0.469,
@@ -113,12 +113,12 @@
       "yoy_pairs":608,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":320.5,
+      "k_train":320.1,
       "oos_mse_shrunk":0.000819,
       "oos_mse_raw":0.001094,
       "oos_mse_mean":0.001324,
-      "oos_pred_reliability":0.620668,
-      "oos_obs_slope":0.575247,
+      "oos_pred_reliability":0.620929,
+      "oos_obs_slope":0.575193,
       "oos_units":320,
       "scale":100
     },
@@ -138,7 +138,7 @@
       ],
       "odd_even_r":0.541,
       "half_sample":305.6,
-      "k":250.8,
+      "k":250.7,
       "k_ci":[
         210.0,
         324.3
@@ -161,12 +161,12 @@
       "yoy_pairs":608,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":221.2,
-      "oos_mse_shrunk":0.00952,
-      "oos_mse_raw":0.013938,
+      "k_train":221.0,
+      "oos_mse_shrunk":0.009521,
+      "oos_mse_raw":0.013937,
       "oos_mse_mean":0.012292,
-      "oos_pred_reliability":0.59056,
-      "oos_obs_slope":0.446596,
+      "oos_pred_reliability":0.590748,
+      "oos_obs_slope":0.446603,
       "oos_units":320,
       "scale":1.0
     },
@@ -186,10 +186,10 @@
       ],
       "odd_even_r":0.322,
       "half_sample":200.8,
-      "k":435.0,
+      "k":434.9,
       "k_ci":[
-        337.4,
-        602.4
+        337.2,
+        602.1
       ],
       "per_game":24.49,
       "k_games":17.8,
@@ -199,7 +199,7 @@
       ],
       "rel_full_season":0.489,
       "regress_4":0.816,
-      "regress_8":0.69,
+      "regress_8":0.689,
       "regress_17":0.511,
       "yoy_r":0.263,
       "yoy_ci":[
@@ -209,11 +209,11 @@
       "yoy_pairs":608,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":485.2,
+      "k_train":484.9,
       "oos_mse_shrunk":0.005271,
       "oos_mse_raw":0.007196,
       "oos_mse_mean":0.006004,
-      "oos_pred_reliability":0.295503,
+      "oos_pred_reliability":0.295631,
       "oos_obs_slope":0.381711,
       "oos_units":320,
       "scale":1.0
@@ -227,17 +227,17 @@
       "min_half":30,
       "seasons":"2006-2025",
       "unit_seasons":640,
-      "split_half_r":0.531,
+      "split_half_r":0.532,
       "split_half_ci":[
-        0.48,
-        0.566
+        0.481,
+        0.567
       ],
       "odd_even_r":0.541,
       "half_sample":391.8,
-      "k":345.7,
+      "k":345.1,
       "k_ci":[
-        299.8,
-        425.2
+        299.4,
+        423.5
       ],
       "per_game":48.19,
       "k_games":7.2,
@@ -245,23 +245,23 @@
         6.2,
         8.8
       ],
-      "rel_full_season":0.703,
+      "rel_full_season":0.704,
       "regress_4":0.642,
-      "regress_8":0.473,
-      "regress_17":0.297,
+      "regress_8":0.472,
+      "regress_17":0.296,
       "yoy_r":0.345,
       "yoy_ci":[
         0.237,
-        0.43
+        0.429
       ],
       "yoy_pairs":608,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":322.1,
+      "k_train":321.3,
       "oos_mse_shrunk":0.004014,
       "oos_mse_raw":0.005538,
       "oos_mse_mean":0.005247,
-      "oos_pred_reliability":0.557745,
+      "oos_pred_reliability":0.558381,
       "oos_obs_slope":0.474283,
       "oos_units":320,
       "scale":1.0
@@ -275,17 +275,17 @@
       "min_half":50,
       "seasons":"2006-2025",
       "unit_seasons":640,
-      "split_half_r":0.418,
+      "split_half_r":0.419,
       "split_half_ci":[
         0.363,
         0.461
       ],
       "odd_even_r":0.424,
       "half_sample":506.5,
-      "k":703.8,
+      "k":703.7,
       "k_ci":[
-        592.2,
-        887.9
+        592.3,
+        888.1
       ],
       "per_game":62.38,
       "k_games":11.3,
@@ -305,12 +305,12 @@
       "yoy_pairs":608,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":786.7,
+      "k_train":786.4,
       "oos_mse_shrunk":0.000283,
       "oos_mse_raw":0.000352,
       "oos_mse_mean":0.00035,
-      "oos_pred_reliability":0.400313,
-      "oos_obs_slope":0.497115,
+      "oos_pred_reliability":0.400408,
+      "oos_obs_slope":0.497122,
       "oos_units":320,
       "scale":100
     },
@@ -328,37 +328,37 @@
         0.433,
         0.539
       ],
-      "odd_even_r":0.471,
+      "odd_even_r":0.472,
       "half_sample":305.6,
-      "k":314.8,
+      "k":314.7,
       "k_ci":[
         260.9,
-        400.8
+        400.6
       ],
       "per_game":37.62,
       "k_games":8.4,
       "k_games_ci":[
         6.9,
-        10.7
+        10.6
       ],
       "rel_full_season":0.67,
-      "regress_4":0.677,
+      "regress_4":0.676,
       "regress_8":0.511,
       "regress_17":0.33,
       "yoy_r":0.381,
       "yoy_ci":[
-        0.281,
+        0.282,
         0.469
       ],
       "yoy_pairs":608,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":298.0,
+      "k_train":297.9,
       "oos_mse_shrunk":0.000322,
       "oos_mse_raw":0.000488,
       "oos_mse_mean":0.000387,
-      "oos_pred_reliability":0.517291,
-      "oos_obs_slope":0.391213,
+      "oos_pred_reliability":0.517356,
+      "oos_obs_slope":0.391191,
       "oos_units":320,
       "scale":100
     },
@@ -380,7 +380,7 @@
       "half_sample":305.6,
       "k":225.5,
       "k_ci":[
-        189.4,
+        189.3,
         287.3
       ],
       "per_game":37.62,
@@ -401,12 +401,12 @@
       "yoy_pairs":608,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":270.5,
+      "k_train":270.3,
       "oos_mse_shrunk":0.000744,
       "oos_mse_raw":0.000906,
       "oos_mse_mean":0.001204,
-      "oos_pred_reliability":0.541374,
-      "oos_obs_slope":0.623431,
+      "oos_pred_reliability":0.541474,
+      "oos_obs_slope":0.623433,
       "oos_units":320,
       "scale":100
     },
@@ -474,16 +474,16 @@
       ],
       "odd_even_r":0.187,
       "half_sample":305.6,
-      "k":1504.6,
+      "k":1504.9,
       "k_ci":[
         1033.1,
-        2789.3
+        2791.1
       ],
       "per_game":37.62,
       "k_games":40.0,
       "k_games_ci":[
         27.5,
-        74.1
+        74.2
       ],
       "rel_full_season":0.298,
       "regress_4":0.909,
@@ -497,12 +497,12 @@
       "yoy_pairs":608,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":1607.1,
+      "k_train":1608.1,
       "oos_mse_shrunk":0.000078,
       "oos_mse_raw":0.000125,
       "oos_mse_mean":0.000082,
-      "oos_pred_reliability":0.16644,
-      "oos_obs_slope":0.216391,
+      "oos_pred_reliability":0.16636,
+      "oos_obs_slope":0.21637,
       "oos_units":320,
       "scale":100
     },
@@ -515,20 +515,20 @@
       "min_half":50,
       "seasons":"2006-2025",
       "unit_seasons":640,
-      "split_half_r":0.057,
+      "split_half_r":0.056,
       "split_half_ci":[
         -0.002,
         0.116
       ],
       "odd_even_r":0.007,
       "half_sample":506.5,
-      "k":8456.6,
+      "k":8462.1,
       "k_ci":[
-        3852.6,
+        3853.1,
         null
       ],
       "per_game":62.38,
-      "k_games":135.6,
+      "k_games":135.7,
       "k_games_ci":[
         61.8,
         null
@@ -545,12 +545,12 @@
       "yoy_pairs":608,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":4114.3,
+      "k_train":4116.3,
       "oos_mse_shrunk":0.000016,
       "oos_mse_raw":0.00003,
       "oos_mse_mean":0.000016,
-      "oos_pred_reliability":0.113384,
-      "oos_obs_slope":-0.041278,
+      "oos_pred_reliability":0.113332,
+      "oos_obs_slope":-0.041286,
       "oos_units":320,
       "scale":100
     },
@@ -618,16 +618,16 @@
       ],
       "odd_even_r":0.413,
       "half_sample":105.7,
-      "k":157.2,
+      "k":157.3,
       "k_ci":[
         127.6,
-        221.6
+        221.9
       ],
       "per_game":13.0,
       "k_games":12.1,
       "k_games_ci":[
         9.8,
-        17.0
+        17.1
       ],
       "rel_full_season":0.584,
       "regress_4":0.751,
@@ -642,11 +642,11 @@
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
       "k_train":135.7,
-      "oos_mse_shrunk":0.002461,
-      "oos_mse_raw":0.003947,
-      "oos_mse_mean":0.002918,
-      "oos_pred_reliability":0.442314,
-      "oos_obs_slope":0.358737,
+      "oos_mse_shrunk":0.002462,
+      "oos_mse_raw":0.00395,
+      "oos_mse_mean":0.002917,
+      "oos_pred_reliability":0.442321,
+      "oos_obs_slope":0.358194,
       "oos_units":320,
       "scale":100
     },
@@ -684,16 +684,16 @@
       "yoy_r":0.439,
       "yoy_ci":[
         0.34,
-        0.524
+        0.523
       ],
       "yoy_pairs":608,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":85.2,
-      "oos_mse_shrunk":23.057589,
+      "k_train":85.1,
+      "oos_mse_shrunk":23.057856,
       "oos_mse_raw":26.801297,
       "oos_mse_mean":39.042164,
-      "oos_pred_reliability":0.721379,
+      "oos_pred_reliability":0.721458,
       "oos_obs_slope":0.676676,
       "oos_units":320,
       "scale":1.0
@@ -717,7 +717,7 @@
       "k":1949.6,
       "k_ci":[
         1405.3,
-        2772.5
+        2770.8
       ],
       "per_game":66.94,
       "k_games":29.1,
@@ -737,12 +737,12 @@
       "yoy_pairs":608,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":1263.1,
-      "oos_mse_shrunk":0.87306,
-      "oos_mse_raw":1.347235,
-      "oos_mse_mean":0.911602,
-      "oos_pred_reliability":0.308974,
-      "oos_obs_slope":0.229383,
+      "k_train":1263.2,
+      "oos_mse_shrunk":0.873067,
+      "oos_mse_raw":1.347217,
+      "oos_mse_mean":0.91162,
+      "oos_pred_reliability":0.308961,
+      "oos_obs_slope":0.229404,
       "oos_units":320,
       "scale":1.0
     },
@@ -762,10 +762,10 @@
       ],
       "odd_even_r":0.32,
       "half_sample":506.5,
-      "k":883.2,
+      "k":883.1,
       "k_ci":[
-        731.5,
-        1133.9
+        731.2,
+        1133.6
       ],
       "per_game":62.21,
       "k_games":14.2,
@@ -785,11 +785,11 @@
       "yoy_pairs":608,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":869.3,
-      "oos_mse_shrunk":0.005132,
+      "k_train":868.1,
+      "oos_mse_shrunk":0.005133,
       "oos_mse_raw":0.007897,
       "oos_mse_mean":0.005517,
-      "oos_pred_reliability":0.376681,
+      "oos_pred_reliability":0.376993,
       "oos_obs_slope":0.281223,
       "oos_units":320,
       "scale":1.0
@@ -808,12 +808,12 @@
         0.353,
         0.461
       ],
-      "odd_even_r":0.355,
+      "odd_even_r":0.354,
       "half_sample":506.5,
-      "k":763.7,
+      "k":763.9,
       "k_ci":[
         592.0,
-        927.0
+        928.2
       ],
       "per_game":62.21,
       "k_games":12.3,
@@ -828,17 +828,17 @@
       "yoy_r":0.35,
       "yoy_ci":[
         0.249,
-        0.441
+        0.442
       ],
       "yoy_pairs":608,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":712.2,
+      "k_train":712.7,
       "oos_mse_shrunk":0.000892,
       "oos_mse_raw":0.001295,
       "oos_mse_mean":0.001034,
-      "oos_pred_reliability":0.424438,
-      "oos_obs_slope":0.372394,
+      "oos_pred_reliability":0.424238,
+      "oos_obs_slope":0.372385,
       "oos_units":320,
       "scale":100
     },
@@ -858,10 +858,10 @@
       ],
       "odd_even_r":0.243,
       "half_sample":305.6,
-      "k":763.5,
+      "k":763.6,
       "k_ci":[
-        600.7,
-        1068.1
+        600.9,
+        1068.7
       ],
       "per_game":37.62,
       "k_games":20.3,
@@ -873,19 +873,19 @@
       "regress_4":0.835,
       "regress_8":0.717,
       "regress_17":0.544,
-      "yoy_r":0.251,
+      "yoy_r":0.252,
       "yoy_ci":[
         0.165,
-        0.335
+        0.336
       ],
       "yoy_pairs":608,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":859.5,
+      "k_train":859.8,
       "oos_mse_shrunk":0.010137,
-      "oos_mse_raw":0.016564,
+      "oos_mse_raw":0.016565,
       "oos_mse_mean":0.010708,
-      "oos_pred_reliability":0.271731,
+      "oos_pred_reliability":0.271673,
       "oos_obs_slope":0.23195,
       "oos_units":320,
       "scale":1.0
@@ -904,36 +904,36 @@
         0.193,
         0.301
       ],
-      "odd_even_r":0.246,
+      "odd_even_r":0.245,
       "half_sample":200.8,
-      "k":625.5,
+      "k":625.2,
       "k_ci":[
-        465.7,
-        840.0
+        465.5,
+        839.6
       ],
       "per_game":24.58,
-      "k_games":25.5,
+      "k_games":25.4,
       "k_games_ci":[
-        19.0,
+        18.9,
         34.2
       ],
-      "rel_full_season":0.4,
+      "rel_full_season":0.401,
       "regress_4":0.864,
       "regress_8":0.761,
-      "regress_17":0.6,
+      "regress_17":0.599,
       "yoy_r":0.278,
       "yoy_ci":[
         0.184,
-        0.358
+        0.359
       ],
       "yoy_pairs":608,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":564.4,
+      "k_train":563.6,
       "oos_mse_shrunk":0.005693,
       "oos_mse_raw":0.00826,
       "oos_mse_mean":0.005879,
-      "oos_pred_reliability":0.265398,
+      "oos_pred_reliability":0.26567,
       "oos_obs_slope":0.211956,
       "oos_units":320,
       "scale":1.0
@@ -950,14 +950,14 @@
       "split_half_r":0.337,
       "split_half_ci":[
         0.278,
-        0.382
+        0.383
       ],
       "odd_even_r":0.298,
       "half_sample":391.8,
-      "k":770.7,
+      "k":769.5,
       "k_ci":[
-        632.8,
-        1015.6
+        631.9,
+        1015.4
       ],
       "per_game":48.19,
       "k_games":16.0,
@@ -965,23 +965,23 @@
         13.1,
         21.1
       ],
-      "rel_full_season":0.515,
+      "rel_full_season":0.516,
       "regress_4":0.8,
-      "regress_8":0.667,
-      "regress_17":0.485,
+      "regress_8":0.666,
+      "regress_17":0.484,
       "yoy_r":0.234,
       "yoy_ci":[
-        0.151,
-        0.309
+        0.152,
+        0.31
       ],
       "yoy_pairs":608,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":726.6,
+      "k_train":725.0,
       "oos_mse_shrunk":0.004153,
       "oos_mse_raw":0.006418,
       "oos_mse_mean":0.004407,
-      "oos_pred_reliability":0.358979,
+      "oos_pred_reliability":0.359501,
       "oos_obs_slope":0.265446,
       "oos_units":320,
       "scale":1.0
@@ -1002,10 +1002,10 @@
       ],
       "odd_even_r":0.347,
       "half_sample":506.5,
-      "k":1052.4,
+      "k":1052.6,
       "k_ci":[
-        815.3,
-        1457.7
+        815.2,
+        1458.0
       ],
       "per_game":62.21,
       "k_games":16.9,
@@ -1019,18 +1019,18 @@
       "regress_17":0.499,
       "yoy_r":0.338,
       "yoy_ci":[
-        0.255,
+        0.256,
         0.407
       ],
       "yoy_pairs":608,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":917.8,
+      "k_train":918.1,
       "oos_mse_shrunk":0.000259,
       "oos_mse_raw":0.000353,
       "oos_mse_mean":0.000289,
-      "oos_pred_reliability":0.364026,
-      "oos_obs_slope":0.358255,
+      "oos_pred_reliability":0.363956,
+      "oos_obs_slope":0.358263,
       "oos_units":320,
       "scale":100
     },
@@ -1050,16 +1050,16 @@
       ],
       "odd_even_r":0.2,
       "half_sample":305.6,
-      "k":1745.1,
+      "k":1743.5,
       "k_ci":[
-        1077.4,
-        3450.3
+        1076.3,
+        3445.9
       ],
       "per_game":37.62,
-      "k_games":46.4,
+      "k_games":46.3,
       "k_games_ci":[
         28.6,
-        91.7
+        91.6
       ],
       "rel_full_season":0.268,
       "regress_4":0.921,
@@ -1073,12 +1073,12 @@
       "yoy_pairs":608,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":2100.3,
+      "k_train":2094.3,
       "oos_mse_shrunk":0.000242,
       "oos_mse_raw":0.000394,
       "oos_mse_mean":0.000254,
-      "oos_pred_reliability":0.132642,
-      "oos_obs_slope":0.241454,
+      "oos_pred_reliability":0.132968,
+      "oos_obs_slope":0.241497,
       "oos_units":320,
       "scale":100
     },
@@ -1098,10 +1098,10 @@
       ],
       "odd_even_r":0.343,
       "half_sample":305.6,
-      "k":639.7,
+      "k":639.6,
       "k_ci":[
-        535.8,
-        830.8
+        535.7,
+        830.9
       ],
       "per_game":37.62,
       "k_games":17.0,
@@ -1121,12 +1121,12 @@
       "yoy_pairs":608,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":602.5,
+      "k_train":602.4,
       "oos_mse_shrunk":0.000708,
       "oos_mse_raw":0.001033,
       "oos_mse_mean":0.000791,
-      "oos_pred_reliability":0.347208,
-      "oos_obs_slope":0.335984,
+      "oos_pred_reliability":0.347219,
+      "oos_obs_slope":0.336003,
       "oos_units":320,
       "scale":100
     },
@@ -1194,15 +1194,15 @@
       ],
       "odd_even_r":0.12,
       "half_sample":305.6,
-      "k":1880.6,
+      "k":1881.8,
       "k_ci":[
-        1235.6,
+        1236.3,
         3430.3
       ],
       "per_game":37.62,
       "k_games":50.0,
       "k_games_ci":[
-        32.8,
+        32.9,
         91.2
       ],
       "rel_full_season":0.254,
@@ -1217,12 +1217,12 @@
       "yoy_pairs":608,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":1878.8,
+      "k_train":1880.9,
       "oos_mse_shrunk":0.000067,
       "oos_mse_raw":0.000122,
       "oos_mse_mean":0.000069,
-      "oos_pred_reliability":0.145979,
-      "oos_obs_slope":0.162443,
+      "oos_pred_reliability":0.145838,
+      "oos_obs_slope":0.162416,
       "oos_units":320,
       "scale":100
     },
@@ -1242,15 +1242,15 @@
       ],
       "odd_even_r":0.012,
       "half_sample":506.5,
-      "k":16009.8,
+      "k":16020.9,
       "k_ci":[
-        5041.0,
+        5043.4,
         null
       ],
       "per_game":62.21,
-      "k_games":257.3,
+      "k_games":257.5,
       "k_games_ci":[
-        81.0,
+        81.1,
         null
       ],
       "rel_full_season":0.062,
@@ -1265,12 +1265,12 @@
       "yoy_pairs":608,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":7803.2,
+      "k_train":7809.1,
       "oos_mse_shrunk":0.000016,
       "oos_mse_raw":0.000031,
       "oos_mse_mean":0.000016,
-      "oos_pred_reliability":0.063189,
-      "oos_obs_slope":-0.052215,
+      "oos_pred_reliability":0.063144,
+      "oos_obs_slope":-0.052208,
       "oos_units":320,
       "scale":100
     },
@@ -1338,10 +1338,10 @@
       ],
       "odd_even_r":0.152,
       "half_sample":105.7,
-      "k":487.7,
+      "k":487.3,
       "k_ci":[
         362.8,
-        716.9
+        715.7
       ],
       "per_game":13.0,
       "k_games":37.5,
@@ -1361,12 +1361,12 @@
       "yoy_pairs":608,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":638.0,
+      "k_train":637.6,
       "oos_mse_shrunk":0.002973,
-      "oos_mse_raw":0.004901,
-      "oos_mse_mean":0.003064,
-      "oos_pred_reliability":0.144767,
-      "oos_obs_slope":0.181336,
+      "oos_mse_raw":0.0049,
+      "oos_mse_mean":0.003063,
+      "oos_pred_reliability":0.144857,
+      "oos_obs_slope":0.181451,
       "oos_units":320,
       "scale":100
     },
@@ -1386,10 +1386,10 @@
       ],
       "odd_even_r":0.358,
       "half_sample":543.4,
-      "k":1264.7,
+      "k":1264.3,
       "k_ci":[
         889.6,
-        1820.8
+        1820.2
       ],
       "per_game":66.75,
       "k_games":18.9,
@@ -1404,17 +1404,17 @@
       "yoy_r":0.33,
       "yoy_ci":[
         0.228,
-        0.406
+        0.405
       ],
       "yoy_pairs":608,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":851.6,
-      "oos_mse_shrunk":0.734722,
-      "oos_mse_raw":1.121316,
-      "oos_mse_mean":0.772417,
-      "oos_pred_reliability":0.39863,
-      "oos_obs_slope":0.26084,
+      "k_train":851.2,
+      "oos_mse_shrunk":0.734748,
+      "oos_mse_raw":1.121303,
+      "oos_mse_mean":0.77242,
+      "oos_pred_reliability":0.39873,
+      "oos_obs_slope":0.260839,
       "oos_units":320,
       "scale":1.0
     },
@@ -1434,10 +1434,10 @@
       ],
       "odd_even_r":0.266,
       "half_sample":223.7,
-      "k":612.2,
+      "k":612.0,
       "k_ci":[
         482.0,
-        831.8
+        831.5
       ],
       "per_game":27.5,
       "k_games":22.3,
@@ -1457,11 +1457,11 @@
       "yoy_pairs":608,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":650.6,
+      "k_train":650.3,
       "oos_mse_shrunk":0.002763,
       "oos_mse_raw":0.004696,
       "oos_mse_mean":0.003005,
-      "oos_pred_reliability":0.259108,
+      "oos_pred_reliability":0.259207,
       "oos_obs_slope":0.260063,
       "oos_units":320,
       "scale":1.0
@@ -1554,10 +1554,10 @@
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
       "k_train":89.5,
-      "oos_mse_shrunk":4.770631,
+      "oos_mse_shrunk":4.770657,
       "oos_mse_raw":6.780066,
       "oos_mse_mean":5.36496,
-      "oos_pred_reliability":0.274779,
+      "oos_pred_reliability":0.27475,
       "oos_obs_slope":0.353541,
       "oos_units":320,
       "scale":1.0
@@ -1574,14 +1574,14 @@
       "split_half_r":0.561,
       "split_half_ci":[
         0.509,
-        0.592
+        0.593
       ],
       "odd_even_r":0.534,
       "half_sample":506.5,
-      "k":395.8,
+      "k":395.7,
       "k_ci":[
-        348.5,
-        487.7
+        347.8,
+        488.9
       ],
       "per_game":62.38,
       "k_games":6.3,
@@ -1596,17 +1596,17 @@
       "yoy_r":0.422,
       "yoy_ci":[
         0.337,
-        0.488
+        0.487
       ],
       "yoy_pairs":608,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":373.5,
+      "k_train":373.9,
       "oos_mse_shrunk":0.009185,
-      "oos_mse_raw":0.012628,
+      "oos_mse_raw":0.012627,
       "oos_mse_mean":0.012432,
-      "oos_pred_reliability":0.584103,
-      "oos_obs_slope":0.492961,
+      "oos_pred_reliability":0.583839,
+      "oos_obs_slope":0.492962,
       "oos_units":320,
       "scale":1.0
     },
@@ -1622,14 +1622,14 @@
       "split_half_r":0.533,
       "split_half_ci":[
         0.485,
-        0.576
+        0.575
       ],
       "odd_even_r":0.501,
       "half_sample":506.5,
-      "k":444.2,
+      "k":444.6,
       "k_ci":[
-        373.6,
-        538.0
+        374.1,
+        537.8
       ],
       "per_game":62.38,
       "k_games":7.1,
@@ -1638,7 +1638,7 @@
         8.6
       ],
       "rel_full_season":0.705,
-      "regress_4":0.64,
+      "regress_4":0.641,
       "regress_8":0.471,
       "regress_17":0.295,
       "yoy_r":0.434,
@@ -1649,12 +1649,12 @@
       "yoy_pairs":608,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":405.8,
-      "oos_mse_shrunk":0.001487,
+      "k_train":406.5,
+      "oos_mse_shrunk":0.001486,
       "oos_mse_raw":0.001952,
       "oos_mse_mean":0.002062,
-      "oos_pred_reliability":0.563821,
-      "oos_obs_slope":0.526783,
+      "oos_pred_reliability":0.563428,
+      "oos_obs_slope":0.526723,
       "oos_units":320,
       "scale":100
     },
@@ -1768,12 +1768,12 @@
         0.426,
         0.543
       ],
-      "odd_even_r":0.493,
+      "odd_even_r":0.492,
       "half_sample":231.8,
-      "k":246.5,
+      "k":246.4,
       "k_ci":[
-        195.3,
-        312.3
+        195.2,
+        312.0
       ],
       "per_game":35.56,
       "k_games":6.9,
@@ -1793,12 +1793,12 @@
       "yoy_pairs":490,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":233.9,
-      "oos_mse_shrunk":0.011898,
+      "k_train":233.6,
+      "oos_mse_shrunk":0.011899,
       "oos_mse_raw":0.018543,
       "oos_mse_mean":0.014575,
-      "oos_pred_reliability":0.493289,
-      "oos_obs_slope":0.394163,
+      "oos_pred_reliability":0.493569,
+      "oos_obs_slope":0.394168,
       "oos_units":381,
       "scale":1.0
     },
@@ -1818,10 +1818,10 @@
       ],
       "odd_even_r":0.481,
       "half_sample":231.7,
-      "k":226.5,
+      "k":226.4,
       "k_ci":[
         182.0,
-        282.9
+        282.8
       ],
       "per_game":35.56,
       "k_games":6.4,
@@ -1829,10 +1829,10 @@
         5.1,
         8.0
       ],
-      "rel_full_season":0.727,
+      "rel_full_season":0.728,
       "regress_4":0.614,
       "regress_8":0.443,
-      "regress_17":0.273,
+      "regress_17":0.272,
       "yoy_r":0.465,
       "yoy_ci":[
         0.363,
@@ -1841,12 +1841,12 @@
       "yoy_pairs":490,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":216.3,
+      "k_train":216.1,
       "oos_mse_shrunk":0.001936,
       "oos_mse_raw":0.002894,
-      "oos_mse_mean":0.002481,
-      "oos_pred_reliability":0.512093,
-      "oos_obs_slope":0.429641,
+      "oos_mse_mean":0.002482,
+      "oos_pred_reliability":0.512256,
+      "oos_obs_slope":0.429694,
       "oos_units":381,
       "scale":100
     },
@@ -1889,12 +1889,12 @@
       "yoy_pairs":520,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":258.3,
-      "oos_mse_shrunk":17.862347,
-      "oos_mse_raw":24.604204,
-      "oos_mse_mean":20.724702,
-      "oos_pred_reliability":0.428008,
-      "oos_obs_slope":0.402395,
+      "k_train":258.4,
+      "oos_mse_shrunk":17.862831,
+      "oos_mse_raw":24.604977,
+      "oos_mse_mean":20.724546,
+      "oos_pred_reliability":0.42797,
+      "oos_obs_slope":0.402367,
       "oos_units":393,
       "scale":1.0
     },
@@ -1917,7 +1917,7 @@
       "k":289.6,
       "k_ci":[
         230.5,
-        381.3
+        381.2
       ],
       "per_game":35.56,
       "k_games":8.1,
@@ -1937,12 +1937,12 @@
       "yoy_pairs":490,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":267.7,
+      "k_train":267.6,
       "oos_mse_shrunk":0.000468,
       "oos_mse_raw":0.000764,
       "oos_mse_mean":0.000558,
-      "oos_pred_reliability":0.460882,
-      "oos_obs_slope":0.351838,
+      "oos_pred_reliability":0.460932,
+      "oos_obs_slope":0.351827,
       "oos_units":381,
       "scale":100
     },
@@ -1962,10 +1962,10 @@
       ],
       "odd_even_r":0.134,
       "half_sample":204.8,
-      "k":1342.0,
+      "k":1342.2,
       "k_ci":[
         919.8,
-        2718.4
+        2718.8
       ],
       "per_game":31.94,
       "k_games":42.0,
@@ -1985,12 +1985,12 @@
       "yoy_pairs":522,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":1289.5,
+      "k_train":1289.9,
       "oos_mse_shrunk":0.000157,
       "oos_mse_raw":0.000285,
       "oos_mse_mean":0.00016,
-      "oos_pred_reliability":0.139131,
-      "oos_obs_slope":0.126568,
+      "oos_pred_reliability":0.139096,
+      "oos_obs_slope":0.126559,
       "oos_units":396,
       "scale":100
     },
@@ -2012,7 +2012,7 @@
       "half_sample":204.8,
       "k":226.5,
       "k_ci":[
-        181.1,
+        181.2,
         276.7
       ],
       "per_game":31.92,
@@ -2028,17 +2028,17 @@
       "yoy_r":0.412,
       "yoy_ci":[
         0.297,
-        0.513
+        0.514
       ],
       "yoy_pairs":522,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":241.5,
-      "oos_mse_shrunk":1.031105,
-      "oos_mse_raw":1.277334,
+      "k_train":241.6,
+      "oos_mse_shrunk":1.031144,
+      "oos_mse_raw":1.277452,
       "oos_mse_mean":1.407967,
-      "oos_pred_reliability":0.450082,
-      "oos_obs_slope":0.549134,
+      "oos_pred_reliability":0.450026,
+      "oos_obs_slope":0.549084,
       "oos_units":396,
       "scale":1.0
     },
@@ -2081,12 +2081,12 @@
       "yoy_pairs":1301,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":93.8,
+      "k_train":93.7,
       "oos_mse_shrunk":0.001258,
       "oos_mse_raw":0.001381,
       "oos_mse_mean":0.003312,
-      "oos_pred_reliability":0.722268,
-      "oos_obs_slope":0.797918,
+      "oos_pred_reliability":0.722276,
+      "oos_obs_slope":0.797891,
       "oos_units":1115,
       "scale":100
     },
@@ -2129,11 +2129,11 @@
       "yoy_pairs":1339,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":114.9,
+      "k_train":114.8,
       "oos_mse_shrunk":0.056778,
       "oos_mse_raw":0.101456,
       "oos_mse_mean":0.056955,
-      "oos_pred_reliability":0.273141,
+      "oos_pred_reliability":0.273179,
       "oos_obs_slope":0.131682,
       "oos_units":1196,
       "scale":1.0
@@ -2154,7 +2154,7 @@
       ],
       "odd_even_r":0.253,
       "half_sample":43.4,
-      "k":110.2,
+      "k":110.1,
       "k_ci":[
         97.0,
         128.2
@@ -2177,11 +2177,11 @@
       "yoy_pairs":1339,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":90.3,
-      "oos_mse_shrunk":3.47983,
+      "k_train":90.2,
+      "oos_mse_shrunk":3.479894,
       "oos_mse_raw":5.86931,
       "oos_mse_mean":3.592485,
-      "oos_pred_reliability":0.321879,
+      "oos_pred_reliability":0.321963,
       "oos_obs_slope":0.197385,
       "oos_units":1196,
       "scale":1.0
@@ -2226,10 +2226,10 @@
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
       "k_train":16.8,
-      "oos_mse_shrunk":4.792369,
+      "oos_mse_shrunk":4.792401,
       "oos_mse_raw":5.426354,
       "oos_mse_mean":10.558496,
-      "oos_pred_reliability":0.706213,
+      "oos_pred_reliability":0.706191,
       "oos_obs_slope":0.74633,
       "oos_units":1196,
       "scale":1.0
@@ -2277,7 +2277,7 @@
       "oos_mse_shrunk":0.006052,
       "oos_mse_raw":0.010157,
       "oos_mse_mean":0.006299,
-      "oos_pred_reliability":0.268646,
+      "oos_pred_reliability":0.268654,
       "oos_obs_slope":0.196944,
       "oos_units":1196,
       "scale":100
@@ -2322,10 +2322,10 @@
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
       "k_train":103.1,
-      "oos_mse_shrunk":2.02525,
+      "oos_mse_shrunk":2.02523,
       "oos_mse_raw":2.950389,
       "oos_mse_mean":2.193086,
-      "oos_pred_reliability":0.223208,
+      "oos_pred_reliability":0.223266,
       "oos_obs_slope":0.303336,
       "oos_units":976,
       "scale":1.0
@@ -2339,28 +2339,28 @@
       "min_half":40,
       "seasons":"2006-2025",
       "unit_seasons":950,
-      "split_half_r":0.224,
+      "split_half_r":0.225,
       "split_half_ci":[
         0.181,
-        0.27
+        0.271
       ],
       "odd_even_r":0.198,
       "half_sample":94.0,
-      "k":325.2,
+      "k":324.6,
       "k_ci":[
-        253.6,
-        425.4
+        252.9,
+        424.0
       ],
       "per_game":13.09,
       "k_games":24.8,
       "k_games_ci":[
-        19.4,
-        32.5
+        19.3,
+        32.4
       ],
-      "rel_full_season":0.406,
+      "rel_full_season":0.407,
       "regress_4":0.861,
       "regress_8":0.756,
-      "regress_17":0.594,
+      "regress_17":0.593,
       "yoy_r":0.247,
       "yoy_ci":[
         0.158,
@@ -2369,11 +2369,11 @@
       "yoy_pairs":557,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":374.7,
-      "oos_mse_shrunk":0.004271,
+      "k_train":372.2,
+      "oos_mse_shrunk":0.00427,
       "oos_mse_raw":0.007047,
       "oos_mse_mean":0.004431,
-      "oos_pred_reliability":0.194779,
+      "oos_pred_reliability":0.195805,
       "oos_obs_slope":0.175038,
       "oos_units":477,
       "scale":100
@@ -2397,7 +2397,7 @@
       "k":375.3,
       "k_ci":[
         279.9,
-        494.3
+        494.1
       ],
       "per_game":13.09,
       "k_games":28.7,
@@ -2411,17 +2411,17 @@
       "regress_17":0.628,
       "yoy_r":0.185,
       "yoy_ci":[
-        0.098,
+        0.097,
         0.272
       ],
       "yoy_pairs":557,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":423.7,
+      "k_train":423.4,
       "oos_mse_shrunk":0.009521,
       "oos_mse_raw":0.016,
       "oos_mse_mean":0.00984,
-      "oos_pred_reliability":0.176573,
+      "oos_pred_reliability":0.176668,
       "oos_obs_slope":0.16389,
       "oos_units":477,
       "scale":1.0
@@ -2445,7 +2445,7 @@
       "k":294.1,
       "k_ci":[
         233.8,
-        397.2
+        397.3
       ],
       "per_game":13.09,
       "k_games":22.5,
@@ -2469,7 +2469,7 @@
       "oos_mse_shrunk":0.599313,
       "oos_mse_raw":0.910621,
       "oos_mse_mean":0.631976,
-      "oos_pred_reliability":0.244297,
+      "oos_pred_reliability":0.244291,
       "oos_obs_slope":0.240086,
       "oos_units":477,
       "scale":1.0
@@ -2490,10 +2490,10 @@
       ],
       "odd_even_r":0.255,
       "half_sample":94.0,
-      "k":287.6,
+      "k":287.7,
       "k_ci":[
         228.7,
-        372.7
+        372.9
       ],
       "per_game":13.09,
       "k_games":22.0,
@@ -2513,11 +2513,11 @@
       "yoy_pairs":557,
       "oos_train":"2006-2015",
       "oos_test":"2016-2025",
-      "k_train":258.4,
+      "k_train":258.5,
       "oos_mse_shrunk":0.001465,
       "oos_mse_raw":0.002194,
       "oos_mse_mean":0.001562,
-      "oos_pred_reliability":0.258138,
+      "oos_pred_reliability":0.258019,
       "oos_obs_slope":0.270231,
       "oos_units":477,
       "scale":100
@@ -2719,7 +2719,7 @@
         0.161,
         0.325
       ],
-      "r_rest_win":0.199,
+      "r_rest_win":0.198,
       "minus_point_diff":[
         -0.254,
         -0.324,
@@ -2854,7 +2854,7 @@
         0.101,
         0.288
       ],
-      "r_rest_win":0.193,
+      "r_rest_win":0.192,
       "minus_point_diff":[
         -0.305,
         -0.397,
@@ -3082,7 +3082,7 @@
       "r_rest_win":0.093,
       "minus_point_diff":[
         -0.415,
-        -0.5,
+        -0.499,
         -0.325
       ],
       "oos_r2":0.011,
@@ -3122,7 +3122,7 @@
       "r_rest_pd":0.505,
       "r_rest_pd_ci":[
         0.458,
-        0.55
+        0.551
       ],
       "r_rest_win":0.446,
       "minus_point_diff":[
@@ -3137,7 +3137,7 @@
       "r_rest_pd":0.425,
       "r_rest_pd_ci":[
         0.359,
-        0.485
+        0.486
       ],
       "r_rest_win":0.374,
       "minus_point_diff":[
@@ -3367,7 +3367,7 @@
       ],
       [
         6,
-        0.51,
+        0.511,
         0.447,
         0.559
       ],
@@ -3404,7 +3404,7 @@
       [
         12,
         0.467,
-        0.404,
+        0.403,
         0.529
       ]
     ],
@@ -3436,13 +3436,13 @@
       [
         5,
         0.405,
-        0.324,
+        0.325,
         0.472
       ],
       [
         6,
         0.43,
-        0.35,
+        0.351,
         0.49
       ],
       [
@@ -3455,12 +3455,12 @@
         8,
         0.425,
         0.346,
-        0.482
+        0.483
       ],
       [
         9,
-        0.418,
-        0.351,
+        0.419,
+        0.352,
         0.472
       ],
       [
@@ -3471,7 +3471,7 @@
       ],
       [
         11,
-        0.412,
+        0.413,
         0.353,
         0.474
       ],
@@ -3625,8 +3625,8 @@
       ],
       [
         12,
-        0.227,
-        0.148,
+        0.226,
+        0.146,
         0.291
       ]
     ]
@@ -3638,7 +3638,7 @@
       0.446
     ],
     "off_sr":[
-      0.35,
+      0.349,
       0.241,
       0.435
     ],
@@ -3665,7 +3665,7 @@
     "off_sack_rate":[
       0.202,
       0.102,
-      0.291
+      0.29
     ],
     "off_hit_rate":[
       0.155,
@@ -3710,12 +3710,12 @@
     "def_sr":[
       0.139,
       0.037,
-      0.244
+      0.243
     ],
     "def_pass_epa":[
       0.197,
       0.114,
-      0.268
+      0.269
     ],
     "def_rush_epa":[
       0.172,
@@ -3734,7 +3734,7 @@
     ],
     "def_sack_rate":[
       0.13,
-      0.065,
+      0.064,
       0.19
     ],
     "def_hit_rate":[
@@ -3816,7 +3816,7 @@
       "oos_r2":0.225
     },
     "qb_cpoe":{
-      "r":0.371,
+      "r":0.37,
       "ci":[
         0.269,
         0.462
@@ -3827,7 +3827,7 @@
       "r":0.48,
       "ci":[
         0.389,
-        0.559
+        0.558
       ],
       "oos_r2":0.165
     },
@@ -3837,10 +3837,10 @@
         0.085,
         0.317
       ],
-      "oos_r2":0.063
+      "oos_r2":0.064
     },
     "qb_int_rate":{
-      "r":0.19,
+      "r":0.191,
       "ci":[
         0.079,
         0.285
@@ -3848,18 +3848,18 @@
       "oos_r2":0.037
     },
     "qb_adot":{
-      "r":0.142,
+      "r":0.141,
       "ci":[
         0.035,
         0.24
       ],
       "oos_r2":0.031
     },
-    "oos_r2_epa_cpoe":0.195,
-    "oos_r2_epa_cpoe_sr":0.199,
+    "oos_r2_epa_cpoe":0.196,
+    "oos_r2_epa_cpoe_sr":0.2,
     "cpoe_minus_epa":[
-      -0.131,
-      -0.199,
+      -0.132,
+      -0.2,
       -0.065
     ]
   },
@@ -3900,13 +3900,13 @@
       "off_rush_epa",
       "def_rush_epa",
       0.489,
-      0.4
+      0.401
     ],
     [
       "off_early_epa",
       "def_early_epa",
-      0.703,
-      0.515
+      0.704,
+      0.516
     ],
     [
       "off_explosive",
@@ -4260,7 +4260,7 @@
     ],
     [
       6,
-      0.002
+      0.001
     ],
     [
       7,
@@ -4296,19 +4296,19 @@
   ],
   "pressure_vs_sack_def":[
     13.9,
-    46.4
+    46.3
   ],
   "current_table_teams":32,
   "current_games_range":[
-    13,
-    13
+    15,
+    15
   ],
   "current_regress_share":{
-    "off_epa":0.292,
-    "def_epa":0.527,
-    "net_epa":0.339,
-    "res_point_diff":0.34
+    "off_epa":0.262,
+    "def_epa":0.489,
+    "net_epa":0.306,
+    "res_point_diff":0.309
   },
   "current_rank_r":1.0,
-  "current_point_diff_vs_net_epa_rank_moves_3plus":8
+  "current_point_diff_vs_net_epa_rank_moves_3plus":4
 }

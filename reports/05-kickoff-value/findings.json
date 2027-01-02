@@ -1,10 +1,10 @@
 {
   "by_season":{
     "2016":{
-      "kickoffs":2540,
+      "kickoffs":2539,
       "touchback_rate":0.589,
       "return_rate":0.391,
-      "avg_start_own":24.974,
+      "avg_start_own":24.973,
       "ep_first_snap":0.819
     },
     "2017":{
@@ -64,41 +64,41 @@
       "ep_first_snap":1.083
     },
     "2025":{
-      "kickoffs":2717,
+      "kickoffs":2716,
       "touchback_rate":0.208,
-      "return_rate":0.749,
-      "avg_start_own":30.538,
+      "return_rate":0.75,
+      "avg_start_own":30.539,
       "ep_first_snap":1.098
     },
     "2026":{
-      "kickoffs":2104,
-      "touchback_rate":0.162,
-      "return_rate":0.8,
-      "avg_start_own":30.405,
+      "kickoffs":2402,
+      "touchback_rate":0.159,
+      "return_rate":0.803,
+      "avg_start_own":30.355,
       "ep_first_snap":1.093
     }
   },
   "era":"2025-2026",
-  "era_kickoffs":4884,
-  "onside_squib_dropped":85,
-  "returns":3752,
+  "era_kickoffs":5185,
+  "onside_squib_dropped":93,
+  "returns":3997,
   "return_tds_kept":10,
   "return_fumbles_lost_kept":28,
   "return_epa_by_landing_spot":{
-    "end zone":-0.22,
+    "end zone":-0.23,
     "1-5":-0.1,
     "6-10":-0.07,
-    "11-15":0.01,
-    "16-20":0.2
+    "11-15":0.02,
+    "16-20":0.15
   },
   "touchback_epa":0.04,
   "returned_epa":-0.1,
-  "returned_vs_tb_league":-5.63,
-  "returner_split_half_r":0.1,
-  "returner_split_half_n":72,
-  "returners_rated":72,
+  "returned_vs_tb_league":-5.64,
+  "returner_split_half_r":0.12,
+  "returner_split_half_n":77,
+  "returners_rated":77,
   "returners_clear":10,
-  "returners_clear_expected_by_chance":7.2,
+  "returners_clear_expected_by_chance":7.7,
   "returner_signal_sd":0.0,
   "best_returners":[
     [
@@ -106,64 +106,64 @@
       "NYG",
       20,
       0.34,
-      0.22
+      0.21
     ],
     [
       "R.Davis",
       "BUF",
-      52,
-      0.32,
-      0.14
+      54,
+      0.31,
+      0.13
     ],
     [
       "K.Nwangwu",
       "NYJ",
-      39,
+      41,
       0.27,
-      0.16
+      0.15
     ]
   ],
-  "kicker_split_half_r":0.24,
-  "kicker_split_half_n":41,
-  "kickers_rated":41,
+  "kicker_split_half_r":0.21,
+  "kicker_split_half_n":44,
+  "kickers_rated":44,
   "kickers_clear":0,
-  "kicker_signal_sd":0.018,
+  "kicker_signal_sd":0.019,
   "best_kickers":[
     [
       "R.Fitzgerald",
-      142,
-      -0.014,
-      0.028
-    ],
-    [
-      "J.Myers",
-      168,
-      -0.013,
+      154,
+      -0.015,
       0.028
     ],
     [
       "C.Santos",
-      152,
-      -0.011,
+      160,
+      -0.013,
+      0.028
+    ],
+    [
+      "C.Boswell",
+      143,
+      -0.012,
       0.028
     ]
   ],
   "worst_kickers":[
     [
-      "E.Evans",
-      65,
-      0.007,
-      0.029
+      "A.Borregales",
+      163,
+      0.009,
+      0.028
     ],
     [
       "Z.Gonzalez",
       43,
-      0.01,
-      0.029
+      0.011,
+      0.03
     ],
     [
       "C.Ryland",
-      134,
+      140,
       0.012,
       0.028
     ]

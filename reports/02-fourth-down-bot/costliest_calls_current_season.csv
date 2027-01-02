@@ -1,11 +1,11 @@
 week,posteam,defteam,qtr,game_seconds_remaining,score_differential,yardline_100,ydstogo,choice,rec,go_boost,wp_lost,desc
-2,GB,NYJ,4.0,2.0,0.0,50.0,10.0,go,punt,-10.574296420902407,10.574296420902407,(:02) (Shotgun) 10-J.Love sacked at GB 45 for -5 yards (52-K.Enagbare).
-2,LAC,LV,4.0,506.0,-3.0,72.0,2.0,punt,go,9.11729809580002,9.11729809580002,"(8:26) 16-J.Scott punts 55 yards to LV 17, Center-47-J.Harris, fair catch by 23-D.Laube."
-5,DEN,LAC,4.0,310.0,0.0,1.0,1.0,fg,go,8.92570205745672,8.92570205745672,"(5:10) 3-W.Lutz 19 yard field goal is GOOD, Center-48-M.Fraboni, Holder-16-J.Crawshaw."
-6,HOU,JAX,2.0,2058.0,0.0,7.0,1.0,fg,go,8.495960642613687,8.495960642613687,"(4:18) 15-K.Fairbairn 25 yard field goal is GOOD, Center-40-A.Brinkman, Holder-38-K.Kroeger."
-3,CIN,PIT,4.0,466.0,0.0,51.0,2.0,punt,go,8.292409957120494,8.292409957120494,"(7:46) 8-R.Rehkow punts 43 yards to PIT 8, Center-46-W.Wagner, fair catch by 10-K.Wetjen."
-3,BAL,DAL,4.0,460.0,-4.0,55.0,5.0,punt,go,7.912476684618003,7.912476684618003,"(7:40) 30-R.Eckley punts 48 yards to DAL 7, Center-46-N.Moore. 9-K.Turpin to DAL 24 for 17 yards (46-N.Moore)."
-1,SEA,NE,2.0,2085.0,-7.0,50.0,5.0,punt,go,7.640790338223679,7.640790338223679,"(4:45) 4-M.Dickson punts 42 yards to NE 8, Center-41-C.Stoll, out of bounds."
-14,NYJ,DEN,4.0,757.0,2.0,68.0,1.0,punt,go,7.595225292468999,7.595225292468999,"(12:37) 14-A.McNamara punts 40 yards to DEN 28, Center-42-T.Hennessy, fair catch by 19-M.Mims."
-10,LA,ARI,2.0,2223.0,-3.0,47.0,3.0,punt,go,7.454028420941694,7.454028420941694,"(7:03) 42-E.Evans punts 31 yards to ARI 16, Center-43-J.McQuaide, out of bounds."
-7,ATL,SF,2.0,1802.0,-5.0,15.0,1.0,fg,go,7.376697280771133,7.376697280771133,"(:02) 6-N.Folk 33 yard field goal is GOOD, Center-49-L.McCullough, Holder-16-J.Bailey."
+9,KC,NYJ,2.0,2202.0,-2.0,61.0,2.0,punt,go,10.614055225317209,10.614055225317209,"(6:42) 14-M.Araiza punts 58 yards to NYJ 3, Center-41-J.Winchester. 18-I.Williams to NYJ 21 for 18 yards (43-J.Cochrane)."
+2,GB,NYJ,4.0,2.0,0.0,50.0,10.0,go,punt,-8.759928703309894,8.759928703309894,(:02) (Shotgun) 10-J.Love sacked at GB 45 for -5 yards (52-K.Enagbare).
+5,DEN,LAC,4.0,310.0,0.0,1.0,1.0,fg,go,8.620312133621367,8.620312133621367,"(5:10) 3-W.Lutz 19 yard field goal is GOOD, Center-48-M.Fraboni, Holder-16-J.Crawshaw."
+9,LA,WAS,2.0,1805.0,-7.0,2.0,2.0,fg,go,8.368201217135486,8.368201217135486,"(:05) 19-B.McManus 20 yard field goal is GOOD, Center-43-J.McQuaide, Holder-42-E.Evans."
+15,PHI,SEA,2.0,1920.0,4.0,36.0,7.0,go,punt,-8.23121133258367,8.23121133258367,(2:00) (Shotgun) 14-J.Milton pass deep left to 19-E.Moore to SEA 20 for 16 yards (24-R.Thomas).
+4,PIT,CLE,2.0,1812.0,-14.0,13.0,10.0,fg,go,8.21564711458139,8.21564711458139,"(:12) 9-C.Boswell 31 yard field goal is GOOD, Center-46-C.Kuntz, Holder-19-C.Johnston."
+12,IND,NYG,4.0,298.0,-4.0,65.0,1.0,punt,go,8.05632393777796,8.05632393777796,"(4:58) 8-R.Sanchez punts 47 yards to NYG 18, Center-46-L.Rhodes, fair catch by 80-X.Gipson."
+10,NYG,WAS,4.0,855.0,-3.0,46.0,3.0,punt,go,7.942648784937201,7.942648784937201,"(14:15) 15-J.Stout punts 46 yards to end zone, Center-58-B.Mann, Touchback."
+2,LAC,LV,4.0,506.0,-3.0,72.0,2.0,punt,go,7.678284202607805,7.678284202607805,"(8:26) 16-J.Scott punts 55 yards to LV 17, Center-47-J.Harris, fair catch by 23-D.Laube."
+13,CIN,CLE,2.0,1808.0,-7.0,1.0,1.0,fg,go,7.3257348632802195,7.3257348632802195,"(:08) 2-E.McPherson 19 yard field goal is GOOD, Center-46-W.Wagner, Holder-8-R.Rehkow."

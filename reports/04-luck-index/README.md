@@ -67,7 +67,7 @@ With Pythagorean wins held fixed, next year's wins move by -0.07 (95% interval -
 
 ### 6. This season so far.
 
-Above their points: DEN (10 wins, 7.5 expected), SF (12 wins, 9.5 expected), CHI (11 wins, 8.7 expected). Below: HOU (5 wins, 7.4 expected), TEN (2 wins, 4.0 expected), MIA (1 win, 2.9 expected).
+Above their points: BUF (13 wins, 10.1 expected), DEN (11 wins, 8.4 expected), DET (12 wins, 9.6 expected). Below: HOU (6 wins, 8.4 expected), MIA (1 win, 3.3 expected), DAL (5 wins, 7.2 expected).
 
 <p align="center"><img src="luck_2026.png" width="720" alt="This season: actual wins vs what points scored and allowed predict."></p>
 <p align="center"><sub>This season: actual wins vs what points scored and allowed predict.</sub></p>

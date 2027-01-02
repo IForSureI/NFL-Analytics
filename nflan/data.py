@@ -30,6 +30,21 @@ def pbp_path(season: int, refresh: bool = False) -> Path:
     return _fetch(f"{BASE}/pbp/play_by_play_{season}.parquet", DATA_DIR / f"pbp_{season}.parquet", refresh)
 
 
+def drop_open_week(season: int) -> list[int]:
+    """Cut a regular-season week that is still being played from the cached play-by-play, so a rebuild in the middle of a week
+    does not label a study with a week it has one or two games of. Returns the weeks it dropped. Playoff weeks stay."""
+    path = pbp_path(season)
+    p = pd.read_parquet(path)
+    sched = _release("schedules", "games.parquet", refresh=True)
+    want = sched[(sched.season == season) & (sched.game_type == "REG")].groupby("week").game_id.nunique()
+    reg = p.season_type == "REG"
+    have = p[reg].groupby("week").game_id.nunique()
+    late = reg & p.week.isin([w for w in have.index if have[w] < want.get(w, 0)])
+    if late.any():
+        p[~late].to_parquet(path)
+    return sorted(int(w) for w in p.week[late].unique())
+
+
 def load_pbp(seasons, columns=None, refresh_current: int | None = None) -> pd.DataFrame:
     """Load play-by-play for one or more seasons (list or range).
 

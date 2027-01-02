@@ -44,7 +44,7 @@ Every offensive staff is told to fake more and move more, and that the fake only
 
 ## Data
 
-nflverse play-by-play, 2022-2026 regular seasons (162,992 runs and dropbacks; 2026 through Week 16), joined play by play to FTN Data via nflverse (play action, motion, run-pass option and screen flags; every play matched) and to nflverse participation for offensive personnel (2022-2025; 2026 is not posted). Pulled 2027-01-01. FTN's charting is licensed CC-BY-SA 4.0.
+nflverse play-by-play, 2022-2026 regular seasons (162,992 runs and dropbacks; 2026 through Week 16), joined play by play to FTN Data via nflverse (play action, motion, run-pass option and screen flags; every play matched) and to nflverse participation for offensive personnel (2022-2025; 2026 is not posted). Pulled 2027-01-02. FTN's charting is licensed CC-BY-SA 4.0.
 
 ## Results
 
