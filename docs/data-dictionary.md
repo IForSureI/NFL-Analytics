@@ -7,6 +7,7 @@ All data is public and loaded by `nflan/data.py` from the [nflverse data release
 | Source | nflverse release | Seasons used | Used in |
 |---|---|---|---|
 | Play-by-play (with nflfastR EPA, WP, xpass) | `pbp` | 2006-present | 01-06, 09 |
+| Schedules (scores, opening-day coach, starting quarterback) | `schedules` | 1999-present | 20, weekly database |
 | Officials | `officials` | 2016-present | 01 |
 | Pro Football Reference advanced defense | `pfr_advstats` (def) | 2018-present | 07 |
 | NFL Next Gen Stats receiving | `nextgen_stats` (receiving) | 2016-present | 08, 18 |

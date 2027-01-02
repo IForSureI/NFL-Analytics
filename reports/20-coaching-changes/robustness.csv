@@ -1,0 +1,12 @@
+version,wins_per_17,low,high,changes_or_rows
+"main: matched within 1.5 wins and 3 points, line adjusted",-0.03,-0.52,0.56,164
+no line adjustment,-0.07,-0.55,0.51,164
+tighter match: 1 win and 2 points,0.06,-0.51,0.6,164
+wider match: 2.5 wins and 5 points,-0.13,-0.65,0.49,164
+year before also held fixed,-0.14,-0.68,0.48,164
+firings only,-0.04,-0.57,0.55,143
+coaches who left by choice,0.04,-1.2,1.47,21
+losing teams only (under 8.5 wins),0.07,-0.45,0.64,134
+hires 2002-2013,-0.16,-1.08,0.8,80
+hires 2014-2025,0.07,-1.08,1.12,84
+least squares on every team-season,-0.24,-0.75,0.37,765
