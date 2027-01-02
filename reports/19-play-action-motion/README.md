@@ -1,4 +1,4 @@
-<sub>[← Portfolio](../../README.md) &nbsp;|&nbsp; [← 18 Separation and CPOE](../18-separation-cpoe/)</sub>
+<sub>[← Portfolio](../../README.md) &nbsp;|&nbsp; [← 18 Separation and CPOE](../18-separation-cpoe/) &nbsp;|&nbsp; [20 Coaching Changes →](../20-coaching-changes/)</sub>
 
 # 19 Play Action and Motion
 ### Play action adds value, motion by itself does not, and a good run game is not needed
@@ -138,6 +138,6 @@ Code: [`projects/play_action_motion.py`](../../projects/play_action_motion.py). 
 | [`findings.json`](findings.json) | Every number quoted on this page, machine-readable |
 
 ---
-<sub>[← Portfolio](../../README.md) &nbsp;|&nbsp; [← 18 Separation and CPOE](../18-separation-cpoe/)</sub>
+<sub>[← Portfolio](../../README.md) &nbsp;|&nbsp; [← 18 Separation and CPOE](../18-separation-cpoe/) &nbsp;|&nbsp; [20 Coaching Changes →](../20-coaching-changes/)</sub>
 
 <sub>© 2026 Dylan Fanelli. All rights reserved. To cite: Fanelli, D. (2026). *Play Action and Motion*. NFL Analytics. https://github.com/IForSureI/NFL-Analytics/tree/main/reports/19-play-action-motion</sub>

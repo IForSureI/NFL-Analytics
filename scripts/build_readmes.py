@@ -1412,6 +1412,72 @@ def play_action_motion():
 """
 
 
+def _cc_verdict(f):
+    """The title follows the year-1 interval."""
+    return _zero(f["effect"]["w17"]["1"], "the new coach adds wins", "the new coach costs wins", "most of the bounce was coming anyway")
+
+
+def coaching_changes():
+    f = F("20-coaching-changes")
+    e, rg, raw, p, sp, sg, fr, sd, h = f["effect"], f["regression"], f["raw_change_year1"], f["path"], f["splits"], f["split_gaps"], f["firings"], f["spread"], f["held_out"]
+    cur, last = f["current_season"], f["last_full"]
+    sh = lambda v, n=2: f"{v[0]:+.{n}f} ({v[1]:+.{n}f} to {v[2]:+.{n}f})"  # noqa: E731
+    iv = lambda v, n=2: f"{v[0]:+.{n}f} (95% interval {v[1]:+.{n}f} to {v[2]:+.{n}f})"  # noqa: E731
+    P = lambda x, n=0: f"{100 * x:.{n}f}%"  # noqa: E731
+    w = e["w17"]
+    ft, sc, of, de, nq, sq = (sp[k]["w17"] for k in ("first-time coach", "second-chance coach", "offensive background", "defensive background", "new quarterback too", "same quarterback"))
+    gaps = {k: v for k, v in sg.items()}
+    clear = [k for k, v in gaps.items() if v[1] > 0 or v[2] < 0]
+    g = list(gaps.values())
+    a = fr["after"]
+    un = "; ".join(f"{r['coach']}, {r['team']} {r['season']} ({r['record']}, scoring worth {r['earned']:.1f} wins)" for r in fr["unluckiest"][:4])
+    low = ", ".join(f"{r['team']} ({r['record']}, scoring worth {r['earned']:.1f})" for r in f["unlucky_now"])
+    op = f["openings_2027"]
+    opn = ("I found no announced head-coaching change for 2027 when I checked on " + f["openings_checked"] + ", so there is no opening to read yet" if not op
+           else f"The 2027 openings as of {f['openings_checked']}: " + "; ".join(f"{o['team']} ({o['how']} {o['date']}, [club release]({o['source']}))" for o in op))
+    bounce_bet = "held" if f["bounce_share"] > 0.5 and w["1"][1] <= 0 <= w["1"][2] else "failed"
+    luck_bet = "held" if fr["luck_over_points"][1] > 0.5 else "held only in part"
+    return f"""# 20 Coaching Changes: {_cc_verdict(f)}
+
+**The question:** about {f['changes_per_year']:.0f} clubs change head coaches every year, and {P(f['improved_share'])} of them win more the next season. Did the coach do that, or do bad teams bounce back whoever is in charge? And when a club fires its coach, was the team bad or unlucky? My bets before running the matched comparison: most of the first-year gain is the bounce, the part left for the coach is too small to tell from zero, first-time and second-chance hires do about the same, and clubs fire for bad luck nearly as readily as for bad play.
+**Inspired by:** the coaching carousel, and my own [Luck Index](../04-luck-index/), which showed that wins beyond what the scoring supports do not carry over. What is new here is the decision built on them: every change since {f['first_hire']} set against teams with the same record that kept their coach.
+**Data:** nflverse schedules (opening-day coach, starting quarterback, scores) and play-by-play (EPA), pulled {f['pulled']}: {f['changes']} head-coaching changes from {f['first_hire']} to {f['last_hire']}, of which the {f['changes_scored']} through {last} have a finished first season. The {cur} class is shown separately, through Week {f['through_week']}. How each coach left and each hire's background are my own coding from public biographies; the 2026 exits were checked against NFL.com's coaching tracker. Every row is in `hires.csv`.
+**Code:** [`projects/coaching_changes.py`](../../projects/coaching_changes.py)
+
+## What I found
+1. **Teams with a new coach gain {raw['w17'][0]:.1f} wins in year 1, and matched teams that kept theirs gain about the same.** The raw gain is {iv(raw['w17'])} wins per 17 games. Set against teams with the same record and point margin that changed nothing, what is left for the new coach is {iv(w['1'])} wins, {sh(e['pd']['1'])} points a game and {sh(e['epa']['1'], 3)} net EPA per play. Following the {p['n']} hires with three finished seasons, the matched teams' bounce is {P(f['bounce_share'])} of the new coaches' ({p['kept'][1]:.1f} to {p['kept'][2]:.1f} wins against {p['changed'][1]:.1f} to {p['changed'][2]:.1f}). My first two bets {bounce_bet}.
+2. **Years 2 and 3 {'do not change that' if all(w[k][1] <= 0 <= w[k][2] for k in '23') else 'do change that'}.** The effect is {sh(w['2'])} wins in year 2 and {sh(w['3'])} in year 3, counting the team's results whoever is coaching by then. {P(f['still_there']['2']['share'])} of hires open a second season and {P(f['still_there']['3']['share'])} a third. This rules out a large average effect, not a small one: with {f['changes_scored']} changes I would reliably see about {f['smallest_detectable_wins']:.1f} wins a year or more.
+3. **No kind of hire {'clearly beats another' if not clear else 'but one pair separates: ' + clear[0]}.** First-time coaches are at {sh(ft)} wins in year 1 and second-chance coaches at {sh(sc)}; the gap is {sh(g[0])}. Coaches from offense are at {sh(of)} and from defense {sh(de)}, a gap of {sh(g[1])}. The widest gap is the quarterback: with the same passer back {sh(sq)}, with a new one {sh(nq)}, each against matched teams that also kept or changed theirs. That gap, {sh(g[2])}, {'does not clear zero' if g[2][1] <= 0 <= g[2][2] else 'clears zero'}, and clubs with a passer worth keeping were in better shape to begin with.
+4. **A change {_zero(sd['difference'], 'is a wider gamble', 'is a narrower gamble', 'is not measurably a wider gamble either')}.** Year-1 results scatter around what the old record predicts by {sd['sd_changed']:.1f} wins for teams with a new coach and {sd['sd_kept']:.1f} for teams that kept theirs (difference {sh(sd['difference'])}). If some hires were large gains and others large losses, the first number would be well above the second. There is some carry-over: a hire's year-1 gap to matched teams correlates with his year-2 gap at r = {f['year1_vs_year2'][0]:.2f} ({f['year1_vs_year2'][1]:.2f} to {f['year1_vs_year2'][2]:.2f}), which could be the roster as much as the coach.
+5. **Clubs fire for bad luck {'about as readily as' if fr['luck_over_points'][1] <= 1 <= fr['luck_over_points'][2] else 'less readily than'} for bad play.** Each win the scoring says a team earned lowers the chance of a firing by {-100 * fr['per_points_win'][0]:.1f} points ({-100 * fr['per_points_win'][2]:.1f} to {-100 * fr['per_points_win'][1]:.1f}). Each win of luck on top of that, which study 04 found does not carry over, lowers it by {-100 * fr['per_luck_win'][0]:.1f} ({-100 * fr['per_luck_win'][2]:.1f} to {-100 * fr['per_luck_win'][1]:.1f}): {P(fr['luck_over_points'][0])} of the weight ({P(fr['luck_over_points'][1])} to {P(fr['luck_over_points'][2])}). My bet {luck_bet}. Teams two or more wins unlucky fired their coach {P(fr['rate_unlucky'])} of the time, the rest {P(fr['rate_rest'])}.
+6. **{fr['unlucky']} of {fr['n']} firings ({P(fr['unlucky_share'])}) followed a record at least two wins worse than the scoring, and {fr['positive_margin']} came after a season of outscoring opponents.** The unluckiest: {un}. Unlucky teams that fired the coach improved by {a['fired_gain']:.1f} wins ({a['fired_n']} teams) and unlucky teams that kept him by {a['kept_gain']:.1f} ({a['kept_n']}), but the fired group had fallen further; matched, the firing is worth {sh(a['effect'])}.
+7. **The {cur} class is {abs(f['class_over_mean']):.1f} wins {'behind' if f['class_over_mean'] < 0 else 'ahead of'} the bounce on average, through Week {f['through_week']}.** Expected is what teams with last year's record, margin and EPA won the next year when they kept their coach. One season of one team misses that number by about three wins either way, so read the table as a record of results, not a grade.
+8. **Before the 2027 cycle: the teams whose record is furthest below their scoring.** {low}. {opn}. `teams_{cur}.csv` has every team's record, earned wins and how often a record like it has led to a firing since {f['first_hire'] - 1}.
+
+![Bounce](bounce.png)
+![Splits](splits.png)
+![Firings](firings.png)
+
+## Method
+- **A change:** the coach for the season opener differs from the coach who opened the season before. An interim counts only if he opens the next season. New Orleans 2012 and 2013 are left out: Sean Payton was suspended, not replaced. Moves of franchise (Oakland, San Diego, St. Louis) are one club throughout.
+- **The match:** every change against all team-seasons, any year, within {f['match_wins']} wins per 17 games and {f['match_pd']:.0f} points a game that kept their coach (a median of {f['controls_per_change']:.0f} per change; {f['matched']} of {f['changes_scored']} changes matched). The small gap left in record, margin and EPA is removed with a line fit on the teams that kept their coach.
+- **Intervals:** {f['boot']:,} resamples of whole franchises, redoing the match and the line each time.
+- **Luck:** wins minus Pythagorean wins (exponent 2.37), as in study 04. The firing model is a straight line of fired or not on earned wins and luck; coaches who left by choice ({fr['left_by_choice']}) are out of it.
+- **Firings** include contracts not renewed and partings called mutual. Resignations, retirements and moves to another job are not firings.
+
+## Limits
+- Matching removes what the record, margin and EPA show. It cannot see what the owner saw: a locker room, an aging roster, a quarterback about to leave. If clubs change coaches when they privately expect worse, the true effect is higher than mine.
+- The match is not perfect on history. Teams that changed coaches had been better the year before the bad year ({sh(f['before']['pd'])} points a game against matched teams), so they had more to bounce back to; holding that year fixed too moves the effect to {sh(next(r for r in f['robustness'] if r['version'].startswith('year before'))['effect'])} wins.
+- A coaching change usually comes with new coordinators, a new roster and often a new general manager. This measures the whole package against standing still.
+- When a coach is fired in season, the interim's games are part of the last year's record. The schedule file misses a few interims, which is why I read only the opening-day coach.
+- Points-based wins never reach 0 or 17, so the very worst teams look a little unlucky by construction.
+- An average near zero does not say that no coach matters. It says that changing one, as clubs have done it, has not beaten waiting.
+
+## Files
+`hires.csv`, `teams_{cur}.csv`, `robustness.csv`, `findings.json`
+"""
+
+
 REPORTS = [("01-flag-audit", flag_audit), ("02-fourth-down-bot", fourth), ("03-sack-leverage", sacks),
            ("04-luck-index", luck), ("05-kickoff-value", kickoff), ("06-pass-run", passrun), ("07-box-score-tax", box_score_tax), ("08-yac-tax", yac_tax),
            ("09-run-game-value", run_game_value), ("10-draft-value", draft_value), ("11-turnovers-forced", turnovers_forced),
@@ -1421,7 +1487,8 @@ REPORTS = [("01-flag-audit", flag_audit), ("02-fourth-down-bot", fourth), ("03-s
            ("16-two-point-decisions", two_point),
            ("17-short-yardage", short_yardage),
            ("18-separation-cpoe", separation_cpoe),
-           ("19-play-action-motion", play_action_motion)]
+           ("19-play-action-motion", play_action_motion),
+           ("20-coaching-changes", coaching_changes)]
 
 
 UPCOMING = [("09", "Run Game Value", "How much of a running back's production is his, and do contracts pay for that part?"),
@@ -1836,6 +1903,7 @@ I'm Dylan Fanelli, and this is the NFL analytics portfolio I am building toward 
 | Head coach and offensive staff | Is a quarterback sneak worth calling on 3rd and 4th and short, and how does it move the fourth-down chart? | [17 Short Yardage](reports/17-short-yardage/) |
 | Quarterback evaluation, pro scouting and the draft room | How much of a quarterback's CPOE is his receivers getting open, and should we judge him on the box-score or the tracking version? | [18 Separation and CPOE](reports/18-separation-cpoe/) |
 | Offensive coordinator and self-scout | Should we fake and move more, and do we need to run well first? | [19 Play Action and Motion](reports/19-play-action-motion/) |
+| Ownership and front office | Will a new head coach make us better, or is the bounce coming anyway? | [20 Coaching Changes](reports/20-coaching-changes/) |
 
 <a id="how-i-work"></a>
 ## How I work

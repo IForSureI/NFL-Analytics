@@ -1,0 +1,707 @@
+{
+  "first_hire": 2002,
+  "last_full": 2025,
+  "last_hire": 2026,
+  "current_season": 2026,
+  "through_week": 16,
+  "changes": 174,
+  "changes_scored": 164,
+  "kept_scored": 601,
+  "matched": 164,
+  "controls_per_change": 58.0,
+  "changes_per_year": 7.0,
+  "pulled": "2027-01-02",
+  "boot": 2000,
+  "match_wins": 1.5,
+  "match_pd": 3.0,
+  "unmatched": [],
+  "raw_change_year1": {
+    "w17": [
+      1.68,
+      1.13,
+      2.32
+    ],
+    "pd": [
+      2.39,
+      1.43,
+      3.52
+    ],
+    "epa": [
+      0.038,
+      0.023,
+      0.056
+    ]
+  },
+  "improved_share": 0.628,
+  "effect": {
+    "w17": {
+      "1": [
+        -0.03,
+        -0.52,
+        0.56
+      ],
+      "2": [
+        0.27,
+        -0.38,
+        1.02
+      ],
+      "3": [
+        -0.08,
+        -0.73,
+        0.54
+      ]
+    },
+    "pd": {
+      "1": [
+        -0.55,
+        -1.34,
+        0.43
+      ],
+      "2": [
+        0.54,
+        -0.84,
+        2.07
+      ],
+      "3": [
+        -0.3,
+        -1.53,
+        0.88
+      ]
+    },
+    "epa": {
+      "1": [
+        -0.007,
+        -0.02,
+        0.009
+      ],
+      "2": [
+        0.007,
+        -0.014,
+        0.029
+      ],
+      "3": [
+        -0.006,
+        -0.029,
+        0.016
+      ]
+    }
+  },
+  "regression": {
+    "w17": {
+      "1": [
+        -0.24,
+        -0.75,
+        0.37
+      ],
+      "2": [
+        0.14,
+        -0.46,
+        0.79
+      ],
+      "3": [
+        -0.12,
+        -0.72,
+        0.45
+      ]
+    },
+    "pd": {
+      "1": [
+        -0.79,
+        -1.69,
+        0.17
+      ],
+      "2": [
+        0.26,
+        -0.86,
+        1.52
+      ],
+      "3": [
+        -0.28,
+        -1.41,
+        0.83
+      ]
+    },
+    "epa": {
+      "1": [
+        -0.01,
+        -0.025,
+        0.006
+      ],
+      "2": [
+        0.004,
+        -0.013,
+        0.023
+      ],
+      "3": [
+        -0.007,
+        -0.028,
+        0.013
+      ]
+    }
+  },
+  "smallest_detectable_wins": 0.8,
+  "before": {
+    "w17": [
+      0.33,
+      -0.27,
+      0.9
+    ],
+    "pd": [
+      1.26,
+      0.1,
+      2.43
+    ]
+  },
+  "balance": {
+    "w17": [
+      -0.21,
+      -0.3,
+      -0.13
+    ],
+    "pd": [
+      -0.2,
+      -0.36,
+      -0.04
+    ]
+  },
+  "n_by_year": {
+    "1": 164,
+    "2": 157,
+    "3": 149
+  },
+  "path": {
+    "years": [
+      "w17_prev",
+      "w17",
+      "w17_1",
+      "w17_2",
+      "w17_3"
+    ],
+    "n": 149,
+    "changed": [
+      7.77,
+      5.79,
+      7.39,
+      7.79,
+      7.96
+    ],
+    "kept": [
+      7.43,
+      5.97,
+      7.53,
+      7.63,
+      8.09
+    ]
+  },
+  "bounce_share": 0.975,
+  "splits": {
+    "first-time coach": {
+      "n": 109,
+      "matched": 109,
+      "w17": [
+        0.13,
+        -0.45,
+        0.78
+      ],
+      "pd": [
+        -0.46,
+        -1.34,
+        0.57
+      ],
+      "epa": [
+        -0.004,
+        -0.018,
+        0.013
+      ]
+    },
+    "second-chance coach": {
+      "n": 55,
+      "matched": 55,
+      "w17": [
+        -0.35,
+        -1.18,
+        0.52
+      ],
+      "pd": [
+        -0.74,
+        -2.11,
+        0.73
+      ],
+      "epa": [
+        -0.013,
+        -0.037,
+        0.013
+      ]
+    },
+    "offensive background": {
+      "n": 94,
+      "matched": 94,
+      "w17": [
+        0.13,
+        -0.55,
+        0.85
+      ],
+      "pd": [
+        -0.06,
+        -1.36,
+        1.42
+      ],
+      "epa": [
+        0.005,
+        -0.016,
+        0.027
+      ]
+    },
+    "defensive background": {
+      "n": 68,
+      "matched": 68,
+      "w17": [
+        -0.31,
+        -1.18,
+        0.72
+      ],
+      "pd": [
+        -1.38,
+        -2.78,
+        0.26
+      ],
+      "epa": [
+        -0.026,
+        -0.049,
+        0.001
+      ]
+    },
+    "new quarterback too": {
+      "n": 90,
+      "matched": 90,
+      "w17": [
+        -0.4,
+        -1.18,
+        0.42
+      ],
+      "pd": [
+        -0.99,
+        -2.29,
+        0.45
+      ],
+      "epa": [
+        -0.014,
+        -0.035,
+        0.009
+      ]
+    },
+    "same quarterback": {
+      "n": 74,
+      "matched": 73,
+      "w17": [
+        0.56,
+        -0.17,
+        1.32
+      ],
+      "pd": [
+        0.34,
+        -1.2,
+        1.95
+      ],
+      "epa": [
+        0.007,
+        -0.02,
+        0.035
+      ]
+    }
+  },
+  "split_gaps": {
+    "first-time coach minus second-chance coach": [
+      0.47,
+      -0.5,
+      1.4
+    ],
+    "offensive background minus defensive background": [
+      0.43,
+      -0.76,
+      1.67
+    ],
+    "new quarterback too minus same quarterback": [
+      -0.96,
+      -2.01,
+      0.13
+    ]
+  },
+  "spread": {
+    "sd_changed": 3.12,
+    "sd_kept": 2.99,
+    "difference": [
+      0.12,
+      -0.1,
+      0.36
+    ]
+  },
+  "still_there": {
+    "2": {
+      "share": 0.878,
+      "n": 164
+    },
+    "3": {
+      "share": 0.688,
+      "n": 157
+    }
+  },
+  "robustness": [
+    {
+      "version": "main: matched within 1.5 wins and 3 points, line adjusted",
+      "effect": [
+        -0.03,
+        -0.52,
+        0.56
+      ],
+      "n": 164
+    },
+    {
+      "version": "no line adjustment",
+      "effect": [
+        -0.07,
+        -0.55,
+        0.51
+      ],
+      "n": 164
+    },
+    {
+      "version": "tighter match: 1 win and 2 points",
+      "effect": [
+        0.06,
+        -0.51,
+        0.6
+      ],
+      "n": 164
+    },
+    {
+      "version": "wider match: 2.5 wins and 5 points",
+      "effect": [
+        -0.13,
+        -0.65,
+        0.49
+      ],
+      "n": 164
+    },
+    {
+      "version": "year before also held fixed",
+      "effect": [
+        -0.14,
+        -0.68,
+        0.48
+      ],
+      "n": 164
+    },
+    {
+      "version": "firings only",
+      "effect": [
+        -0.04,
+        -0.57,
+        0.55
+      ],
+      "n": 143
+    },
+    {
+      "version": "coaches who left by choice",
+      "effect": [
+        0.04,
+        -1.2,
+        1.47
+      ],
+      "n": 21
+    },
+    {
+      "version": "losing teams only (under 8.5 wins)",
+      "effect": [
+        0.07,
+        -0.45,
+        0.64
+      ],
+      "n": 134
+    },
+    {
+      "version": "hires 2002-2013",
+      "effect": [
+        -0.16,
+        -1.08,
+        0.8
+      ],
+      "n": 80
+    },
+    {
+      "version": "hires 2014-2025",
+      "effect": [
+        0.07,
+        -1.08,
+        1.12
+      ],
+      "n": 84
+    },
+    {
+      "version": "least squares on every team-season",
+      "effect": [
+        -0.24,
+        -0.75,
+        0.37
+      ],
+      "n": 765
+    }
+  ],
+  "held_out": {
+    "train": "2002-2013",
+    "test": "2014-2025",
+    "w17": {
+      "rmse_without": 2.978,
+      "rmse_with": 2.977,
+      "mse_change": [
+        -0.006,
+        -0.083,
+        0.067
+      ],
+      "test_rows": 384
+    },
+    "pd": {
+      "rmse_without": 5.489,
+      "rmse_with": 5.479,
+      "mse_change": [
+        -0.115,
+        -0.377,
+        0.143
+      ],
+      "test_rows": 384
+    }
+  },
+  "firings": {
+    "n": 152,
+    "left_by_choice": 22,
+    "per_points_win": [
+      -0.058,
+      -0.066,
+      -0.051
+    ],
+    "per_luck_win": [
+      -0.05,
+      -0.067,
+      -0.032
+    ],
+    "luck_over_points": [
+      0.86,
+      0.53,
+      1.22
+    ],
+    "cutoff": -2.0,
+    "unlucky": 21,
+    "unlucky_share": 0.138,
+    "positive_margin": 20,
+    "positive_epa": 21,
+    "rate_unlucky": 0.396,
+    "rate_rest": 0.181,
+    "unluckiest": [
+      {
+        "team": "ATL",
+        "season": 2020,
+        "coach": "Dan Quinn",
+        "record": "4-12",
+        "earned": 7.6,
+        "margin": -1.1
+      },
+      {
+        "team": "LAC",
+        "season": 2001,
+        "coach": "Mike Riley",
+        "record": "5-11",
+        "earned": 8.3,
+        "margin": 0.7
+      },
+      {
+        "team": "JAX",
+        "season": 2020,
+        "coach": "Doug Marrone",
+        "record": "1-15",
+        "earned": 3.9,
+        "margin": -11.6
+      },
+      {
+        "team": "NYG",
+        "season": 2025,
+        "coach": "Brian Daboll",
+        "record": "4-13",
+        "earned": 7.1,
+        "margin": -3.4
+      },
+      {
+        "team": "JAX",
+        "season": 2016,
+        "coach": "Gus Bradley",
+        "record": "3-13",
+        "earned": 5.9,
+        "margin": -5.1
+      },
+      {
+        "team": "CAR",
+        "season": 2001,
+        "coach": "George Seifert",
+        "record": "1-15",
+        "earned": 3.9,
+        "margin": -9.8
+      },
+      {
+        "team": "MIA",
+        "season": 2007,
+        "coach": "Cam Cameron",
+        "record": "1-15",
+        "earned": 3.8,
+        "margin": -10.6
+      },
+      {
+        "team": "DET",
+        "season": 2008,
+        "coach": "Rod Marinelli",
+        "record": "0-16",
+        "earned": 2.8,
+        "margin": -15.6
+      }
+    ],
+    "after": {
+      "fired_n": 19,
+      "fired_gain": 3.68,
+      "kept_n": 31,
+      "kept_gain": 2.46,
+      "effect": [
+        0.1,
+        -1.14,
+        1.57
+      ]
+    }
+  },
+  "class_now": [
+    {
+      "team": "BUF",
+      "coach": "Joe Brady",
+      "record": "13-2",
+      "last_year": 12.0,
+      "expected": 9.9,
+      "pace": 14.7,
+      "over": 4.9
+    },
+    {
+      "team": "CLE",
+      "coach": "Todd Monken",
+      "record": "8-7",
+      "last_year": 5.0,
+      "expected": 7.4,
+      "pace": 9.1,
+      "over": 1.7
+    },
+    {
+      "team": "NYG",
+      "coach": "John Harbaugh",
+      "record": "8-6-1",
+      "last_year": 4.0,
+      "expected": 8.0,
+      "pace": 9.6,
+      "over": 1.6
+    },
+    {
+      "team": "PIT",
+      "coach": "Mike McCarthy",
+      "record": "8-6-1",
+      "last_year": 10.0,
+      "expected": 8.6,
+      "pace": 9.6,
+      "over": 1.0
+    },
+    {
+      "team": "LV",
+      "coach": "Klint Kubiak",
+      "record": "6-9",
+      "last_year": 3.0,
+      "expected": 6.4,
+      "pace": 6.8,
+      "over": 0.4
+    },
+    {
+      "team": "ARI",
+      "coach": "Mike LaFleur",
+      "record": "4-11",
+      "last_year": 3.0,
+      "expected": 7.0,
+      "pace": 4.5,
+      "over": -2.5
+    },
+    {
+      "team": "BAL",
+      "coach": "Jesse Minter",
+      "record": "5-9-1",
+      "last_year": 8.0,
+      "expected": 8.9,
+      "pace": 6.2,
+      "over": -2.7
+    },
+    {
+      "team": "TEN",
+      "coach": "Robert Saleh",
+      "record": "3-12",
+      "last_year": 3.0,
+      "expected": 6.4,
+      "pace": 3.4,
+      "over": -3.0
+    },
+    {
+      "team": "ATL",
+      "coach": "Kevin Stefanski",
+      "record": "4-11",
+      "last_year": 8.0,
+      "expected": 7.9,
+      "pace": 4.5,
+      "over": -3.4
+    },
+    {
+      "team": "MIA",
+      "coach": "Jeff Hafley",
+      "record": "1-14",
+      "last_year": 7.0,
+      "expected": 7.7,
+      "pace": 1.1,
+      "over": -6.5
+    }
+  ],
+  "class_over_mean": -0.84,
+  "unlucky_now": [
+    {
+      "team": "HOU",
+      "record": "6-9",
+      "earned": 8.4,
+      "luck": -2.4,
+      "margin": 2.1
+    },
+    {
+      "team": "MIA",
+      "record": "1-14",
+      "earned": 3.3,
+      "luck": -2.3,
+      "margin": -10.9
+    },
+    {
+      "team": "DAL",
+      "record": "5-10",
+      "earned": 7.2,
+      "luck": -2.2,
+      "margin": -1.0
+    },
+    {
+      "team": "TEN",
+      "record": "3-12",
+      "earned": 4.8,
+      "luck": -1.8,
+      "margin": -7.3
+    }
+  ],
+  "openings_2027": [],
+  "openings_checked": "2027-01-01",
+  "year1_vs_year2": [
+    0.26,
+    0.07,
+    0.42
+  ]
+}

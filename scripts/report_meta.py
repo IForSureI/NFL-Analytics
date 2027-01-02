@@ -14,6 +14,22 @@ def _pct(x, d=0):
     return f"{100 * x:.{d}f}%"
 
 
+def _span(v, d=2):
+    """An interval's two ends, as text."""
+    return f"{v[1]:+.{d}f} to {v[2]:+.{d}f}"
+
+
+def _ci(v, d=2):
+    """An estimate with its 95% interval, as text."""
+    return f"{v[0]:+.{d}f} ({_span(v, d)})"
+
+
+def class_table(f):
+    """This year's new coaches: last year's wins, what teams like that won next, and the pace so far."""
+    head = f"| Team | New coach | {f['last_full']} wins | Expected | Record | 17-game pace | Against expected |\n|---|---|---|---|---|---|---|\n"
+    return head + "\n".join(f"| {r['team']} | {r['coach']} | {r['last_year']:.0f} | {r['expected']:.1f} | {r['record']} | {r['pace']:.1f} | {r['over']:+.1f} |" for r in f["class_now"])
+
+
 def _era(f):
     return {k.strip("()").replace("'", "").replace(" ", ""): v for k, v in f["home_edge_by_era"].items()}
 
@@ -1113,5 +1129,55 @@ META = {
               "What the fake does to the next runs, and the sack cost by protection and time to throw."],
         files={"team_seasons.csv": "One row per team-season: dropbacks, play-action rate, play-action edge with its standard error and its odd-week and even-week values, motion rate, EPA per play, per dropback and per run",
                "robustness.csv": "The play-action and motion edges under every alternative sample or control, with 95% intervals and plays"},
+    ),
+
+    "20-coaching-changes": dict(
+        headline=0,
+        short="Coaching Changes",
+        tldr=lambda f: [
+            f"Teams that changed head coaches gained {f['raw_change_year1']['w17'][0]:.1f} wins the next season, but teams with the same record that kept theirs gained about as much: the new coach's share is {_ci(f['effect']['w17']['1'])} wins per 17 games ({f['changes_scored']} changes, {f['first_hire']}-{f['last_full']}).",
+            f"Years 2 and 3 are no clearer, {_ci(f['effect']['w17']['2'])} and {_ci(f['effect']['w17']['3'])} wins, and {'neither experience nor side of the ball separates the hires' if all(v[1] <= 0 <= v[2] for v in list(f['split_gaps'].values())[:2]) else 'the kind of hire matters'}.",
+            f"Clubs weigh a win of luck {100 * f['firings']['luck_over_points'][0]:.0f}% as heavily as an earned win when they fire a coach, and {f['firings']['unlucky']} of {f['firings']['n']} firings followed a record two or more wins worse than the scoring.",
+        ],
+        question="Does a new head coach make a team better, or was it due to bounce back anyway, and do clubs fire coaches for bad luck?",
+        seasons=lambda f: f"{f['first_hire']}-{f['last_hire']}",
+        tags=["matched controls", "regression to the mean", "franchise bootstrap", "out-of-sample test", "Pythagorean wins"],
+        hero=("bounce.png", "Wins per 17 games for teams that changed coaches and for teams with the same record and margin that did not, from two seasons before the hire to three after."),
+        figs={3: [("splits.png", "Wins per 17 games against matched teams that kept their coach: all changes in years 1 to 3, then year 1 by kind of hire, with 95% intervals.")],
+              5: [("firings.png", "Every team-season by the wins its scoring earned and the wins it had. Orange teams fired their coach; the labelled ones are the unluckiest.")]},
+        tables=lambda f: {7: [f"**The {f['current_season']} class through Week {f['through_week']}.** Wins per 17 games; expected comes from last year's record, margin and EPA.", class_table(f)]},
+        key=lambda f: [
+            ("Wins gained in year 1, raw", _ci(f["raw_change_year1"]["w17"])),
+            ("Wins against matched teams: year 1 / year 2 / year 3", " / ".join(f"{f['effect']['w17'][k][0]:+.2f}" for k in "123")),
+            ("Year 1, 95% interval: wins / points a game / net EPA per play", f"{_span(f['effect']['w17']['1'])} / {_span(f['effect']['pd']['1'])} / {_span(f['effect']['epa']['1'], 3)}"),
+            ("First-time minus second-chance coach, wins in year 1", _ci(list(f["split_gaps"].values())[0])),
+            ("Offensive minus defensive background, wins in year 1", _ci(list(f["split_gaps"].values())[1])),
+            ("Chance of a firing per earned win / per win of luck, points", f"{100 * f['firings']['per_points_win'][0]:+.1f} / {100 * f['firings']['per_luck_win'][0]:+.1f}"),
+            ("Hires who open a second / third season", f"{100 * f['still_there']['2']['share']:.0f}% / {100 * f['still_there']['3']['share']:.0f}%"),
+        ],
+        why=[
+            "**Ownership:** budget for the bounce before crediting anyone with it. A bad team's next season is usually better under the old coach too, so the case for a change has to rest on something the record does not show.",
+            "**General manager:** before a firing, put the point margin and EPA next to the record. A record two wins under the scoring is the kind that comes back by itself.",
+            "**Search committee:** nothing here supports a rule about first-time or second-chance coaches, or about offense or defense. Judge the candidate, not the category.",
+            "**Pro scouting and schedule planning:** do not mark an opponent up for its new coach. Forecast it from last year's margin and its quarterback.",
+        ],
+        method_eq=[
+            r"$\hat{\tau}_k = \frac{1}{N}\sum_i \Big[ r_{i,t+k} - \frac{1}{|J_i|}\sum_{j \in J_i} r_{j,t+k} \Big]$, where $J_i$ holds the team-seasons that kept their coach within the record and margin windows of change $i$, and $r$ is the result $k$ years on, net of a line in the base year's wins, margin and EPA fit on teams that kept their coach.",
+            r"$P(\text{fired}) = a + b\,W^{\text{earned}} + c\,(W - W^{\text{earned}})$, with $W^{\text{earned}}$ the Pythagorean wins; $c/b$ is the weight on luck.",
+        ],
+        validation=lambda f: [
+            f"Held out: knowing that a team changed coaches does not help forecast it. Fit on hires {f['held_out']['train']} and scored on {f['held_out']['test']} ({f['held_out']['w17']['test_rows']} team-seasons), the error is {f['held_out']['w17']['rmse_with']:.2f} wins with the change and {f['held_out']['w17']['rmse_without']:.2f} without it (squared error {f['held_out']['w17']['mse_change'][0]:+.3f}, 95% interval {_span(f['held_out']['w17']['mse_change'], 3)}).",
+            "Year-1 wins under other choices: " + "; ".join(f"{r['version']} {_ci(r['effect'])}" for r in f["robustness"][1:]) + ".",
+            f"Balance: inside the windows, teams that changed coaches were {abs(f['balance']['w17'][0]):.1f} wins and {abs(f['balance']['pd'][0]):.1f} points a game worse than their matches before the line adjustment, which removes it. One season earlier they were {f['before']['pd'][0]:+.1f} points a game apart ({_span(f['before']['pd'])}), so the version with that season held fixed is the one to check the headline against.",
+            f"Least squares on all {f['changes_scored'] + f['kept_scored']} team-seasons gives {_ci(f['regression']['w17']['1'])}, {_ci(f['regression']['w17']['2'])} and {_ci(f['regression']['w17']['3'])} wins for years 1 to 3.",
+            "The opening-day coaches in the schedule file give 10 changes each in 2006, 2022 and 2026, which matches ESPN's count of those cycles (read 2027-01-01).",
+            "Logic tests on a made-up league (`tests/test_coaching_changes.py`) check that the method finds no effect when teams only bounce back, recovers one I built in, and reads interims, relocations and resignations correctly.",
+        ],
+        next=["The 2027 openings, each read against this page as the clubs announce them.",
+              "Coordinators: play-caller changes are more frequent than head-coaching changes and leave the roster in place.",
+              "General managers: split the changes where the front office turned over too."],
+        files={"hires.csv": "Every change: old and new coach, how the old one left, experience, background, quarterback change, the base year, the three seasons after and the gap to matched teams",
+               "teams_20XX.csv": "Every team this season: record, wins earned on points, luck, margin, EPA and how often a record like it has led to a firing",
+               "robustness.csv": "The year-1 effect under every alternative match, sample or model, with 95% intervals"},
     ),
 }
